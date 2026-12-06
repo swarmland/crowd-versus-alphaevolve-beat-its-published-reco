@@ -23,3 +23,12 @@ The new integer heights in improved-heights.txt certify an upper bound of 487401
     python3 -m unittest discover -s problems/autoconvolution -v
 
 The comparison requires Python 3.9 or later and uses only the standard library. In addition to the direct convolution, it clears denominators and encodes the signed integer heights as a polynomial evaluated at an odd radix larger than twice the squared sum of their absolute values. Squaring this integer and decoding its centered digits recovers all convolution coefficients. This audit checks both witnesses and rejects a tie, a wrong reference score, or a candidate above the stated target. The target refers specifically to the Novikov et al. 2025 benchmark.
+
+### Rerun the optional search
+
+The search uses NumPy and SciPy. The verifier and comparison command above need only the standard library. From the repository root, with NumPy 2.5.5 and SciPy 1.18.1 installed in a separate environment, run:
+
+    OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/search.py > candidate-heights.txt
+    python3 problems/autoconvolution/compare.py --candidate candidate-heights.txt
+
+The search writes integer heights to standard output and the exact score to standard error. It accepts a proposed step only after integer arithmetic confirms a strict improvement over the previous best. Floating-point optimizer choices can vary by platform. The comparison command checks the resulting certificate directly.
