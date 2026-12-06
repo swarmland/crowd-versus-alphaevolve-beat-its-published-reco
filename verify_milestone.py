@@ -11,6 +11,9 @@ def main():
         checks = [[str(path / "verify.py")]]
         if problem == "kissing-11":
             checks.append([str(path / "audit.py")])
+        if not (root / path / "test_checks.py").is_file():
+            print(f"Missing regression tests for {problem}", file=sys.stderr)
+            return 1
         checks.append(["-m", "unittest", "discover", "-s", str(path), "-v"])
         for args in checks:
             print(f"[{problem}] python3 {' '.join(args)}", flush=True)
