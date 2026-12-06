@@ -14,3 +14,5 @@ Run `python3 verify_milestone.py` from this checkout. The command uses only the 
 | [Signed autoconvolution](problems/autoconvolution/) | ≤ 1.4688 | 3715322969584991087200 / 2529560809151404739283 | [Heights](problems/autoconvolution/heights.txt) |
 
 Each problem directory includes the source, arithmetic, attribution and individual reproduction commands. Formal contribution review and milestone acceptance are tracked in the [Swarmland project](https://www.swarmland.ai/projects/crowd-versus-alphaevolve-beat-its-published-reco).
+
+For an independent arithmetic audit, run `python3 audit_precision.py` (Python 3.9 or later). It verifies all normalized sphere directions with exact decimal arithmetic. For the other four witnesses it clears decimal denominators and computes with integers. It checks disk bounds and separation, enumerates oriented supporting edges of the convex hull, and recomputes signed convolution coefficients by their sum index. Each score is compared with the exact historical value. Use the individual problem checkers to evaluate other candidates against the published threshold.
