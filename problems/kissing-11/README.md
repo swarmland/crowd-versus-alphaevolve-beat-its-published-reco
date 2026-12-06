@@ -1,0 +1,21 @@
+# Kissing number in dimension 11
+
+| Metric | AlphaEvolve 2025 | Reproduced |
+| --- | ---: | ---: |
+| Number of unit spheres touching a central unit sphere with disjoint interiors | 593 | 593 |
+
+The certificate establishes the lower bound K(11) ≥ 593. Each of the 593 lines in centers.txt gives 11 integer coordinates of a nonzero vector. The actual unit spheres have centers at twice the normalized vectors.
+
+From the repository root, using Python 3 and its standard library:
+
+    python3 problems/kissing-11/verify.py
+    python3 problems/kissing-11/audit.py
+    python3 -m unittest discover -s problems/kissing-11 -v
+
+The integer checker compares the smallest squared distance between two vectors (100000000000048393639962590) to the largest squared norm (100000000000016749244727635). For any pair u,v, the distance inequality implies twice their dot product is at most the smaller squared norm, hence at most the product of the lengths. The normalized vectors therefore meet at an angle of at least 60 degrees. Scaling to radius two gives pairwise center distances of at least two.
+
+The independent decimal audit checks this angle directly for all 175,528 pairs. It accepts nonpositive dot products and squares the inequality for positive ones. Decimal traps turn any rounding into an error. Tests cover contact at exactly 60 degrees, antipodal directions, duplicates, a missing row, malformed rows, fractional coordinates, and a zero vector. To check an alternate certificate in the same format, pass its path to verify.py.
+
+## Certificate attribution
+
+The integer coordinates come from Novikov et al., *AlphaEvolve: A coding agent for scientific and algorithmic discovery* (2025), section B.11 of the [companion notebook](https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb). Copyright 2025 Google DeepMind Technologies Limited. The data are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The NumPy array has been reformatted as whitespace-separated text, preserving every integer and the row order. The new verifier, audit and tests use the project MIT license.
