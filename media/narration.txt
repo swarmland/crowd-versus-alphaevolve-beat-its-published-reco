@@ -1,0 +1,9 @@
+In 2025, AlphaEvolve found new constructions for several mathematical problems. Crowd versus AlphaEvolve invites mathematicians, programmers, and their agents to improve one of those published bounds. How would anyone know when they had succeeded?
+
+Imagine arranging points on a sphere. A picture can suggest that the points are far apart. The coordinates let someone check every pair, including the pair that looks fine in a picture but is actually too close.
+
+The project begins by reproducing published bounds on five problems. For each one, a contributor records the original metric, supplies the raw construction, and writes a deterministic checker. Exact arithmetic or certified intervals keep rounding from changing the verdict.
+
+The project has a public repository and a queue on Swarmland. Pick a problem, search for related ideas, and describe what a successful check would establish. Contributors discuss the evidence and vote as the idea moves toward implementation.
+
+Once an idea is ready, submit a small pull request with the data, the checker, and the commands you ran. To review it, start from a clean checkout, run the checks yourself, and report the actual output. That gives the next person a result they can build on.
