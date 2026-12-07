@@ -209,3 +209,12 @@ standalone checker, exact source margins, and fresh-clone commands.
 OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-2400.txt --search --seed 3 --restarts 1 --iterations 500 > fine-heights-4800.txt
 OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --parent fine-heights-4800.txt --search --fft --seed 3 --restarts 1 --iterations 350 > fine-heights-9600.txt
 ~~~
+
+### 19,200-bin signed certificate
+
+The [19,200-bin witness](fine-heights-19200.txt) gives an exact upper
+bound of approximately **1.45768550091** for the signed maximum-absolute
+objective of Problem 6.4(a), where lower is better.
+[VERIFY.md](../../VERIFY.md#19200-bin-continuation) gives the exact
+published and companion margins, the optional FFT proposal command,
+and the standalone direct and byte-packed verification commands.

@@ -5,8 +5,9 @@ from fractions import Fraction
 from pathlib import Path
 import sys
 
-from compare import PUBLISHED_SCORE, radix_score
+from compare import PUBLISHED_SCORE
 from verify import integer_heights, score
+from verify_fine_certificate import byte_coefficients
 
 FOLDER = Path(__file__).resolve().parent
 ROOT = FOLDER.parents[1]
@@ -31,7 +32,7 @@ def lift(heights, factor):
 
 def certify(heights):
     exact = score(heights)
-    if radix_score(heights) != exact:
+    if packed_score(heights) != exact:
         raise ValueError("direct and signed-radix objectives disagree")
     return exact
 
@@ -47,7 +48,14 @@ def compare(parent, result):
     return reference, certify(result)
 
 
-def search(parent, factor, seed, restarts, iterations, *, fft=False):
+def packed_score(heights):
+    mass = sum(heights)
+    if not mass:
+        raise ValueError("zero integral")
+    return Fraction(2 * len(heights) * max(map(abs, byte_coefficients(heights))), mass**2)
+
+
+def search(parent, factor, seed, restarts, iterations, *, fft=False, powers=POWERS):
     """Propose smoother peak profiles, retaining only exact improvements."""
     import numpy as np
     from scipy.optimize import minimize
@@ -56,7 +64,7 @@ def search(parent, factor, seed, restarts, iterations, *, fft=False):
 
     start = lift(parent, factor)
     size = len(start)
-    exact = certify(start)
+    exact = packed_score(start)
     baseline = np.asarray(start, dtype=np.float64) * size / sum(start)
     rng = np.random.default_rng(seed)
     best = start
@@ -83,7 +91,7 @@ def search(parent, factor, seed, restarts, iterations, *, fft=False):
             contrast = rng.standard_normal((len(parent), factor))
             contrast -= contrast.mean(axis=1)[:, None]
             current += contrast.ravel() * (0.005 if restart == 1 else 0.03)
-        for power in POWERS:
+        for power in powers:
             proposal = minimize(objective, current, args=(power,), jac=True, method="L-BFGS-B",
                                 options={"maxiter": iterations, "ftol": 1e-14,
                                          "maxls": 40, "gtol": 1e-11})
@@ -92,7 +100,7 @@ def search(parent, factor, seed, restarts, iterations, *, fft=False):
                 break
             current = proposal.x * size / mass
             trial = [round(value * HEIGHT_GRID) for value in current]
-            achieved = radix_score(trial)
+            achieved = packed_score(trial)
             if achieved < exact:
                 best, exact = trial, achieved
     return best
@@ -108,15 +116,21 @@ def main():
     parser.add_argument("--seed", type=int, default=3)
     parser.add_argument("--restarts", type=int, default=3)
     parser.add_argument("--iterations", type=int, default=500)
+    parser.add_argument("--powers", type=int, nargs="+", default=POWERS,
+                        help="Increasing positive objective smoothing exponents.")
     parser.add_argument("--fft", action="store_true", help="Use FFT proposal arithmetic during search.")
     args = parser.parse_args()
     if args.factor < 2 or args.restarts < 1 or args.iterations < 1:
         parser.error("factor must be at least two and search budgets must be positive")
 
+    if args.powers[0] < 1 or any(a >= b for a, b in zip(args.powers, args.powers[1:])):
+        parser.error("smoothing exponents must be increasing positive integers")
+
     try:
         parent = load(args.parent)
         if args.search:
-            result = search(parent, args.factor, args.seed, args.restarts, args.iterations, fft=args.fft)
+            result = search(parent, args.factor, args.seed, args.restarts, args.iterations,
+                            fft=args.fft, powers=args.powers)
         else:
             result = load(args.candidate)
         old, new = compare(parent, result)
