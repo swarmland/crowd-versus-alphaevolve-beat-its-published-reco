@@ -73,3 +73,10 @@ Transfer a small integer amount between two bins in a seeded eight-bin block on 
 
     python3 problems/autoconvolution/repair.py --parent runs/hybrid/autoconvolution-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/autoconvolution/compare.py --candidate candidate.txt
+
+### Rational peak KKT polishing
+
+The polisher forms the normalized coefficient values and derivatives from exact integer convolutions. It uses a finer integer mass grid and an exact KKT-certified proposal along a mass-preserving direction. The signed-radix computation independently confirms each accepted exact score. A seeded basin hop can start from a small balanced transfer.
+
+    python3 basin_hop.py autoconvolution --parent runs/repair/autoconvolution-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
+    python3 problems/autoconvolution/compare.py --candidate candidate.txt
