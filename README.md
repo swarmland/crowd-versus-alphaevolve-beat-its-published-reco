@@ -76,3 +76,19 @@ The elite runner chooses a parent from the exact-certified archive for each boun
     python3 elite_search.py kissing-11 --checkpoint local/kissing.json --generations 2 --export-best local/kissing.txt
 
 The second command resumes the first and stops at generation two. The seed, trial budget and archive capacity must match the checkpoint. Worker count and the total number of generations may change. The runner checks stored raw data, exact scores and digests before resuming. Use this command on a POSIX system such as Linux or macOS.
+
+## Exact gaps to the 2025 witnesses
+
+These two-generation runs used seed 1, two trials per generation, a budget of 32 per trial, and up to four elites. Each linked report contains the exact witness scores and raw certificate digests. Improvement is the archive score minus the 2025 witness for maximization, and the 2025 witness minus the archive score for minimization. Zero is an exact tie. Each derived winner retains the original witness attribution in its problem directory.
+
+<!-- evolution-gaps:start -->
+| Problem | Objective | Exact 2025 witness | Archive best | Exact improvement |
+| --- | --- | ---: | ---: | ---: |
+| Kissing number in 11 dimensions | maximize | [593](problems/kissing-11/centers.txt) | [593](runs/evolution/kissing-11-best.txt) | [0](runs/evolution/kissing-11.json) |
+| 26 circles in a unit square | maximize | [65896568910342453/25000000000000000](problems/square-26/circles.txt) | [329482883437553199/125000000000000000](runs/evolution/square-26-best.txt) | [19442920467/62500000000000000](runs/evolution/square-26.json) |
+| 21 circles in a perimeter-four rectangle | maximize | [236583213341676313/100000000000000000](problems/rectangle-21/circles.txt) | [1182916159914023387/500000000000000000](runs/evolution/rectangle-21-best.txt) | [46602820911/250000000000000000](runs/evolution/rectangle-21.json) |
+| 13-point convex-region Heilbronn problem | maximize | [504422057374594636888420448453/16304873344104718091327257943260](problems/heilbronn-13/points.txt) | [1261055143483013861309773910963859/40762183357716236190204254923539131](runs/evolution/heilbronn-13-best.txt) | [2042657356712606158388599857303194810770123871618725997/664622236876736414213221232680170453964809055387697065571187707060](runs/evolution/heilbronn-13.json) |
+| Signed autoconvolution | minimize | [3715322969584991087200/2529560809151404739283](problems/autoconvolution/heights.txt) | [16246711169941300217070200/11111111111108888888888889](runs/evolution/autoconvolution-best.txt) | [61440825209328663116743303905069079667151400/9368743737595921581930258312399079598200175529](runs/evolution/autoconvolution.json) |
+<!-- evolution-gaps:end -->
+
+Run `python3 verify_evolution_gaps.py` to recreate each uninterrupted and resumed search, compare their full checkpoints, and verify the raw winners and exact differences. CI runs the same check.

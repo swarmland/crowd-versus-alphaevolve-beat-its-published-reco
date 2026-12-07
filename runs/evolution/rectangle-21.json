@@ -1,0 +1,24 @@
+{
+  "problem": "rectangle-21",
+  "direction": "maximize",
+  "run": {
+    "seed": 1,
+    "capacity": 4,
+    "trials": 2,
+    "budget": 32,
+    "generations": 2
+  },
+  "checkpoint_sha256": "873d7f963a306ec35c34e301c54f426854b249388c975a68d49d6edd873c6aa3",
+  "elite_count": 4,
+  "reference": {
+    "score": "236583213341676313/100000000000000000",
+    "path": "problems/rectangle-21/circles.txt",
+    "sha256": "b8025bf9d1fec1bf9512364e327064c005b8ef23767baaf91cde0ca6e725d4d6"
+  },
+  "best": {
+    "score": "1182916159914023387/500000000000000000",
+    "path": "runs/evolution/rectangle-21-best.txt",
+    "sha256": "81ad6b181332542bde6d12ff904147fff2312583a1aabc232b16446bc5ed087c"
+  },
+  "gap": "46602820911/250000000000000000"
+}

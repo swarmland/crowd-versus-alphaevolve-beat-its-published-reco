@@ -17,6 +17,8 @@ jobs:
         run: python3 -m unittest -v test_parallel_search test_elite_search
       - name: Reproduce parallel seed reports and winners
         run: python3 verify_seed_runs.py
+      - name: Reproduce evolutionary archives and exact gaps
+        run: python3 verify_evolution_gaps.py
       - name: Verify scoreboard scores against raw certificates
         run: python3 verify_scoreboard.py
       - name: Confirm an overlapping disk fails verification

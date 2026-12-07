@@ -1,0 +1,24 @@
+{
+  "problem": "square-26",
+  "direction": "maximize",
+  "run": {
+    "seed": 1,
+    "capacity": 4,
+    "trials": 2,
+    "budget": 32,
+    "generations": 2
+  },
+  "checkpoint_sha256": "5b750591e8a55b5c003ffbda701c21eb7e726de2527a89d1ca0f36aebdbca195",
+  "elite_count": 4,
+  "reference": {
+    "score": "65896568910342453/25000000000000000",
+    "path": "problems/square-26/circles.txt",
+    "sha256": "6d42fda3e16bb48314e514c728fd2c84e51301bedb354956bb37260ff1e5c23f"
+  },
+  "best": {
+    "score": "329482883437553199/125000000000000000",
+    "path": "runs/evolution/square-26-best.txt",
+    "sha256": "3b3155108de58f63576ad565a5b2939fb088c0e0989168b4905c618b15ebd041"
+  },
+  "gap": "19442920467/62500000000000000"
+}
