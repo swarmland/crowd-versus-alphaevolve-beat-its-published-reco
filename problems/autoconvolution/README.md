@@ -1,4 +1,4 @@
-# Signed step-function upper bound for C3′
+# Signed step-function upper bound for C3
 
 | Objective | Published upper bound (2025) | Certified upper bound |
 | --- | ---: | ---: |
@@ -122,3 +122,44 @@ the full quadratic peak equations. The accepted profile has positive
 signed mass and matches the direct and radix scores.
 The pinned run reduces the exact MAP-Elites score by
 `674717714626944458484535383356042266804508228199167/333334000000266666533333270000006666670000000000000000000000000000`.
+
+## Finer-grid signed constructions
+
+The refined search doubles the number of bins from 150 to 300, 600,
+and 1,200. Repeating each height in its two sub-bins preserves the
+underlying step function. At each subsequent search stage, the optimizer
+can redistribute mass between the two halves independently.
+The new witnesses use the maximum absolute continuous autoconvolution
+of the extended step function. The direct and signed-radix checks agree
+on every witness.
+
+| Bins | Exact upper bound |
+| ---: | ---: |
+| 300 | [32850221452443545344364150550360900/22500000000000018300000000000003721](fine-heights-300.txt) |
+| 600 | [175054808134503881437849459352087200/120000000000000147600000000000045387](fine-heights-600.txt) |
+| 1,200 | [131237751150858926327003944389054300/90000000000000118200000000000038809](fine-heights-1200.txt) |
+
+The 1,200-bin bound is approximately 1.45819723501. The exact margin
+below AlphaEvolve's published 1.4688 bound is
+`596405530713279553222534756876689162/56250000000000073875000000000024255625`,
+about 0.010602765. The exact margin below its companion witness is
+`2405195270272232777484479889070152153460526908673077900/227660472823626725529557641696138352976042356866526833947`,
+about 0.010564835. These comparisons use the maximum-absolute objective
+defined in [AlphaEvolve, Problem 6.4(a)](https://arxiv.org/html/2511.02864v3#S6).
+
+The certificate checker uses the Python standard library.
+
+```sh
+python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-600.txt --candidate problems/autoconvolution/fine-heights-1200.txt
+python3 -m unittest discover -s problems/autoconvolution -p 'test_finer_grid.py' -v
+```
+
+The optional search uses smooth signed peak objectives with increasing
+powers as proposal models. The exact scorer retains the best integer
+witness from those proposals. The 300-bin command below was run with
+NumPy 2.5.5 and SciPy 1.18.1. Supply the 300-bin and then the 600-bin
+witness as `--parent` to replay the subsequent grid doublings.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --search --seed 3 --restarts 3 --iterations 500 > fine-heights-300.txt
+```
