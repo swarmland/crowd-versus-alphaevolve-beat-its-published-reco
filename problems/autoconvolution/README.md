@@ -259,3 +259,29 @@ averages of Charles Weill's stronger 102,400-bin construction, followed
 by full-grid reoptimization. The pinned source, the standalone exact
 checks, and the exact historical margins are in
 [VERIFY.md](../../VERIFY.md#compact-signed-witnesses-initialized-from-weills-construction).
+
+## Two-parameter signed peak repairs at 150 bins
+
+Run from the repository root with the optional SymPy 1.14.0 proposal
+dependency.
+
+```sh
+python3 problems/autoconvolution/lns_search.py --parent runs/multires/autoconvolution-best.txt --seed 1 --budget 128 > signed-lns.txt
+python3 verify_published_margins.py --candidate autoconvolution signed-lns.txt
+```
+
+The two repair directions each have zero signed mass. Every active
+signed convolution coefficient is quadratic in the two perturbation
+parameters. Exact Gröbner elimination proposes crossing intervals
+where three such peaks agree. After rational rounding, the total
+signed mass is restored and both integer scorers certify the full
+objective.
+
+The fixed 150-bin replay lowers its parent by exactly
+`6546875499308956723398557673111946142606115362400904484259005074266979/555556666667111110888888783333344444450000000000000000000000000000000000000000000000000`,
+a negligible internal change of approximately `1.17844e-17`. The
+exact margin below AlphaEvolve's printed **1.4688** is
+`687084156250206165399725481558924249269188697357536620455709258312829456178176248581/104166875000083333291666646875002083334375000000000000000000000000000000000000000000000`.
+The standalone 6,400-bin certificate remains the stronger project
+comparison for this objective. [AlphaEvolve, Problem 6.4(a)](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem4)
+[Compact signed witness verification](../../VERIFY.md#compact-signed-witnesses-initialized-from-weills-construction)
