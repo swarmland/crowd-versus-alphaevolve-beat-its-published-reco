@@ -30,3 +30,11 @@ The seeded solver starts from the exact grown certificate. Each trial displaces 
     python3 problems/rectangle-21/seeded_search.py --seed 1 --budget 128 > candidate.txt
     python3 problems/rectangle-21/check_candidate.py candidate.txt
     python3 parallel_search.py rectangle-21 --seeds 1 2 3 --budget 128 --workers 3
+
+## Refine an archived packing
+
+The local refiner starts from an explicit parent certificate. It makes the requested number of seeded center proposals, then tries exact rational radius increases at up to 18 precision levels. All accepted changes preserve the exact perimeter budget and disjoint interiors. A budget of zero revalidates and returns the parent.
+
+    python3 problems/rectangle-21/refine.py --parent runs/rectangle-21-winner.txt --seed 1 --budget 32 > candidate.txt
+    python3 problems/rectangle-21/check_candidate.py candidate.txt
+    python3 elite_search.py rectangle-21 --checkpoint local/rectangle-21.json --generations 2
