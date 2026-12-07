@@ -59,3 +59,10 @@ The polisher evaluates determinant and hull quotient derivatives in rational ari
 
     python3 basin_hop.py heilbronn-13 --parent runs/repair/heilbronn-13-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
     python3 problems/heilbronn-13/check_candidate.py candidate.txt
+
+## Affine-seeded covariance and branch refinement
+
+An exact planar shear or axis swap preserves normalized triangle area. Mirrored CMA-ES ranks proposals in a small subspace using a rational first-order objective model. An additional branch-and-bound step refines the active model along the rational gradient. After grid rounding, exact hull and triangle calculations determine the score.
+
+    python3 problems/heilbronn-13/symmetry_search.py --parent runs/novelty/heilbronn-13-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/heilbronn-13/check_candidate.py candidate.txt
