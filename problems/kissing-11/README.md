@@ -63,3 +63,10 @@ The repair solver removes up to three directions closest to a seeded probe and s
 
     python3 problems/kissing-11/repair.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
+
+## High-precision KKT polishing
+
+The polisher forms angular models at 70-digit Decimal precision and solves each bounded step in rational arithmetic with an exact KKT check. A polished direction must still pass every relevant exact integer angle test. The basin runner can start with certified integer direction replacements to explore distinct equal-count configurations.
+
+    python3 basin_hop.py kissing-11 --parent runs/evolution/kissing-11-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
+    python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
