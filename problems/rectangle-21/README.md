@@ -125,3 +125,29 @@ published construction itself. [AlphaEvolve, Appendix B.13](https://arxiv.org/ht
 python3 problems/rectangle-21/sdp_search.py --parent runs/milp/rectangle-21-best.txt --seed 1 --budget 16 > rectangle-sdp.txt
 python3 verify_published_margins.py --candidate rectangle-21 rectangle-sdp.txt
 ~~~
+
+## Multi-resolution cluster and aspect continuation
+
+From the repository root, run:
+
+```sh
+python3 problems/rectangle-21/multires_search.py --parent runs/sdp/rectangle-21-best.txt --seed 1 --budget 128 > rectangle-multires.txt
+python3 problems/rectangle-21/verify.py rectangle-multires.txt
+python3 verify_published_margins.py --candidate rectangle-21 rectangle-multires.txt
+```
+
+The search moves one to three disks together and proposes nearby aspect
+ratios without changing the frame perimeter. It uses algebraic
+clearance bounds rounded down to a rational grid. The exact checker
+reconstructs the true enclosing rectangle and verifies its perimeter
+and all 210 circle pairs.
+
+The seed-1 budget-128 run improves the archived SDP radius sum by
+`3764786039396994786522258081840498297/1000000000000000000000000000000000000000000000000`,
+a negligible internal improvement of about `3.76479e-12`. A larger
+radius sum is better. The exact margin to AlphaEvolve's published
+**2.3658** is
+`32350493351608791738820679186989959340498297/1000000000000000000000000000000000000000000000000`.
+The margin to the exact companion witness is
+`217076588478791738820679186989959340498297/1000000000000000000000000000000000000000000000000`.
+[AlphaEvolve, Appendix B.13](https://arxiv.org/html/2506.13131v1#A2.SS13)
