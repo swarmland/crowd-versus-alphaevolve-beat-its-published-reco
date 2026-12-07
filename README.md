@@ -101,3 +101,7 @@ Merge compatible checkpoints from different seeds to retain the best exact-certi
     python3 elite_search.py kissing-11 --checkpoint local/merged.json --generations 3
 
 Resume at the largest input generation. The output uses the smallest input seed and largest input capacity unless `--seed` or `--capacity` is supplied. To resume an explicitly overridden run, pass the chosen settings to `elite_search.py`. The merge revalidates each certificate and digest, and saves to a new checkpoint path.
+
+### Bounded gradient and LP proposals
+
+`hybrid_lp.py` optimizes affine approximations along a bounded direction. Each affine line caps the objective level, and their lower envelope is concave. The solver returns a floating-point step and predicted level. Problem-specific refiners must still quantize the candidate and run their exact certificate checks before accepting it.
