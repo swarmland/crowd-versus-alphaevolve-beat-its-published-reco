@@ -193,3 +193,18 @@ differences indicate a gain in the problem's objective direction.
 Run `python3 verify_cma_benchmarks.py` to recertify both sets of witnesses and
 rerun the search budget. CI requires a strict gain for the two circle packings,
 Heilbronn, and signed autoconvolution. The kissing comparison ties at 593.
+
+
+### Surrogate-assisted MAP-Elites
+
+`map_elites.search` stores one certified elite per integer behavior cell. The
+caller supplies the descriptor, seeded proposal, and exact scoring functions.
+A fixed-size pool is generated from occupied cells for each exact evaluation.
+An inverse-distance estimate from up to three certified neighbors ranks most
+pools. Periodic exploration prioritizes an untried cell. The exact scorer
+controls cell admission and replacement, and the budget counts the initial
+certificate. Run `python3 -m unittest -v test_map_elites` to exercise the
+evaluation budget, order, and archive behavior.
+
+The method draws on [MAP-Elites](https://arxiv.org/abs/1504.04909) and
+[surrogate-assisted illumination](https://arxiv.org/abs/1806.05865).
