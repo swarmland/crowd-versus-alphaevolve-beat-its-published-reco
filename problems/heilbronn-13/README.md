@@ -118,3 +118,26 @@ from the MILP witness. Its approximate value, `6.11e-18`, is
 negligible at the scale of the normalized area. The separate margin
 command reports the comparisons to the AlphaEvolve paper and the
 exact source witness.
+
+## Multi-resolution triangle repair
+
+From the repository root, run:
+
+```sh
+python3 problems/heilbronn-13/multires_search.py --parent runs/sdp/heilbronn-13-best.txt --seed 1 --budget 128 > heilbronn-multires.txt
+python3 problems/heilbronn-13/verify.py heilbronn-multires.txt
+python3 verify_published_margins.py --candidate heilbronn-13 heilbronn-multires.txt
+```
+
+The continuation varies coupled repair directions and individual coordinate
+steps at descending rational scales. It uses rational interval roots for
+crossings of active quadratic area models. Acceptance recomputes the convex
+hull and checks all 286 triangles with exact rational coordinates.
+
+The seed-1 budget-128 run gives a negligible internal gain of about
+`2.15297e-18` against the pinned SDP fixture. The objective is the
+minimum triangle area divided by the convex hull area, so a larger
+value is better. The exact checker prints the full rational margins
+against AlphaEvolve's published **0.0309** and its exact companion
+witness. They are approximately `3.68890e-5` and `3.38366e-12`,
+respectively. [AlphaEvolve, Appendix B.10](https://arxiv.org/html/2506.13131v1#A2.SS10)
