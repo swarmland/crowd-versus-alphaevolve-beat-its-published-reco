@@ -12,3 +12,13 @@ From the repository root, run the following with Python 3 (standard library only
 Each row gives x, y, radius. The verifier treats the decimal literals as exact rationals. A disk lies in the unit square when its positive radius is at most the distance from its center to each wall. For every unordered pair the squared center distance must be at least the squared sum of the radii. Exact tangencies are admissible. A feasible packing establishes a lower bound on the maximum. Supply an alternate file as the verifier's first argument to test another candidate.
 
 The certificate comes from Novikov et al. (2025), [AlphaEvolve companion notebook, B.12 construction 1](https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb). Copyright 2025 Google DeepMind Technologies Limited. Coordinates and radii are reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reformatted into whitespace-separated triples. The new code uses the project MIT license.
+
+## Search for larger radii
+
+The search visits the disks in certificate order and tries increasing each radius by 10⁻ᵖ at each integer power from 1 through the requested limit. A trial is kept only when the enlarged disk stays inside the square and has disjoint interiors with every other disk. The centers stay fixed.
+
+    python3 problems/square-26/search.py --finest-power 18 > candidate.txt
+    python3 problems/square-26/check_candidate.py candidate.txt
+    python3 problems/square-26/check_candidate.py problems/square-26/grown-circles.txt
+
+The default run reproduces [grown-circles.txt](grown-circles.txt), derived from the B.12 witness above. Its exact radius sum is 1317931470551293503 / 500000000000000000 (2.635862941102587006), an increase of 92344444443 / 500000000000000000 over that exact historical witness. The checker evaluates all pair and wall inequalities before requiring strict improvement. Each output triple may use either exact decimal or rational coordinates. The derived witness retains the source attribution above.
