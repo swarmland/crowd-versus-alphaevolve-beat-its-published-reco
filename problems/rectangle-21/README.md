@@ -151,3 +151,35 @@ radius sum is better. The exact margin to AlphaEvolve's published
 The margin to the exact companion witness is
 `217076588478791738820679186989959340498297/1000000000000000000000000000000000000000000000000`.
 [AlphaEvolve, Appendix B.13](https://arxiv.org/html/2506.13131v1#A2.SS13)
+
+## Batched cluster repairs with exact wall and pair contacts
+
+From the repository root, run:
+
+```sh
+python3 problems/rectangle-21/lns_search.py --parent runs/multires/rectangle-21-best.txt --seed 1 --budget 128 > rectangle-lns.txt
+python3 problems/rectangle-21/verify.py rectangle-lns.txt
+python3 verify_published_margins.py --candidate rectangle-21 rectangle-lns.txt
+```
+
+The search loosens groups of two to five disks and proposes nearby
+perimeter-four frames. Contact equations suggest centers where
+neighbor clearances and frame walls meet. The rational checker
+reconstructs the actual enclosing rectangle and tests its perimeter
+and every one of the 210 circle pairs. The optional `--vectorized`
+switch uses NumPy to rank the shortlist and keeps exact admission.
+
+The fixed replay increases the multiresolution fixture's radius sum by
+`6906646967123682535220886597761546293981/1000000000000000000000000000000000000000000000000`,
+a negligible internal increase of about `6.90665e-9`.
+The exact margins above the 2025 paper's **2.3658** and its companion
+witness are
+`16178699999287957710677950036793860443396139/500000000000000000000000000000000000000000000000`
+and
+`111991617722957710677950036793860443396139/500000000000000000000000000000000000000000000000`,
+respectively. DeepMind's newer public notebook at commit `c426949`
+gives a separately checked strict decimal sum of **2.36583067591083213**.
+The exact margin to that notebook is
+`840744583222957710677950036793860443396139/500000000000000000000000000000000000000000000000`.
+[AlphaEvolve 2025, Appendix B.13](https://arxiv.org/html/2506.13131v1#A2.SS13)
+[DeepMind's pinned notebook](https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/maths/circle_packing/verification.ipynb)
