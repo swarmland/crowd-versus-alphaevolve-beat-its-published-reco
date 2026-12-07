@@ -80,3 +80,4 @@ jobs:
           python3 -m pip install --target "$deps" sympy==1.14.0 mpmath==1.3.0
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest -v test_contact_elimination test_disk_contacts
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest discover -s problems/heilbronn-13 -p test_heil_lns.py
+          PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest discover -s problems/autoconvolution -p test_signed_lns.py
