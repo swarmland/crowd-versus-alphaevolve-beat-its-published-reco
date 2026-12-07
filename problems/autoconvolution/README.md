@@ -80,3 +80,10 @@ The polisher forms the normalized coefficient values and derivatives from exact 
 
     python3 basin_hop.py autoconvolution --parent runs/repair/autoconvolution-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
     python3 problems/autoconvolution/compare.py --candidate candidate.txt
+
+### Reversal-seeded covariance and active refinement
+
+A signed reversal seeds an equivalent convolution witness without changing its exact score. Mirrored CMA-ES ranks two mass-preserving directions in a signed-peak model, and rational branch-and-bound supplies a local active-set proposal. Quantization keeps the fine-grid mass fixed. A strict gain requires agreement between the direct and radix checkers.
+
+    python3 problems/autoconvolution/symmetry_search.py --parent runs/novelty/autoconvolution-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/autoconvolution/compare.py --candidate candidate.txt
