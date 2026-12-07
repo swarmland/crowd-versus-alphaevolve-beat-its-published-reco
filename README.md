@@ -425,3 +425,24 @@ scores control proposal order. Run
 `python3 -m unittest -v test_neighborhood_search` to exercise budget
 accounting, invalid witnesses and deterministic ties. With NumPy installed,
 the test also compares the vectorized and scalar paths.
+
+### Exact contact elimination
+
+`contact_elimination.inspect_contacts` gives bounded rational root
+intervals for small polynomial contact systems using the optional
+SymPy 1.14.0 Gröbner backend over the rationals. It handles
+zero-dimensional triangular systems and returns an explicit status for
+inconsistent, positive-dimensional and non-triangular cases. A
+rational interval back-substitution guard rejects denominators whose
+interval contains zero.
+
+`disk_contacts` handles the standard-library specialization. Subtract
+squared tangencies or use wall incidences to eliminate the center
+coordinates, then bound the remaining linear or quadratic equation for
+the radius. The specialized triangular equations form a lexicographic
+basis when their radius polynomial is nonconstant. The root intervals
+supply proposals for subsequent full feasibility checks.
+
+Run `python3 -m unittest -v test_disk_contacts` with the standard
+library and `python3 -m unittest -v test_contact_elimination` with the
+optional SymPy dependency.
