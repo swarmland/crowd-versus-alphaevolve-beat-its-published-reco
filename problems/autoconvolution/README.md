@@ -32,3 +32,12 @@ The search uses NumPy and SciPy. The verifier and comparison command above need 
     python3 problems/autoconvolution/compare.py --candidate candidate-heights.txt
 
 The search writes integer heights to standard output and the exact score to standard error. It accepts a proposed step only after integer arithmetic confirms a strict improvement over the previous best. Floating-point optimizer choices can vary by platform. The comparison command checks the resulting certificate directly.
+
+### Run a short search in CI
+
+The exact search is a deterministic standard-library alternative. At each iteration it proposes a mass-preserving transfer between two bins using the signed gradient of the largest convolution coefficient. It checks the full objective exactly and halves the trial step after a failed move.
+
+    python3 problems/autoconvolution/search.py --method exact --iterations 24 > candidate.txt
+    python3 problems/autoconvolution/compare.py --any-improvement --candidate candidate.txt
+
+The short run exercises the search and the strict acceptance gate. The stronger bundled witness remains the comparison command's default. Without `--any-improvement`, the command also requires a certificate below 1.462205. Both acceptance modes require two exact scoring methods to agree. Heights are written to stdout and the search's score appears on stderr. The optional LP search also accepts `--iterations`. The regression suite runs the short standard-library search and checks valid, tied, inferior, and malformed candidates.

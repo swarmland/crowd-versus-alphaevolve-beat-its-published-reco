@@ -4,15 +4,19 @@ from fractions import Fraction
 from pathlib import Path
 
 
-def score(heights):
-    mass = sum(heights)
-    if not mass:
-        raise ValueError("zero integral")
+def convolve(heights):
     coefficients = [0] * (2*len(heights)-1)
     for i, left in enumerate(heights):
         for j, right in enumerate(heights):
             coefficients[i+j] += left * right
-    return Fraction(2 * len(heights) * max(map(abs, coefficients)), mass**2)
+    return coefficients
+
+
+def score(heights):
+    mass = sum(heights)
+    if not mass:
+        raise ValueError("zero integral")
+    return Fraction(2 * len(heights) * max(map(abs, convolve(heights))), mass**2)
 
 
 if __name__ == "__main__":

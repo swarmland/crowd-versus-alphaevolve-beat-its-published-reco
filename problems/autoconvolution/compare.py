@@ -6,6 +6,9 @@ from pathlib import Path
 
 from verify import score
 
+PUBLISHED_SCORE = Fraction(3715322969584991087200, 2529560809151404739283)
+TARGET = Fraction(1462205, 1000000)
+
 
 def radix_score(values):
     denominator = lcm(*(x.denominator for x in values))
@@ -40,14 +43,14 @@ def evaluate(path):
     return direct
 
 
-def compare(baseline, candidate):
+def compare(baseline, candidate, target=TARGET):
     published = evaluate(baseline)
-    if published != Fraction(3715322969584991087200, 2529560809151404739283):
+    if published != PUBLISHED_SCORE:
         raise ValueError("reference does not reproduce the published witness score")
     achieved = evaluate(candidate)
     if achieved >= published:
         raise ValueError("candidate must strictly improve the published witness")
-    if achieved >= Fraction(1462205, 1000000):
+    if target is not None and achieved >= target:
         raise ValueError("candidate must certify a bound below 1.462205")
     return published, achieved
 
@@ -57,11 +60,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, default=folder / "heights.txt")
     parser.add_argument("--candidate", type=Path, default=folder / "improved-heights.txt")
+    parser.add_argument("--any-improvement", action="store_true",
+                        help="Require a strict gain without the 1.462205 target.")
     args = parser.parse_args()
     try:
-        published, achieved = compare(args.baseline, args.candidate)
+        published, achieved = compare(args.baseline, args.candidate, None if args.any_improvement else TARGET)
     except (OSError, ValueError, ZeroDivisionError) as error:
         parser.exit(1, f"invalid witness: {error}\n")
     print(f"published witness = {published}")
     print(f"candidate witness = {achieved}")
-    print("Both methods agree. Candidate certifies C3' < 1.462205.")
+    if args.any_improvement:
+        print("Both methods agree. Candidate strictly improves the published witness.")
+    else:
+        print("Both methods agree. Candidate certifies C3' < 1.462205.")
