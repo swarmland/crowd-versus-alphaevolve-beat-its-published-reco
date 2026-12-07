@@ -31,7 +31,7 @@ jobs:
         run: |
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
-          cp -R problems verify_milestone.py "$scratch/"
+          git archive HEAD | tar -x -C "$scratch"
           cd "$scratch"
           python3 - <<'PY'
           from pathlib import Path
