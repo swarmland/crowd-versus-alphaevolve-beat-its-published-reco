@@ -320,7 +320,7 @@ cmp kissing-lns.txt runs/multires/kissing-11-best.txt
 
 The model assigns each sign orbit a Boolean variable and its exact
 number of directions as an integer weight. Every incompatible pair is
-excluded by an exact dot-product test in `Q(sqrt(6))`. The fixed run
+excluded by an exact dot-product test in `Q(sqrt(2))`. The fixed run
 uses all 98 incumbent orbits and 122 internally compatible alternatives,
 each blocked by at most four incumbent orbits. This screening limits
 the candidate pool. The solver can replace any number of incumbents
