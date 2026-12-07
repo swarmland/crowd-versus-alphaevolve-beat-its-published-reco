@@ -271,3 +271,47 @@ None of these four finite replacement searches increases the count.
 The audit covers these orientations and the stated pool and removal
 limit. [AlphaEvolve, Appendix B.11](https://arxiv.org/html/2506.13131v1#A2.SS11)
 [EinsteinArena, Appendix B](https://arxiv.org/html/2606.10402v2#A2)
+
+## Exact replacement of whole sign orbits
+
+The 604-packing permits independent sign flips in the first eight
+coordinates. Each orbit has one representative with nonnegative entries
+there. If a representative has $k$ nonzero entries on those axes, it
+stands for $2^k$ distinct directions. The published configuration has
+98 orbit representatives with total weight 604.
+
+For two orbits, the largest dot product occurs when all the first-eight
+coordinate signs align. Within an orbit, the largest dot product between
+distinct directions comes from flipping one coordinate of least nonzero
+magnitude. Both checks are exact over $\mathbb Q(\sqrt2)$. They let the
+search work with weighted representatives and expand a returned packing
+for an ordinary all-pairs angle check.
+
+```sh
+python3 -m unittest discover -s problems/kissing-11 -p test_orbit_search.py
+python3 problems/kissing-11/orbit_search.py --max-removed 8
+```
+
+The finite pool has 1,152 distinct representatives from the integral,
+mixed, and support shells and the four audited frame orientations.
+There are 1,022 eligible representatives after excluding incumbents,
+rejecting incompatible sign copies, and limiting individual blocker
+sets to eight orbits. The audit visited 58,290 search nodes and found
+no strict gain with up to eight whole incumbent orbits removed.
+The search prunes any union of blockers exceeding the removal budget.
+It also stops a branch if the total weight of its remaining candidates
+cannot cover the weight of the already blocked incumbents.
+
+The verified incumbent remains 604, an exact difference of 11 above
+AlphaEvolve's published 593. It reproduces EinsteinArena's construction.
+[AlphaEvolve, Appendix B.11](https://arxiv.org/html/2506.13131v1#A2.SS11)
+[EinsteinArena, Appendix B](https://arxiv.org/html/2606.10402v2#A2)
+
+The fixed LNS benchmark uses all eight removal slots and retains the
+parent byte for byte when no strict improvement is found. Orbit
+enumeration is deterministic for every seed.
+
+```sh
+python3 problems/kissing-11/lns_search.py --parent runs/multires/kissing-11-best.txt --seed 1 --budget 128 > kissing-lns.txt
+cmp kissing-lns.txt runs/multires/kissing-11-best.txt
+```
