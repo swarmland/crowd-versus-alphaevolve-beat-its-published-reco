@@ -95,3 +95,20 @@ score, with exact fractional angular slack breaking ties between proposals.
 The search encloses polynomial contact roots along rays toward an orthogonal
 plane. It checks the signs of dot products, verifies proposed integer
 additions against every incumbent, and verifies all pairs in the final witness.
+
+### Mixed-integer angular ray selection and homotopy correction
+
+Run from the repository root.
+
+```sh
+python3 problems/kissing-11/milp_search.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > kissing-milp.txt
+python3 problems/kissing-11/check_candidate.py --score-only kissing-milp.txt
+```
+
+Each candidate ray moves away from a near angular blocker. An exact
+mixed-integer affine model selects a ray among the most restrictive
+positive-dot contacts. Homotopy continues binding affine roots to the
+squared contact polynomial. The integer checker tests each rounded ray
+against all existing directions, and the final witness is verified over
+every pair. The pinned run ties the MAP-Elites parent at 593 and returns
+the same raw witness.
