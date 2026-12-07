@@ -52,3 +52,10 @@ Shrink two nearby disks temporarily and repair their neighborhood using a quadra
 
     python3 problems/rectangle-21/repair.py --parent runs/hybrid/rectangle-21-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/rectangle-21/check_candidate.py candidate.txt
+
+## High-precision KKT basin polishing
+
+The polisher uses an exact perimeter-four frame and 70-digit clearance gradients. A rational KKT step supplies the proposal, and exact rational certification checks perimeter and disjointness after rounding. The basin archive retains the best exact witness across all local starts.
+
+    python3 basin_hop.py rectangle-21 --parent runs/repair/rectangle-21-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
+    python3 problems/rectangle-21/check_candidate.py candidate.txt
