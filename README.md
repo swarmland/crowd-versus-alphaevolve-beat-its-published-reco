@@ -149,3 +149,19 @@ The basin runner preserves the exact champion and also keeps certified alternati
     python3 basin_hop.py square-26 --seed 1 --hops 3 --budget 16 --capacity 4 > candidate.txt
 
 With `--parent` omitted, the run starts from the available repair or evolutionary witness. Each hop uses a bounded domain refiner, followed by the exact certificate gate.
+
+## Novelty and KKT benchmarks against the SQP-repair witnesses
+
+Each benchmark uses seed 1, three novelty hops, 16 local polishing proposals per hop, and capacity for four certified basins. The linked reports pin the exact SQP-repair parent and the exact champion. Positive differences represent a strict gain in either objective direction.
+
+<!-- novelty-benchmarks:start -->
+| Problem | Exact repair score | Exact novelty score | Exact improvement |
+| --- | ---: | ---: | ---: |
+| Kissing number in 11 dimensions | [593](runs/evolution/kissing-11-best.txt) | [593](runs/evolution/kissing-11-best.txt) | [0](runs/novelty/kissing-11.json) |
+| 26 circles in a unit square | [2635863214141551/1000000000000000](runs/repair/square-26-best.txt) | [2635863214144242606998123/1000000000000000000000000](runs/novelty/square-26-best.txt) | [2691606998123/1000000000000000000000000](runs/novelty/square-26.json) |
+| 21 circles in a perimeter-four rectangle | [2365832350369316899/1000000000000000000](runs/repair/rectangle-21-best.txt) | [94633294016943076500037/40000000000000000000000](runs/novelty/rectangle-21-best.txt) | [2170400540037/40000000000000000000000](runs/novelty/rectangle-21.json) |
+| 13-point convex-region Heilbronn problem | [96210872153899248026303310358179185701936476149516795466867040093732487109892915650103186189231045/3109907787912538471060711653472391578352002614287517344072013893992789995923480551465389264759234126](runs/repair/heilbronn-13-best.txt) | [96210872153899477473215398320719167845182026581125345822184644668142808984892915650103186189231045/3109907787912538490073908600568828799388586090526372123808309022149751826782855551465389264759234126](runs/novelty/heilbronn-13-best.txt) | [177932365638531065898813410378042316832132580857214178694540869172496488978259036960917760365489540208489235609104540174285152775694031234334531688986690381738281250000000000000000000/2417881612329764605784894590461701105916238405716050654774618133173456194430967037737491488502489712383513668728985101148897712625257768464826644476583386596165720010972035204339342695520746520745969](runs/novelty/heilbronn-13.json) |
+| Signed autoconvolution | [81233555849539300847585012806773299/55555555555544444444444445000000000](runs/repair/autoconvolution-best.txt) | [243701154950196008245220054549652051718113159533/166667000000133333266666635000003333335000000000](runs/novelty/autoconvolution-best.txt) | [173050222171820821860240025290091/41666750000033333316666658750000833333750000000](runs/novelty/autoconvolution.json) |
+<!-- novelty-benchmarks:end -->
+
+Run `python3 verify_novelty_benchmarks.py` to reproduce the five benchmark runs and recertify both raw witnesses and exact comparisons. CI requires a strict improvement for each reported gain and rejects regressions. The kissing comparison is a tie at 593.

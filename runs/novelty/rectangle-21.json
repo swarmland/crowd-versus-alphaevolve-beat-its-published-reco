@@ -1,0 +1,19 @@
+{
+  "problem": "rectangle-21",
+  "direction": "maximize",
+  "seed": 1,
+  "budget": 16,
+  "repair": {
+    "score": "2365832350369316899/1000000000000000000",
+    "path": "runs/repair/rectangle-21-best.txt",
+    "sha256": "ff989417b0bd66b025010134cb3e2ef35bd2c2f8413f2c846ecd3c3a7a00d979"
+  },
+  "novelty": {
+    "score": "94633294016943076500037/40000000000000000000000",
+    "path": "runs/novelty/rectangle-21-best.txt",
+    "sha256": "9422ef691fc1c0f47a4348fffdda5712cc1f95ca2a55a046c5648fec93ba499b"
+  },
+  "improvement": "2170400540037/40000000000000000000000",
+  "hops": 3,
+  "archive_capacity": 4
+}
