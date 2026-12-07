@@ -182,3 +182,31 @@ licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 ```sh
 python3 problems/heilbronn-13/verify.py problems/heilbronn-13/sonny-exact-13.txt
 ```
+
+## CP-SAT active triangles and exact contact roots
+
+The bounded search ranks the eight smallest signed-area triangles.
+It selects three with a Boolean model that covers the moving support
+of each repair direction. Rational Gröbner elimination and Sturm
+isolation enclose the solutions. Every accepted candidate passes an
+exact recomputation of the convex hull and all 286 triangle areas.
+
+Seed 1 and budget 128 exercise 32 polynomial systems and recover ten
+bounded roots. The resulting exact score is
+`54490210472415339423727577846500407756275885678550193112561337681950775879571363340322/1761334515729465206583172297251354398077222887775460938251896207460015331439965708270013`.
+Its fixed SIMD-LNS gain is
+`463668170690385911461252507580238732779264616374981872188632773854429430039322355529310272860243823120159945376204615314317780643387797058116795588219445877750540/665443194766253074650323998510796168976243081123898910639102892659046784134306648588868212282878815447221630915964991172137156752330854867344058598168237738971040076956685372837`,
+about 6.97e-16 and negligible.
+
+The exact margin over AlphaEvolve's printed **0.0309** is
+`649739363748645403075538614335568556896984462884501205777448714363021380764229547785983/17613345157294652065831722972513543980772228877754609382518962074600153314399657082700130000`.
+Sonny's stronger integer-lattice witness and its exact historical
+margin are documented above.
+
+```sh
+python3 -m pip install ortools==9.15.6755 sympy==1.14.0
+python3 problems/heilbronn-13/topology_search.py --parent runs/lns/heilbronn-13-best.txt --seed 1 --budget 128 > heilbronn-topology.txt
+cmp heilbronn-topology.txt runs/topology/heilbronn-13-best.txt
+python3 -I problems/heilbronn-13/verify.py heilbronn-topology.txt
+python3 verify_published_margins.py --candidate heilbronn-13 heilbronn-topology.txt
+```

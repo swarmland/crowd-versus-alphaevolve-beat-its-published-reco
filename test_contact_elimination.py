@@ -49,3 +49,21 @@ class ContactEliminationTests(TestCase):
             inspect_contacts(({(3, 0): 1},), 2, 0, 1)
         with self.assertRaisesRegex(ValueError, "ordered bounds"):
             inspect_contacts(({(1, 0): 1},), 2, 0.5, 1)
+
+    def test_sturm_projection_agrees_with_the_exact_sympy_path(self):
+        line = {(1, 0): 1, (0, 1): -1}
+        for polynomial, multiplicity in (
+            ({(0, 2): 1, (0, 0): -2}, 1),
+            ({(0, 2): 1, (0, 1): -2, (0, 0): 1}, 2),
+        ):
+            old = inspect_contacts((line, polynomial), 2, 0, 3)
+            new = inspect_contacts((line, polynomial), 2, 0, 3, use_sturm=True)
+            self.assertEqual(new.status, "isolated")
+            self.assertEqual(new.eliminant, old.eliminant)
+            (root,), (reference,) = new.roots, old.roots
+            self.assertEqual(root.multiplicity, multiplicity)
+            for (left, right), (low, high) in zip(
+                root.coordinates, reference.coordinates, strict=True
+            ):
+                self.assertLessEqual(left, high)
+                self.assertLessEqual(low, right)

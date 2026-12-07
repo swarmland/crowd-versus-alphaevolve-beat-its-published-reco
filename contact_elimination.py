@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
+from root_isolation import isolate_roots
 
 
 @dataclass(frozen=True)
@@ -38,7 +39,7 @@ def coordinate_ranges(shape, bracket):
     return tuple(result) + (bracket,)
 
 
-def inspect_contacts(equations, dimension, lower, upper, *, bits=64):
+def inspect_contacts(equations, dimension, lower, upper, *, bits=64, use_sturm=False):
     """Inspect zero-dimensional last-coordinate-bounded systems over the rationals.
 
     Each input polynomial maps exponent tuples to rational coefficients.
@@ -96,11 +97,18 @@ def inspect_contacts(equations, dimension, lower, upper, *, bits=64):
         return sym.Rational(exact.numerator, exact.denominator)
 
     roots = []
-    poly = sym.Poly(projected,last,domain=sym.QQ)
-    isolates = poly.intervals(eps=sym.Rational(1, 1 << bits),
-                              inf=rational(lower), sup=rational(upper))
-    for (left, right), mult in isolates:
-        bracket = exact(left), exact(right)
+    if use_sturm:
+        isolates = (
+            ((root.lower, root.upper), root.multiplicity)
+            for root in isolate_roots(eliminant, lower, upper, bits=bits)
+        )
+    else:
+        poly = sym.Poly(projected, last, domain=sym.QQ)
+        intervals = poly.intervals(
+            eps=sym.Rational(1, 1 << bits), inf=rational(lower), sup=rational(upper)
+        )
+        isolates = (((exact(left), exact(right)), mult) for (left, right), mult in intervals)
+    for bracket, mult in isolates:
         ranges = coordinate_ranges(shape, bracket)
         if ranges is None:
             return ContactAnalysis("non-triangular", eliminant)
