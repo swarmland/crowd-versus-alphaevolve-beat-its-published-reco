@@ -1,18 +1,16 @@
 """Compare two exact witnesses, verifying each via a signed radix expansion."""
 import argparse
 from fractions import Fraction
-from math import lcm
 from pathlib import Path
 
-from verify import score
+from verify import integer_heights, score
 
 PUBLISHED_SCORE = Fraction(3715322969584991087200, 2529560809151404739283)
 TARGET = Fraction(1462205, 1000000)
 
 
 def radix_score(values):
-    denominator = lcm(*(x.denominator for x in values))
-    heights = [int(x * denominator) for x in values]
+    heights = integer_heights(values)
     mass = sum(heights)
     if not mass:
         raise ValueError("zero integral")
