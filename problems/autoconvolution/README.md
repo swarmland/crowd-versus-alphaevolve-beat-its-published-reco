@@ -177,3 +177,21 @@ The exact standalone check and historical margins are in
 OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-1200.txt --search --seed 3 --restarts 2 --iterations 500 > fine-heights-2400.txt
 python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-1200.txt --candidate problems/autoconvolution/fine-heights-2400.txt
 ~~~
+
+### Fixed-parent SDP signed-peak benchmark
+
+```sh
+python3 problems/autoconvolution/sdp_search.py --parent runs/milp/autoconvolution-best.txt --seed 1 --budget 128 > convolution-sdp.txt
+python3 problems/autoconvolution/compare.py --candidate convolution-sdp.txt
+python3 verify_published_margins.py --candidate autoconvolution convolution-sdp.txt
+```
+
+The model rounds contact gradients for groups of heights and projects
+every trial direction to zero net mass. The rational step search
+scores the full signed profile by exact radix arithmetic and
+independently verifies accepted outcomes by direct convolution.
+The 150-bin internal difference from the MILP parent is
+`390483933322789914640568697555323765382296160826609534880219/1111113333334222221777777566666688888900000000000000000000000000000000000`
+and is negligible at the scale of the objective. The larger-grid
+historical comparison is checked independently in
+[VERIFY.md](../../VERIFY.md#2400-bin-continuation).
