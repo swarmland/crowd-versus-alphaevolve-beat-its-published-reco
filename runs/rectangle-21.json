@@ -1,0 +1,32 @@
+{
+  "problem": "rectangle-21",
+  "budget_per_seed": 128,
+  "reference": "2365832271650096461/1000000000000000000",
+  "direction": "maximize",
+  "seeds": [
+    {
+      "seed": 1,
+      "status": "improved",
+      "score": "1182916152576562969/500000000000000000",
+      "sha256": "b8437e2c2b47bac8462ce284b3950cbfe38dc3f2bba5add397c1ae6fac68b653"
+    },
+    {
+      "seed": 2,
+      "status": "improved",
+      "score": "295729039003175491/125000000000000000",
+      "sha256": "8e46e0b3c099ef5f554b64983d6d282fe12353193e089c1a41e59b43acd79d76"
+    },
+    {
+      "seed": 3,
+      "status": "improved",
+      "score": "1182916151120347969/500000000000000000",
+      "sha256": "08b08a60c0a0a8bd51461d93dbe792eb2b1e01061c1bbd9e37e688c00ab2c06c"
+    }
+  ],
+  "best": {
+    "seed": 2,
+    "status": "improved",
+    "score": "295729039003175491/125000000000000000",
+    "sha256": "8e46e0b3c099ef5f554b64983d6d282fe12353193e089c1a41e59b43acd79d76"
+  }
+}
