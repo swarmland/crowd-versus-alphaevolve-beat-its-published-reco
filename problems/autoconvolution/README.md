@@ -41,3 +41,13 @@ The exact search is a deterministic standard-library alternative. At each iterat
     python3 problems/autoconvolution/compare.py --any-improvement --candidate candidate.txt
 
 The short run exercises the search and the strict acceptance gate. The stronger bundled witness remains the comparison command's default. Without `--any-improvement`, the command also requires a certificate below 1.462205. Both acceptance modes require two exact scoring methods to agree. Heights are written to stdout and the search's score appears on stderr. The optional LP search also accepts `--iterations`. The regression suite runs the short standard-library search and checks valid, tied, inferior, and malformed candidates.
+
+### Seeded mass-transfer search
+
+Starting from the bundled strong witness, each seeded run proposes a floating-point transfer between two bins. The rounded integer transfer preserves the sum of the heights and is retained only if it reduces the exact maximum-convolution ratio. The final score has to agree with the independent signed-radix result.
+
+    python3 problems/autoconvolution/seeded_search.py --seed 1 --budget 128 > candidate.txt
+    python3 problems/autoconvolution/compare.py --candidate candidate.txt
+    python3 parallel_search.py autoconvolution --seeds 1 2 3 --budget 128 --workers 3
+
+The parallel runner compares every feasible result to the stronger bundled score before selecting a seed. Its digest covers the raw integer heights.
