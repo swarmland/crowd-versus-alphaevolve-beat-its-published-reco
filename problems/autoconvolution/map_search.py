@@ -34,18 +34,24 @@ def evaluate(poly, t):
     return constant + t * (slope + t * curvature)
 
 
-def polish_step(peaks):
-    trials = [Fraction(0), Fraction(1)]
+def midpoint_crossing(left, right):
+    difference = tuple(a - b for a, b in zip(left, right, strict=True))
+    if difference[0] * sum(difference) < 0:
+        root = enclose_root(difference, 0, 1, steps=6, bits=48)
+        return (root.lower + root.upper) / 2
+
+
+def polish_step(peaks, *, crossing_point=midpoint_crossing, provisional=Fraction(0)):
+    trials = [Fraction(0), Fraction(1), provisional]
     for _, slope, curvature in peaks:
         if curvature:
             critical = Fraction(-slope, 2 * curvature)
             if 0 < critical < 1:
                 trials.append(critical)
     for left, right in combinations(peaks, 2):
-        difference = tuple(a - b for a, b in zip(left, right, strict=True))
-        if difference[0] * sum(difference) < 0:
-            root = enclose_root(difference, 0, 1, steps=6, bits=48)
-            trials.append((root.lower + root.upper) / 2)
+        contact = crossing_point(left, right)
+        if contact is not None:
+            trials.append(contact)
     return min(trials, key=lambda t: max(evaluate(peak, t) for peak in peaks))
 
 

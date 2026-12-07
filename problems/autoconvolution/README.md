@@ -106,3 +106,19 @@ compares these crossings with endpoints and stationary points.
 The direct and signed radix methods independently certify archive scores.
 The pinned run reduces the CMA score by the exact amount
 `697375610657314159522227299498429814648653/3333340000002666665333332700000066666700000000000000000000`.
+
+### Mixed-integer signed peak models and contact homotopy
+
+Run from the repository root.
+
+```sh
+python3 problems/autoconvolution/milp_search.py --parent runs/map/autoconvolution-best.txt --seed 1 --budget 128 > convolution-milp.txt
+python3 problems/autoconvolution/compare.py --candidate convolution-milp.txt
+```
+
+The mixed-integer model selects one of four integer directions of zero mass
+using affine models of the dominant signed coefficients. Homotopy uses
+the full quadratic peak equations. The accepted profile has positive
+signed mass and matches the direct and radix scores.
+The pinned run reduces the exact MAP-Elites score by
+`674717714626944458484535383356042266804508228199167/333334000000266666533333270000006666670000000000000000000000000000`.
