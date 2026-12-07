@@ -253,3 +253,17 @@ own checker certifies any proposed witness.
 Run `python3 -m unittest -v test_active_milp` to compare the solver with
 exhaustive rational endpoint and intersection enumeration. For historical
 context on mixed-integer methods, see [Land and Doig](https://www.jstor.org/stable/1910129).
+
+### Rational homotopy and Newton contact correction
+
+`contact_homotopy.track_contact` starts from the affine root inside a caller
+supplied interval. It introduces the higher powers of the contact polynomial
+through a parameter from zero to one. A tangent step predicts the next root.
+Damped Newton corrections use exact rational evaluation on a fixed dyadic
+grid and stay within the interval. Failed corrections reduce the parameter
+step. The output records the last parameter, final residual, attempts and
+corrections. A parameter below one records an incomplete path. Problem
+checkers still certify each witness with their original exact inequalities.
+
+Run `python3 -m unittest -v test_contact_homotopy` for irrational, affine,
+invalid, and incomplete cases. See [Allgower and Georg on Newton correction](https://epubs.siam.org/doi/10.1137/1.9780898719154.ch3).
