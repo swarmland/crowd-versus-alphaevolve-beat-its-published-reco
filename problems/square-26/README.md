@@ -59,3 +59,10 @@ The polisher evaluates disk-to-wall and disk-to-disk clearances at 70-digit Deci
 
     python3 basin_hop.py square-26 --parent runs/repair/square-26-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
     python3 problems/square-26/check_candidate.py candidate.txt
+
+## Dihedral-seeded covariance search
+
+Seed an equivalent packing with exact square rotations and reflections. Mirrored CMA-ES ranks nearby disk centers by wall and neighbor clearance. The high-precision active-set model uses rational branch and bound to propose a revised radius and position. The exact square and disjointness checks gate each replacement.
+
+    python3 problems/square-26/symmetry_search.py --parent runs/novelty/square-26-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/square-26/check_candidate.py candidate.txt
