@@ -485,3 +485,17 @@ still checks the full mathematical witness.
 Run `python3 -m unittest -v test_contact_topology` to exercise the
 independent subset check, the exhaustive reference fixture, and a
 limited-work fallback.
+
+### Exact isolation of bounded contact roots
+
+`root_isolation.isolate_roots` counts real roots of a rational
+polynomial via Sturm variations, then subdivides a closed rational
+interval. The square-free part gives distinct roots, and successive
+polynomial greatest common divisors recover multiplicities. Exact
+rational endpoint roots are included. The enclosures are ordered and
+have disjoint interiors. If the work budget ends first, the function
+reports failure so a caller can retain its independently certified
+incumbent.
+
+Run `python3 -m unittest -v test_root_isolation` to exercise endpoint
+and even-multiplicity roots, closely spaced roots and the work limit.
