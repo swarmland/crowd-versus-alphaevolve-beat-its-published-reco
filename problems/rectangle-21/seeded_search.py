@@ -11,10 +11,10 @@ from verify import check, disjoint, read_circles, semiperimeter
 SCALE = 10**12
 
 
-def certify_move(proposal, current, others):
+def certify_move(proposal, current, others, scale=SCALE):
     if not all(isfinite(value) for value in proposal):
         return current
-    disk = tuple(Fraction(round(value * SCALE), SCALE) for value in proposal)
+    disk = tuple(Fraction(round(value * scale), scale) for value in proposal)
     if (disk[2] > current[2] and semiperimeter(others + [disk]) <= 2
             and all(disjoint(disk, other) for other in others)):
         return disk
