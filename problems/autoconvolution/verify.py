@@ -1,7 +1,13 @@
 """Evaluate the signed step-function witness for C3 prime."""
 import argparse
 from fractions import Fraction
+from math import lcm
 from pathlib import Path
+
+
+def integer_heights(values):
+    scale = lcm(*(height.denominator for height in values))
+    return [int(height * scale) for height in values]
 
 
 def convolve(heights):

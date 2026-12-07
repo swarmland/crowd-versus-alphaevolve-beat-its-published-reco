@@ -2,10 +2,9 @@
 import argparse
 import sys
 from fractions import Fraction
-from math import lcm
 from pathlib import Path
 
-from verify import convolve, score
+from verify import convolve, integer_heights, score
 
 
 def linear_step(heights, radius):
@@ -63,8 +62,10 @@ def lp_search(source, iterations):
 
 def exact_search(source, iterations):
     initial = [Fraction(line) for line in source.read_text().splitlines()]
-    scale = lcm(*(height.denominator for height in initial))
-    heights = [int(height * scale) for height in initial]
+    return exact_transfer_search(integer_heights(initial), iterations)
+
+
+def exact_transfer_search(heights, iterations):
     best = score(heights)
     step = max(1, abs(sum(heights)) // 10000)
     for _ in range(iterations):

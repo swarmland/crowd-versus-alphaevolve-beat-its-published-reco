@@ -51,3 +51,11 @@ Starting from the bundled strong witness, each seeded run proposes a floating-po
     python3 parallel_search.py autoconvolution --seeds 1 2 3 --budget 128 --workers 3
 
 The parallel runner compares every feasible result to the stronger bundled score before selecting a seed. Its digest covers the raw integer heights.
+
+### Refine an archived signed witness
+
+The refiner clears denominators in an explicit parent, keeping the ratio unchanged. It makes the requested number of seeded transfer proposals and up to 24 additional exact transfer attempts. The final integer witness must have matching direct and signed-radix scores. Both stages retain only strict improvements.
+
+    python3 problems/autoconvolution/refine.py --parent runs/autoconvolution-winner.txt --seed 1 --budget 32 > candidate.txt
+    python3 problems/autoconvolution/compare.py --candidate candidate.txt
+    python3 elite_search.py autoconvolution --checkpoint local/autoconvolution.json --generations 2
