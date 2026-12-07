@@ -45,3 +45,10 @@ The refiner builds a perimeter-four frame around the parent using exact disk ext
 
     python3 problems/rectangle-21/hybrid.py --parent runs/evolution/rectangle-21-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/rectangle-21/check_candidate.py candidate.txt
+
+## Destroy and repair rectangle neighborhoods
+
+Shrink two nearby disks temporarily and repair their neighborhood using a quadratic clearance model inside an exact perimeter-four frame. Preserve the original until a full exact check confirms a feasible packing with a higher radius sum.
+
+    python3 problems/rectangle-21/repair.py --parent runs/hybrid/rectangle-21-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/rectangle-21/check_candidate.py candidate.txt
