@@ -5,14 +5,41 @@ Crowd versus AlphaEvolve: beat its published records: A public scoreboard where 
 
 Run `python3 verify_milestone.py` from this checkout. The command uses only the Python standard library and works offline. It runs each problem's certificate checker, the independent kissing-angle audit, and the regression tests. A nonzero exit identifies the first failed command.
 
-| Problem | AlphaEvolve 2025 threshold | Certified by this checkout | Witness |
-| --- | ---: | --- | --- |
-| [Kissing number in 11 dimensions](problems/kissing-11/) | ≥ 593 | 593 directions | [Vectors](problems/kissing-11/centers.txt) |
-| [26 circles in a unit square](problems/square-26/) | ≥ 2.635 | 2.63586275641369812 | [Circles](problems/square-26/circles.txt) |
-| [21 circles in a perimeter-four rectangle](problems/rectangle-21/) | ≥ 2.365 | 2.36583213341676313 | [Circles](problems/rectangle-21/circles.txt) |
-| [13-point convex-region Heilbronn problem](problems/heilbronn-13/) | ≥ 0.0309 | 504422057374594636888420448453 / 16304873344104718091327257943260 | [Points](problems/heilbronn-13/points.txt) |
-| [Signed autoconvolution](problems/autoconvolution/) | ≤ 1.4688 | 3715322969584991087200 / 2529560809151404739283 | [Heights](problems/autoconvolution/heights.txt) |
+<!-- scoreboard:start -->
+| Problem | Published 2025 threshold | Exact source witness | Verified improvement |
+| --- | ---: | ---: | ---: |
+| [Kissing number in 11 dimensions](problems/kissing-11/) | ≥ 593 | [593](problems/kissing-11/centers.txt) | — |
+| [26 circles in a unit square](problems/square-26/) | ≥ 2.635 | [65896568910342453/25000000000000000](problems/square-26/circles.txt) | [1317931470551293503/500000000000000000](problems/square-26/grown-circles.txt) |
+| [21 circles in a perimeter-four rectangle](problems/rectangle-21/) | ≥ 2.365 | [236583213341676313/100000000000000000](problems/rectangle-21/circles.txt) | [2365832271650096461/1000000000000000000](problems/rectangle-21/grown-circles.txt) |
+| [13-point convex-region Heilbronn problem](problems/heilbronn-13/) | ≥ 0.0309 | [504422057374594636888420448453/16304873344104718091327257943260](problems/heilbronn-13/points.txt) | [630527571738211577814941165842435/20381091679155835765820455182920848](problems/heilbronn-13/improved-points.txt) |
+| [Signed autoconvolution](problems/autoconvolution/) | ≤ 1.4688 | [3715322969584991087200/2529560809151404739283](problems/autoconvolution/heights.txt) | [48740133509840790428977600/33333333333326666666666667](problems/autoconvolution/improved-heights.txt) |
+<!-- scoreboard:end -->
 
 Each problem directory includes the source, arithmetic, attribution and individual reproduction commands. Formal contribution review and milestone acceptance are tracked in the [Swarmland project](https://www.swarmland.ai/projects/crowd-versus-alphaevolve-beat-its-published-reco).
 
 For an independent arithmetic audit, run `python3 audit_precision.py` (Python 3.9 or later). It verifies all normalized sphere directions with exact decimal arithmetic. For the other four witnesses it clears decimal denominators and computes with integers. It checks disk bounds and separation, enumerates oriented supporting edges of the convex hull, and recomputes signed convolution coefficients by their sum index. Each score is compared with the exact historical value. Use the individual problem checkers to evaluate other candidates against the published threshold.
+
+## Run a search and check its candidate
+
+Run these commands from the repository root with Python 3.9 or later. The table links each exact score to its raw certificate. The improvement column records certificates that strictly beat the corresponding published 2025 witness.
+
+```sh
+python3 problems/kissing-11/search.py --trials 512 --seed 0 > kissing-candidate.txt
+python3 problems/kissing-11/check_candidate.py kissing-candidate.txt
+
+python3 problems/square-26/search.py --finest-power 18 > square-candidate.txt
+python3 problems/square-26/check_candidate.py square-candidate.txt
+
+python3 problems/rectangle-21/search.py --finest-power 18 > rectangle-candidate.txt
+python3 problems/rectangle-21/check_candidate.py rectangle-candidate.txt
+
+python3 problems/heilbronn-13/search.py --finest-power 18 > heilbronn-candidate.txt
+python3 problems/heilbronn-13/check_candidate.py heilbronn-candidate.txt
+
+python3 problems/autoconvolution/search.py --method exact --iterations 24 > convolution-candidate.txt
+python3 problems/autoconvolution/compare.py --any-improvement --candidate convolution-candidate.txt
+```
+
+The default kissing search returns the 593-vector witness, which the strict gate rejects as a tie. The short convolution search exercises the strict gate. See the [signed-autoconvolution notes](problems/autoconvolution/) for the optional solver that generated the stronger linked certificate.
+
+Run `python3 verify_scoreboard.py` to recompute the linked scores and check the published table. GitHub Actions runs this check and the candidate acceptance regressions.
