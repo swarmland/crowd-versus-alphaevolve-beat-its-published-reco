@@ -35,3 +35,15 @@ class ByteConvolutionTests(TestCase):
         self.assertEqual(digest, "218fbeadf1b1941075d20e3872a7b48a8eb641b955fb790cfc97167e2897c51b")
         self.assertEqual(PAPER_UPPER_BOUND - score, Fraction(
             "455249882583461026996781331058209942/40960000000000020160000000000002480625"))
+
+    def test_previous_large_grid_certificates_are_unchanged(self):
+        known = {
+            4800: Fraction(
+                "8396681801413492587968882601336268800/5759999999999998939200000000000048841"),
+            9600: Fraction(
+                "134346029884442956555889671243641676800/92160000000000160492800000000069872881"),
+        }
+        for bins, expected in known.items():
+            with self.subTest(bins=bins):
+                bound, _, _ = check(FOLDER / f"fine-heights-{bins}.txt", bins, packed=True)
+                self.assertEqual(bound, expected)

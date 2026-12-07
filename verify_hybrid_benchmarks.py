@@ -27,6 +27,7 @@ class Benchmark:
     hops: int = 0
     capacity: int = 4
     strict_problems: frozenset[str] = frozenset()
+    exact_replay: bool = False
 
 
 HYBRID = Benchmark("hybrid", "hybrid.py", Path("runs/evolution"), "best",
@@ -88,6 +89,8 @@ def compare(suite, problem, folder, directory, record):
         raise ValueError(f"{problem.folder}: archived {suite.kind} witness must strictly improve")
     if gain > 0 and fresh_gain <= 0:
         raise ValueError(f"{problem.folder}: rerun did not reproduce a strict gain")
+    if suite.exact_replay and fresh_raw != raw:
+        raise ValueError(f"{problem.folder}: {suite.kind} rerun differs from the archived bytes")
 
     result = {
         "problem": problem.folder,
