@@ -1,0 +1,32 @@
+{
+  "problem": "autoconvolution",
+  "budget_per_seed": 128,
+  "reference": "48740133509840790428977600/33333333333326666666666667",
+  "direction": "minimize",
+  "seeds": [
+    {
+      "seed": 1,
+      "status": "improved",
+      "score": "16246711169942701825243400/11111111111108888888888889",
+      "sha256": "633786009aaf8f087aba948e6ca1f0f3de70b9b41a8f78da7c7cad8e871ddc2c"
+    },
+    {
+      "seed": 2,
+      "status": "improved",
+      "score": "48740133509829130226195200/33333333333326666666666667",
+      "sha256": "724e738ee6853b12d0afe4f771ffbfb398ff390fea04048905e91d920c3f6700"
+    },
+    {
+      "seed": 3,
+      "status": "improved",
+      "score": "5415570389980895301649000/3703703703702962962962963",
+      "sha256": "180c7da197e6af91e65e15351e9a08386865f26bdfd068beae658ac7c9d39412"
+    }
+  ],
+  "best": {
+    "seed": 3,
+    "status": "improved",
+    "score": "5415570389980895301649000/3703703703702962962962963",
+    "sha256": "180c7da197e6af91e65e15351e9a08386865f26bdfd068beae658ac7c9d39412"
+  }
+}

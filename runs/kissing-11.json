@@ -1,0 +1,27 @@
+{
+  "problem": "kissing-11",
+  "budget_per_seed": 128,
+  "reference": "593",
+  "direction": "maximize",
+  "seeds": [
+    {
+      "seed": 1,
+      "status": "no_gain",
+      "score": "593",
+      "sha256": "48b774f49bb7ca06d4a3e00ca73379caee892c03283ef42e23fef8321c634b8c"
+    },
+    {
+      "seed": 2,
+      "status": "no_gain",
+      "score": "593",
+      "sha256": "48b774f49bb7ca06d4a3e00ca73379caee892c03283ef42e23fef8321c634b8c"
+    },
+    {
+      "seed": 3,
+      "status": "no_gain",
+      "score": "593",
+      "sha256": "48b774f49bb7ca06d4a3e00ca73379caee892c03283ef42e23fef8321c634b8c"
+    }
+  ],
+  "best": null
+}

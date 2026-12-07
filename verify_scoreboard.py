@@ -9,8 +9,6 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-START = "<!-- scoreboard:start -->"
-END = "<!-- scoreboard:end -->"
 EXACT = r"(\d+(?:/\d+)?)"
 
 
@@ -73,6 +71,26 @@ def candidate_score(problem, path, any_improvement=False):
     return score(command, problem.candidate_pattern or problem.baseline_pattern)
 
 
+def run_winner(problem):
+    return f"runs/{problem.folder}-winner.txt"
+
+
+def published_improvement(problem, reference):
+    archived = run_winner(problem)
+    if (ROOT / archived).is_file():
+        achieved = candidate_score(problem, archived)
+        if problem.candidate:
+            reference = candidate_score(problem, f"problems/{problem.folder}/{problem.candidate}")
+        beats_reference = achieved < reference if problem.threshold.startswith("≤") else achieved > reference
+        if not beats_reference:
+            raise ValueError(f"{archived} does not beat the bundled reference")
+        return f"[{achieved}]({archived})"
+    if problem.candidate:
+        candidate = f"problems/{problem.folder}/{problem.candidate}"
+        return f"[{candidate_score(problem, candidate)}]({candidate})"
+    return "—"
+
+
 def render():
     lines = [
         "| Problem | Published 2025 threshold | Exact source witness | Verified improvement |",
@@ -82,11 +100,7 @@ def render():
         folder = f"problems/{problem.folder}"
         baseline = f"{folder}/{problem.baseline}"
         reference = baseline_score(problem)
-        candidate_cell = "—"
-        if problem.candidate:
-            candidate = f"{folder}/{problem.candidate}"
-            achieved = candidate_score(problem, candidate)
-            candidate_cell = f"[{achieved}]({candidate})"
+        candidate_cell = published_improvement(problem, reference)
         lines.append(
             f"| [{problem.title}]({folder}/) | {problem.threshold} | "
             f"[{reference}]({baseline}) | {candidate_cell} |"
@@ -94,15 +108,17 @@ def render():
     return "\n".join(lines)
 
 
-def verify(table):
+def verify(table, label="scoreboard"):
+    start = f"<!-- {label}:start -->"
+    end = f"<!-- {label}:end -->"
     readme = (ROOT / "README.md").read_text()
-    if readme.count(START) != 1 or readme.count(END) != 1 or readme.index(START) > readme.index(END):
-        raise ValueError("README.md needs one ordered pair of scoreboard markers")
-    published = readme.split(START, 1)[1].split(END, 1)[0].strip()
+    if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) > readme.index(end):
+        raise ValueError(f"README.md needs one ordered pair of {label} markers")
+    published = readme.split(start, 1)[1].split(end, 1)[0].strip()
     if published != table:
         diff = unified_diff(published.splitlines(), table.splitlines(),
                             fromfile="README.md", tofile="verified certificates", lineterm="")
-        raise ValueError("README scoreboard disagrees with exact certificate checks:\n" + "\n".join(diff))
+        raise ValueError(f"README {label} disagrees with exact certificate checks:\n" + "\n".join(diff))
 
 
 if __name__ == "__main__":

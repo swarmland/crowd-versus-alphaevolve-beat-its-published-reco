@@ -9,10 +9,10 @@ Run `python3 verify_milestone.py` from this checkout. The command uses only the 
 | Problem | Published 2025 threshold | Exact source witness | Verified improvement |
 | --- | ---: | ---: | ---: |
 | [Kissing number in 11 dimensions](problems/kissing-11/) | ≥ 593 | [593](problems/kissing-11/centers.txt) | — |
-| [26 circles in a unit square](problems/square-26/) | ≥ 2.635 | [65896568910342453/25000000000000000](problems/square-26/circles.txt) | [1317931470551293503/500000000000000000](problems/square-26/grown-circles.txt) |
-| [21 circles in a perimeter-four rectangle](problems/rectangle-21/) | ≥ 2.365 | [236583213341676313/100000000000000000](problems/rectangle-21/circles.txt) | [2365832271650096461/1000000000000000000](problems/rectangle-21/grown-circles.txt) |
+| [26 circles in a unit square](problems/square-26/) | ≥ 2.635 | [65896568910342453/25000000000000000](problems/square-26/circles.txt) | [2635863045247669069/1000000000000000000](runs/square-26-winner.txt) |
+| [21 circles in a perimeter-four rectangle](problems/rectangle-21/) | ≥ 2.365 | [236583213341676313/100000000000000000](problems/rectangle-21/circles.txt) | [295729039003175491/125000000000000000](runs/rectangle-21-winner.txt) |
 | [13-point convex-region Heilbronn problem](problems/heilbronn-13/) | ≥ 0.0309 | [504422057374594636888420448453/16304873344104718091327257943260](problems/heilbronn-13/points.txt) | [630527571738211577814941165842435/20381091679155835765820455182920848](problems/heilbronn-13/improved-points.txt) |
-| [Signed autoconvolution](problems/autoconvolution/) | ≤ 1.4688 | [3715322969584991087200/2529560809151404739283](problems/autoconvolution/heights.txt) | [48740133509840790428977600/33333333333326666666666667](problems/autoconvolution/improved-heights.txt) |
+| [Signed autoconvolution](problems/autoconvolution/) | ≤ 1.4688 | [3715322969584991087200/2529560809151404739283](problems/autoconvolution/heights.txt) | [5415570389980895301649000/3703703703702962962962963](runs/autoconvolution-winner.txt) |
 <!-- scoreboard:end -->
 
 Each problem directory includes the source, arithmetic, attribution and individual reproduction commands. Formal contribution review and milestone acceptance are tracked in the [Swarmland project](https://www.swarmland.ai/projects/crowd-versus-alphaevolve-beat-its-published-reco).
@@ -51,3 +51,19 @@ The runner starts one bounded search subprocess per seed. Sort order and ranking
     python3 parallel_search.py kissing-11 --seeds 1 2 3 --budget 128 --workers 2
 
 The JSON report lists the budget per seed, the exact reference, and eligible scores and certificate digests. A worker failure or a certificate rejected by the exact gate cannot win. A feasible candidate that passes the historical gate only wins if it also beats the current bundled reference. Supply `--winner path/to/new.txt` to save the winning raw certificate when one exists. An empty `best` means none of those seeds yielded a certified gain.
+
+## Recorded parallel runs
+
+These reports use seeds 1, 2 and 3 and 128 proposals per seed. Each report contains the exact reference, per-seed results, and SHA-256 digests. The best verified witnesses also appear in the main table.
+
+<!-- seed-runs:start -->
+| Problem | Seed report and certificate digests | Proposals per seed | Best certified gain |
+| --- | --- | ---: | --- |
+| Kissing number in 11 dimensions | [Seeds 1, 2, 3](runs/kissing-11.json) | 128 | No certified gain |
+| 26 circles in a unit square | [Seeds 1, 2, 3](runs/square-26.json) | 128 | [2635863045247669069/1000000000000000000](runs/square-26-winner.txt) from seed 3 |
+| 21 circles in a perimeter-four rectangle | [Seeds 1, 2, 3](runs/rectangle-21.json) | 128 | [295729039003175491/125000000000000000](runs/rectangle-21-winner.txt) from seed 2 |
+| 13-point convex-region Heilbronn problem | [Seeds 1, 2, 3](runs/heilbronn-13.json) | 128 | No certified gain |
+| Signed autoconvolution | [Seeds 1, 2, 3](runs/autoconvolution.json) | 128 | [5415570389980895301649000/3703703703702962962962963](runs/autoconvolution-winner.txt) from seed 3 |
+<!-- seed-runs:end -->
+
+Run `python3 verify_seed_runs.py` to reproduce the archived reports and verify the winning certificates and exact scores. Set `--workers 1` to reproduce the same reports serially. GitHub Actions checks both the seed reports and the exact scoreboard.
