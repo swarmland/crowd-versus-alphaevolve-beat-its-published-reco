@@ -234,3 +234,59 @@ for bins in 400 800 1600 3200 6400; do
     cmp "$scratch/replay-$bins.txt" "$folder/weill-seeded-$bins.txt"
 done
 ```
+
+## Inverse-spectrum refinement of the compact signed witnesses
+
+These certificates address the signed maximum-absolute objective in
+Problem 6.4(a). Their upper bounds are better when smaller. AlphaEvolve's
+own published bound is **1.4688**, following the human bound of **1.4993**.
+[AlphaEvolve, Problem 6.4](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem4)
+
+The start is the project's 6,400-bin compact result initialized from
+Charles Weill's attributed 102,400-bin witness. In each proposal,
+a clipped inverse spectrum rescales Fourier modes for the FFT
+optimizer. The zero-frequency weight is fixed at one. All retained
+changes are decided by exact integer coefficients. One run keeps the
+same grid, and a second exactly lifts the refined witness to twice as
+many bins before further search. Weill's stronger full-resolution
+certificate remains approximately **1.45130640069**.
+[Weill's pinned certificate](https://github.com/cweill/c1d-upper-bound/tree/7889e938c7ceff997bddf643f018c06719b867b2)
+
+### Fresh-clone exact verification
+
+```sh
+git clone --single-branch --branch swarmland/spectral-signed-grid-refinement https://github.com/swarmland/crowd-versus-alphaevolve-beat-its-published-reco.git verify-spectral-c3
+cd verify-spectral-c3
+git rev-parse HEAD
+folder=problems/autoconvolution
+for bins in 6400 12800; do
+    python3 -I "$folder/verify_fine_certificate.py" "$folder/spectral-heights-$bins.txt" --bins "$bins" --companion "$folder/heights.txt"
+    python3 -I "$folder/verify_fine_certificate.py" "$folder/spectral-heights-$bins.txt" --bins "$bins" --companion "$folder/heights.txt" --packed
+done
+```
+
+| Bins | Exact upper bound | Exact margin below AlphaEvolve's 1.4688 |
+| ---: | --- | --- |
+| [6,400](problems/autoconvolution/spectral-heights-6400.txt) | `59453117088313674003681116800151334400/40960000000000116774400000000083229129` | `443081819804060946598501999981820340422/25600000000000072984000000000052018205625` |
+| [12,800](problems/autoconvolution/spectral-heights-12800.txt) | `2378035339582571502131427015548317184/1638399999999988856320000000018948609` | `17779112760882581269618115299696583062/1023999999999993035200000000011842880625` |
+
+| Comparison | Exact difference |
+| --- | --- |
+| Gain of spectral 6,400 over the prior compact 6,400 | `227479577139918606328087641392860877109827339644074776092908423461568000/1677721600000006602883072000009090691153920005104649730585601002731312760489` |
+| Gain of spectral 12,800 over spectral 6,400 | `3659528190054540166097959077166646514449672514299847298242879733796864/67108863999999734878044159999611201083801601285233666554881577076222831561` |
+| Remaining gap from spectral 12,800 to Weill's stronger 102,400 | `76070336612873038238441157401094185256587565163542198836308827540164096/579872872445727498974983583290682839289209908544542947889248024301982251921` |
+
+The fixed-resolution gain is approximately **0.00013558839**. The
+12,800-bin bound is approximately **1.45143758519**, a margin of
+approximately **0.01736241481** below AlphaEvolve.
+
+The optional proposal replay uses NumPy 2.5.5 and SciPy 1.18.1 on the
+tested system. The standalone checks use only the standard library.
+
+```sh
+scratch=$(mktemp -d)
+OPENBLAS_NUM_THREADS=1 python3 "$folder/spectral_search.py" --parent "$folder/weill-seeded-6400.txt" --factor 1 --iterations 500 > "$scratch/6400.txt"
+cmp "$scratch/6400.txt" "$folder/spectral-heights-6400.txt"
+OPENBLAS_NUM_THREADS=1 python3 "$folder/spectral_search.py" --parent "$scratch/6400.txt" --factor 2 --iterations 500 > "$scratch/12800.txt"
+cmp "$scratch/12800.txt" "$folder/spectral-heights-12800.txt"
+```

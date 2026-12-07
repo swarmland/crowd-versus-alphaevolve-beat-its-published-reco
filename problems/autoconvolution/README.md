@@ -285,3 +285,11 @@ exact margin below AlphaEvolve's printed **1.4688** is
 The standalone 6,400-bin certificate remains the stronger project
 comparison for this objective. [AlphaEvolve, Problem 6.4(a)](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem4)
 [Compact signed witness verification](../../VERIFY.md#compact-signed-witnesses-initialized-from-weills-construction)
+
+### Inverse-spectrum refinement
+
+The same-grid FFT proposal search lowers the 6,400-bin compact
+bound to about **1.45149211641**. Refining a doubled grid gives about
+**1.45143758519** with 12,800 bins. See
+[VERIFY.md](../../VERIFY.md#inverse-spectrum-refinement-of-the-compact-signed-witnesses)
+for exact margins, source ancestry and standalone reproduction.
