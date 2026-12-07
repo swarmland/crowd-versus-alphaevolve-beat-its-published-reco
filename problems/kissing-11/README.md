@@ -38,3 +38,11 @@ The seeded search starts from random floating-point directions and repels each n
     python3 parallel_search.py kissing-11 --seeds 1 2 3 --budget 128 --workers 3
 
 Use the checker's `--score-only` mode to certify a feasible direction count independently of strict improvement. The parallel report uses that mode and still requires a count above 593 to select a winner. Fixed seeds and a fixed proposal budget make the candidate generation repeatable on the same runtime.
+
+## Refine a parent from the elite archive
+
+The refiner spends half its proposal budget perturbing a single coordinate of an existing direction by one integer unit. It retains a change only when the direction actually changes and all of its normalized angles remain valid. The remaining budget tries to extend the new configuration. Distinct equal-count configurations can both be kept in the archive. Only an added direction improves the count.
+
+    python3 problems/kissing-11/refine.py --parent problems/kissing-11/centers.txt --seed 1 --budget 32 > candidate.txt
+    python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
+    python3 elite_search.py kissing-11 --checkpoint local/kissing.json --generations 2
