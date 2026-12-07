@@ -45,7 +45,7 @@ def linearized_areas(points):
     return lines
 
 
-def propose(lines, rng, limit):
+def propose(lines, rng, limit, *, curvature=0.0):
     best = min(level for level, _ in lines)
     width = len(lines[0][1])
     direction = [0.0] * width
@@ -59,7 +59,7 @@ def propose(lines, rng, limit):
     direction = [value / norm for value in direction]
     objective = [(level, sum(a*b for a, b in zip(gradient, direction)))
                  for level, gradient in lines]
-    step, _ = maximize_lower_envelope(objective, limit)
+    step, _ = maximize_lower_envelope(objective, limit, curvature=curvature)
     return [step * value for value in direction]
 
 
@@ -71,19 +71,23 @@ def accept(points, trial, reference):
     return (trial, achieved) if achieved > reference else (points, reference)
 
 
-def search(parent, seed, budget):
+def coordinate_span(points):
+    return max(max(row[axis] for row in points) - min(row[axis] for row in points)
+               for axis in (0, 1))
+
+
+def search(parent, seed, budget, *, curvature=0.0, span=None):
     rng = Random(seed)
     result = parent
     reference = normalized_area(parent)
     x0, y0 = parent[0]
-    span = max(max(row[axis] for row in parent) - min(row[axis] for row in parent)
-               for axis in (0, 1))
+    span = coordinate_span(parent) if span is None else span
     lines = linearized_areas([(float((x-x0)/span), float((y-y0)/span)) for x, y in result])
     for _ in range(budget):
         if not lines:
             break
         displacement = [Fraction(round(value*SCALE), SCALE)*span
-                        for value in propose(lines, rng, 10 ** rng.uniform(-14, -5))]
+                        for value in propose(lines, rng, 10 ** rng.uniform(-14, -5), curvature=curvature)]
         if not any(displacement):
             continue
         trial = [(x + displacement[2*i], y + displacement[2*i+1])
