@@ -77,3 +77,21 @@ A signed coordinate permutation produces an exactly equivalent configuration. Mi
 
     python3 problems/kissing-11/symmetry_search.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
+
+### MAP-Elites search with exact angular contact roots
+
+Run from the repository root.
+
+```sh
+python3 problems/kissing-11/map_search.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > kissing-map.txt
+python3 problems/kissing-11/check_candidate.py --score-only kissing-map.txt
+```
+
+The CMA milestone tied at 593 and uses the same archived integer witness.
+The MAP-Elites run above ties at 593 and returns the parent byte for byte.
+Angular slack and the number of substantial ray coordinates define the
+behavior cells. The integer direction count dominates the exact archive
+score, with exact fractional angular slack breaking ties between proposals.
+The search encloses polynomial contact roots along rays toward an orthogonal
+plane. It checks the signs of dot products, verifies proposed integer
+additions against every incumbent, and verifies all pairs in the final witness.
