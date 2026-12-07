@@ -303,3 +303,13 @@ Run `python3 -m unittest -v test_sdp_moments` for factor and objective
 checks and deterministic rounding. The solver uses
 [low-rank factorization](https://sburer.github.io/papers/007-lowrank.pdf)
 and [hyperplane rounding](https://www-math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf).
+
+### Exact rational step polishing
+
+`rational_polish.polish` tries supplied seeds and then nested dyadic steps
+around the current incumbent. Its callback certifies each step and returns
+an exact fraction or rejects it. Distinct trials count toward the budget,
+including rejected trials. Exact ties preserve the current incumbent.
+Run `python3 -m unittest -v test_rational_polish` to check the step bounds,
+known optima, exact ties, and score differences below floating-point
+precision.
