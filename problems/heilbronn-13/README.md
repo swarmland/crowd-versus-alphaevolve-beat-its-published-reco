@@ -141,3 +141,44 @@ value is better. The exact checker prints the full rational margins
 against AlphaEvolve's published **0.0309** and its exact companion
 witness. They are approximately `3.68890e-5` and `3.38366e-12`,
 respectively. [AlphaEvolve, Appendix B.10](https://arxiv.org/html/2506.13131v1#A2.SS10)
+
+## Batched point repairs and exact active-area elimination
+
+Run from the repository root with the optional SymPy 1.14.0 proposal
+dependency.
+
+```sh
+python3 problems/heilbronn-13/lns_search.py --parent runs/multires/heilbronn-13-best.txt --seed 1 --budget 128 > heilbronn-lns.txt
+python3 problems/heilbronn-13/verify.py heilbronn-lns.txt
+python3 verify_published_margins.py --candidate heilbronn-13 heilbronn-lns.txt
+```
+
+The search varies coupled point groups along two exact rational
+directions. Signed area determinants are quadratic in the repair
+parameters. Exact Gröbner elimination brackets solutions of the
+active equalities. The neighborhoods also include bounded rational
+steps. Every retained candidate passes a fresh convex hull and all
+286 triangle checks. The fixed benchmark improves its parent by
+approximately `1.91599e-16`, a negligible internal change. The commands
+print the exact difference and compare it separately with the paper's
+**0.0309** and its exact companion witness.
+[AlphaEvolve 2025, Appendix B.10](https://arxiv.org/html/2506.13131v1#A2.SS10)
+
+### Recheck a stronger external integer witness
+
+Sonny's integer-lattice witness has 10 hull vertices and three interior
+points. Its exact ratio is
+`720521051430937727064259/23289789216265858322978277`
+(approximately **0.03093720792147**). Its margin over AlphaEvolve's
+printed **0.0309** is
+`8665646483227048842302407/232897892162658583229782770000`.
+The external result also exceeds our fixed benchmark. The coordinates
+in `sonny-exact-13.txt` are unchanged integers extracted from the
+`points_int` field for `n13` in the published archive. The archive is
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Sonny's paper and integer witness](https://gocheckyourself.org/reports/paper-17/)
+[Published certificate archive](https://zenodo.org/records/24571208)
+
+```sh
+python3 problems/heilbronn-13/verify.py problems/heilbronn-13/sonny-exact-13.txt
+```
