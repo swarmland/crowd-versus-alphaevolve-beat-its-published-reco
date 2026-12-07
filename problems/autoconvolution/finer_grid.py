@@ -84,7 +84,7 @@ def search(parent, factor, seed, restarts, iterations):
             proposal = minimize(objective, current, args=(power,), jac=True, method="L-BFGS-B",
                                 options={"maxiter": iterations, "ftol": 1e-14,
                                          "maxls": 40, "gtol": 1e-11})
-            mass = proposal.x.sum()
+            mass = sum(proposal.x)
             if not np.all(np.isfinite(proposal.x)) or mass <= 0:
                 break
             current = proposal.x * size / mass
