@@ -67,3 +67,12 @@ These reports use seeds 1, 2 and 3 and 128 proposals per seed. Each report conta
 <!-- seed-runs:end -->
 
 Run `python3 verify_seed_runs.py` to reproduce the archived reports and verify the winning certificates and exact scores. Set `--workers 1` to reproduce the same reports serially. GitHub Actions checks both the seed reports and the exact scoreboard.
+
+## Resume an evolutionary search
+
+The elite runner chooses a parent from the exact-certified archive for each bounded refinement trial. It saves a checkpoint after each complete generation. The archive ranks exact scores, keeps at most the requested capacity, and uses certificate digests to deduplicate results and break ties.
+
+    python3 elite_search.py kissing-11 --checkpoint local/kissing.json --generations 1
+    python3 elite_search.py kissing-11 --checkpoint local/kissing.json --generations 2 --export-best local/kissing.txt
+
+The second command resumes the first and stops at generation two. The seed, trial budget and archive capacity must match the checkpoint. Worker count and the total number of generations may change. The runner checks stored raw data, exact scores and digests before resuming. Use this command on a POSIX system such as Linux or macOS.

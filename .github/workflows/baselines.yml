@@ -14,7 +14,7 @@ jobs:
       - name: Reproduce all five published bounds
         run: python3 verify_milestone.py
       - name: Test parallel seed reports
-        run: python3 -m unittest -v test_parallel_search
+        run: python3 -m unittest -v test_parallel_search test_elite_search
       - name: Reproduce parallel seed reports and winners
         run: python3 verify_seed_runs.py
       - name: Verify scoreboard scores against raw certificates
