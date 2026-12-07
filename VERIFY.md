@@ -120,3 +120,54 @@ recover the same exact objective.
 
 The 9,600-bin bound is approximately **1.45774772010**. The exact margin
 below AlphaEvolve's printed bound is approximately **0.01105227990**.
+
+## 19,200-bin continuation
+
+The 19,200-bin certificate concerns AlphaEvolve's signed third
+autocorrelation **Problem 6.4(a)**. It minimizes
+$\max_t\lvert(f*f)(t)\rvert/(\int f)^2$ for real functions supported on
+$[-1/4,1/4]$ with nonzero integral. Each valid function gives an upper
+bound on $C_3$, so lower is better. AlphaEvolve reported **1.4688** after
+the prior human upper bound of **1.4993**.
+[AlphaEvolve, Problem 6.4](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem4)
+
+### Fresh-clone check
+
+```sh
+git clone --single-branch --branch swarmland/byte-packed-signed-convolution-19200 https://github.com/swarmland/crowd-versus-alphaevolve-beat-its-published-reco.git verify-signed-c3-19200
+cd verify-signed-c3-19200
+git rev-parse HEAD
+python3 -I problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-19200.txt --bins 19200 --companion problems/autoconvolution/heights.txt
+python3 -I problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-19200.txt --bins 19200 --companion problems/autoconvolution/heights.txt --packed
+```
+
+Both standard-library methods clear all denominators and compute every
+one of the 38,399 interior knot coefficients using integers. The direct
+method accumulates symmetric index pairs. The packed method chooses
+a byte-aligned radix $B>2\lVert h\rVert_1^2$ for the cleared heights
+$h_i$. The coefficients of $\big(\sum_i h_iB^i\big)^2$ have magnitude
+at most $\lVert h\rVert_1^2$ before carries. Removing the preceding
+borrow from each byte-aligned digit and taking the unique centered
+representative recovers the exact signed coefficient. The checks
+agree on the peak index, exact score, and both comparison margins.
+
+| Item | Exact value |
+| --- | --- |
+| [19,200-bin certificate](problems/autoconvolution/fine-heights-19200.txt) SHA-256 | `218fbeadf1b1941075d20e3872a7b48a8eb641b955fb790cfc97167e2897c51b` |
+| Certified $C_3$ upper bound | `2388271924696662743360448746757817344/1638400000000000806400000000000099225` |
+| Margin below AlphaEvolve's published 1.4688 | `455249882583461026996781331058209942/40960000000000020160000000000002480625` |
+| Margin below the exact 150-bin companion | `45906091058779416514299731366772521442034348230171895648/4144432429713663564679103699693032753482488048135255355675` |
+| Margin below the preceding 9,600-bin bound | `9394782626626629260823722474360960507580195021044374040342238283431936/150994944000000337269227520000253045698150400072270389318400006933136617225` |
+
+The bound is approximately **1.45768550091**. The published comparison is
+approximately **0.01111449909**. The reduction from the previous grid
+is approximately **0.00006221919**.
+
+The optional proposal search uses NumPy 2.5.5 and SciPy 1.18.1 on the
+tested system. It uses FFTs for proposals and exact integers for
+acceptance:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-9600.txt --search --fft --seed 3 --factor 2 --restarts 1 --iterations 500 --powers 1024 4096 16384 65536 262144 1048576 > signed-19200-rerun.txt
+cmp signed-19200-rerun.txt problems/autoconvolution/fine-heights-19200.txt
+```
