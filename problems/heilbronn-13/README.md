@@ -30,3 +30,11 @@ The seeded solver moves a randomly selected point by a floating-point displaceme
     python3 problems/heilbronn-13/seeded_search.py --seed 1 --budget 128 > candidate.txt
     python3 problems/heilbronn-13/check_candidate.py candidate.txt
     python3 parallel_search.py heilbronn-13 --seeds 1 2 3 --budget 128 --workers 3
+
+## Refine an archived configuration
+
+The refiner validates an explicit parent, makes the requested number of seeded point proposals, then tries exact coordinate moves at up to 18 precision levels. Each retained move improves the normalized area calculated from the full exact hull and triangle list. A budget of zero revalidates and returns the original configuration.
+
+    python3 problems/heilbronn-13/refine.py --parent problems/heilbronn-13/improved-points.txt --seed 1 --budget 32 > candidate.txt
+    python3 problems/heilbronn-13/check_candidate.py candidate.txt
+    python3 elite_search.py heilbronn-13 --checkpoint local/heilbronn.json --generations 2
