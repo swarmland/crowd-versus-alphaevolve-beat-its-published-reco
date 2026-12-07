@@ -22,3 +22,11 @@ For each power from 1 through the requested limit, the search visits the points 
     python3 problems/heilbronn-13/check_candidate.py problems/heilbronn-13/improved-points.txt
 
 The default run reproduces [improved-points.txt](improved-points.txt) from the B.10 witness. It certifies a normalized area of 630527571738211577814941165842435 / 20381091679155835765820455182920848, strictly above the exact source-witness score. The checker takes rational or decimal planar coordinates and recomputes the hull and every triangle before requiring a strict gain. The derived witness retains the source attribution above.
+
+## Seeded coordinate search
+
+The seeded solver moves a randomly selected point by a floating-point displacement and rounds the proposal to a 10⁻¹² rational grid. It recomputes the exact normalized area using all triangles and the hull before accepting any move. A candidate must strictly improve the current exact score to be kept.
+
+    python3 problems/heilbronn-13/seeded_search.py --seed 1 --budget 128 > candidate.txt
+    python3 problems/heilbronn-13/check_candidate.py candidate.txt
+    python3 parallel_search.py heilbronn-13 --seeds 1 2 3 --budget 128 --workers 3
