@@ -18,7 +18,7 @@ PAPERS = {
 }
 STRUCTURAL = {
     "kissing-11": Path("problems/kissing-11/algebraic-604.txt"),
-    "autoconvolution": Path("problems/autoconvolution/weill-seeded-6400.txt"),
+    "autoconvolution": Path("problems/autoconvolution/spectral-heights-12800.txt"),
 }
 
 
@@ -35,7 +35,7 @@ def candidate_score(problem, path, *, structural=False):
         return score(["problems/kissing-11/algebraic_604.py", "--verify", str(path)],
                      rf"^K\(11\) >= {EXACT};")
     if structural and problem.folder == "autoconvolution":
-        return score(["problems/autoconvolution/verify_fine_certificate.py", str(path), "--bins", "6400", "--packed",
+        return score(["problems/autoconvolution/verify_fine_certificate.py", str(path), "--bins", "12800", "--packed",
                       "--companion", "problems/autoconvolution/heights.txt"],
                      rf"^Exact upper bound for C3 = {EXACT}$")
     return certify_result(problem, path)
