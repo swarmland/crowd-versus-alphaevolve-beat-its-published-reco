@@ -66,3 +66,21 @@ An exact planar shear or axis swap preserves normalized triangle area. Mirrored 
 
     python3 problems/heilbronn-13/symmetry_search.py --parent runs/novelty/heilbronn-13-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/heilbronn-13/check_candidate.py candidate.txt
+
+### MAP-Elites search with exact active triangle crossings
+
+Run from the repository root.
+
+```sh
+python3 problems/heilbronn-13/map_search.py --parent runs/cma/heilbronn-13-best.txt --seed 1 --budget 128 > heilbronn-map.txt
+python3 problems/heilbronn-13/verify.py heilbronn-map.txt
+```
+
+The search maps hull size, the number of nearly minimal triangles, and the
+index band of the limiting triangle. It chooses rational repair rays using
+active normalized-area gradients. Interval Newton encloses changes in the
+limiting triangle along each ray. The predicted minimum area uses the
+current hull's moving area. Exact admission reconstructs the hull and measures
+all 286 triangles in the actual trial. The pinned seed strictly improves the
+CMA parent, with a normalized-area gain of approximately `8.10e-15`.
+The search prints the exact rational gain.
