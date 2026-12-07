@@ -95,7 +95,7 @@ jobs:
         shell: bash
         run: |
           deps="$RUNNER_TEMP/contact-topology-deps"
-          python3 -m pip install --target "$deps" ortools==9.15.6755
+          python3 -m pip install --target "$deps" ortools==9.15.6755 sympy==1.14.0 mpmath==1.3.0
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest -v test_contact_topology test_cp_disk_search
           out="$RUNNER_TEMP/kissing-topology.txt"
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 problems/kissing-11/topology_search.py --parent runs/multires/kissing-11-best.txt --seed 1 --budget 128 > "$out"
@@ -109,3 +109,7 @@ jobs:
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 problems/rectangle-21/topology_search.py --parent runs/lns/rectangle-21-best.txt --seed 1 --budget 128 > "$rectangle"
           cmp "$rectangle" runs/topology/rectangle-21-best.txt
           python3 -I problems/rectangle-21/verify.py "$rectangle"
+          heil="$RUNNER_TEMP/heilbronn-topology.txt"
+          PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 problems/heilbronn-13/topology_search.py --parent runs/lns/heilbronn-13-best.txt --seed 1 --budget 128 > "$heil"
+          cmp "$heil" runs/topology/heilbronn-13-best.txt
+          python3 -I problems/heilbronn-13/verify.py "$heil"
