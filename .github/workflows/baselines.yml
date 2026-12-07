@@ -65,3 +65,17 @@ jobs:
           fi
           grep -F 'invalid certificate: overlapping circles' rejection.log
           grep -F 'Failed check for square-26 (exit 1)' rejection.log
+
+  algebraic-contacts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check rational contact elimination and its disk specialization
+        shell: bash
+        run: |
+          deps="$RUNNER_TEMP/contact-elimination-deps"
+          python3 -m pip install --target "$deps" sympy==1.14.0 mpmath==1.3.0
+          PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest -v test_contact_elimination test_disk_contacts
