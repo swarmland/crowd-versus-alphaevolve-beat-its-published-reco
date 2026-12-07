@@ -106,6 +106,8 @@ Resume at the largest input generation. The output uses the smallest input seed 
 
 `hybrid_lp.py` optimizes affine approximations along a bounded direction. Each affine line caps the objective level, and their lower envelope is concave. The solver returns a floating-point step and predicted level. Problem-specific refiners must still quantize the candidate and run their exact certificate checks before accepting it.
 
+A positive `curvature` adds a quadratic penalty to the bounded proposal model. Sequential quadratic programming refiners can use this subproblem for a step along a gradient direction. Zero curvature retains the LP model. Both modes return numerical proposals for the exact domain checker.
+
 ## Hybrid benchmarks against the evolutionary archives
 
 Each benchmark starts from the pinned two-generation evolutionary result, uses seed 1, and tries 128 proposals. The linked certificates produce the exact scores below. Improvements are directional, with positive values better in either objective direction. The kissing run ties at 593.
