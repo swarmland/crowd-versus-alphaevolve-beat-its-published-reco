@@ -116,3 +116,27 @@ internal radius-sum difference is exactly
 `25114249178048617244417543407/10000000000000000000000000000000000000000`
 over the MILP witness. This difference is negligible for the radius sum.
 The last command reports the separate exact AlphaEvolve margins.
+
+## Multi-resolution cluster continuation
+
+Run from the repository root using the standard library.
+
+```sh
+python3 problems/square-26/multires_search.py --parent runs/sdp/square-26-best.txt --seed 1 --budget 128 > square-multires.txt
+python3 problems/square-26/verify.py square-multires.txt
+python3 verify_published_margins.py --candidate square-26 square-multires.txt
+```
+
+The search translates one to three disks together, then recomputes a
+conservative radius from each wall and every surrounding disk. The distance
+bound rounds a square root down on a rational grid. Exact acceptance
+checks every wall and all 325 pairs for every retained packing.
+
+The seed-1 budget-128 run raises the sum of radii by the exact fraction
+`1034612553857159128931821797582542074727/200000000000000000000000000000000000000000000000`
+against the pinned SDP fixture, a negligible improvement of about
+`5.17306e-9`. Larger sums are better. The margin to AlphaEvolve's
+published **2.635** is
+`172644022410359649412836067591980450682074727/200000000000000000000000000000000000000000000000`. The margin to the exact companion witness is
+`92739670735649412836067591980450682074727/200000000000000000000000000000000000000000000000`.
+[AlphaEvolve, Appendix B.12](https://arxiv.org/html/2506.13131v1#A2.SS12)
