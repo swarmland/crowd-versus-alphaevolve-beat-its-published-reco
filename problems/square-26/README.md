@@ -52,3 +52,10 @@ Shrink two nearby disks on a scratch copy and repair their neighborhood with qua
 
     python3 problems/square-26/repair.py --parent runs/hybrid/square-26-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/square-26/check_candidate.py candidate.txt
+
+## High-precision KKT basin polishing
+
+The polisher evaluates disk-to-wall and disk-to-disk clearances at 70-digit Decimal precision. It rationalizes the directional model, solves an exact KKT-checked subproblem and rounds to a 10⁻²⁴ grid. Exact containment and disjointness determine whether a proposal may be kept. A basin hop can temporarily loosen a local pair of disks while the archive preserves the best certified packing.
+
+    python3 basin_hop.py square-26 --parent runs/repair/square-26-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
+    python3 problems/square-26/check_candidate.py candidate.txt
