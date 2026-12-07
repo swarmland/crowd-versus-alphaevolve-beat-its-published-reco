@@ -18,7 +18,7 @@ from contact_homotopy import continue_intersection
 GRID_MASS = 10**34
 
 
-def propose(heights, samples, rng, limit):
+def propose(heights, samples, rng, limit, *, crossing_point=continue_intersection):
     active = sorted(range(len(samples)), key=lambda k: abs(samples[k]), reverse=True)[:8]
     directions = []
     models = []
@@ -36,7 +36,7 @@ def propose(heights, samples, rng, limit):
 
     rays = tuple(Ray(1, tuple((-a, -b) for a, b, _ in model)) for model in models)
     choice = select(rays)
-    t = polish_step(models[choice.ray], crossing_point=continue_intersection,
+    t = polish_step(models[choice.ray], crossing_point=crossing_point,
                     provisional=choice.step)
     mass = sum(heights)
     return quantize(heights, [t * Fraction(delta, mass) for delta in directions[choice.ray]])

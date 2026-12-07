@@ -218,3 +218,34 @@ objective of Problem 6.4(a), where lower is better.
 [VERIFY.md](../../VERIFY.md#19200-bin-continuation) gives the exact
 published and companion margins, the optional FFT proposal command,
 and the standalone direct and byte-packed verification commands.
+
+## Multi-resolution continuation at 150 bins
+
+From the repository root, run:
+
+```sh
+python3 problems/autoconvolution/multires_search.py --parent runs/sdp/autoconvolution-best.txt --seed 1 --budget 128 > signed-multires.txt
+python3 verify_published_margins.py --candidate autoconvolution signed-multires.txt
+```
+
+The search holds the number of bins at 150 and uses exact rational
+enclosures for crossings of the active quadratic peak models. Each
+accepted candidate has positive signed mass, and the direct and radix
+integer convolution scores must agree. Lower absolute peak divided
+by squared mass is better for Problem 6.4(a).
+
+The fixed run reduces the SDP fixture's bound by
+`146982111130071455287750252462790092224720522170949619485492676711801/10482201257870020960167712893081970650000000000000000000000000000000000000000000000`,
+a negligible internal change of about `1.40221e-17`. The exact margin
+to AlphaEvolve's published **1.4688** is
+`10993346500003279005769109778072617792633999821882158108945260930291818521835597176359/1666670000001333332666666350000033333350000000000000000000000000000000000000000000000000000`.
+The command also prints the margin to the exact 150-bin companion.
+The finer-grid construction establishes the stronger historical
+upper bound of about **1.45768550091**, with exact margins and a standalone
+checker in [VERIFY.md](../../VERIFY.md#19200-bin-continuation).
+[AlphaEvolve, Problem 6.4(a)](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem4)
+
+EinsteinArena Appendix A.5 uses the absolute value of the maximum of the
+convolution, which is Problem 6.4(b). The maximum of the absolute
+convolution in Problem 6.4(a) supplies the historical comparison here.
+[EinsteinArena, Appendix A.5](https://arxiv.org/html/2606.10402v2#A1.SS5)
