@@ -25,6 +25,8 @@ jobs:
         run: python3 verify_repair_benchmarks.py
       - name: Certify the novelty and KKT benchmark comparisons
         run: python3 verify_novelty_benchmarks.py
+      - name: Certify the symmetry-seeded CMA-ES benchmark comparisons
+        run: python3 verify_cma_benchmarks.py
       - name: Verify scoreboard scores against raw certificates
         run: python3 verify_scoreboard.py
       - name: Confirm an overlapping disk fails verification
