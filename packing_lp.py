@@ -4,7 +4,7 @@ from math import exp, hypot
 from hybrid_lp import maximize_lower_envelope
 
 
-def propose_disk(center, others, walls, rng, limit, padding):
+def propose_disk(center, others, walls, rng, limit, padding, *, curvature=0.0):
     x, y = center
     left, right, bottom, top = walls
     constraints = [
@@ -31,5 +31,6 @@ def propose_disk(center, others, walls, rng, limit, padding):
 
     direction = gx / norm, gy / norm
     lines = [(value, dx * direction[0] + dy * direction[1]) for value, dx, dy in constraints]
-    step, radius = maximize_lower_envelope(lines, limit)
+    step, _ = maximize_lower_envelope(lines, limit, curvature=curvature)
+    radius = min(value + slope * step for value, slope in lines)
     return x + step * direction[0], y + step * direction[1], radius - padding

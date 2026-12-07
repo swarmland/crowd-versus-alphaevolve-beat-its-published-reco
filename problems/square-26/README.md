@@ -45,3 +45,10 @@ For one selected disk, the hybrid solver combines the gradients of nearby walls 
 
     python3 problems/square-26/hybrid.py --parent runs/evolution/square-26-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/square-26/check_candidate.py candidate.txt
+
+## Destroy and repair local disk clusters
+
+Shrink two nearby disks on a scratch copy and repair their neighborhood with quadratic-regularized clearance steps. The fully repaired packing must improve the exact radius sum of the original witness and pass the full wall and pair checks.
+
+    python3 problems/square-26/repair.py --parent runs/hybrid/square-26-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/square-26/check_candidate.py candidate.txt
