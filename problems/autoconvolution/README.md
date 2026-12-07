@@ -87,3 +87,22 @@ A signed reversal seeds an equivalent convolution witness without changing its e
 
     python3 problems/autoconvolution/symmetry_search.py --parent runs/novelty/autoconvolution-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/autoconvolution/compare.py --candidate candidate.txt
+
+### MAP-Elites search with mass-preserving peak crossings
+
+Run from the repository root.
+
+```sh
+python3 problems/autoconvolution/map_search.py --parent runs/cma/autoconvolution-best.txt --seed 1 --budget 128 > convolution-map.txt
+python3 problems/autoconvolution/compare.py --candidate convolution-map.txt
+```
+
+The search partitions proposals by estimated peak location and the sign
+pattern of each height profile. A global sign flip orients the initial mass
+positively. A mass-preserving integer direction makes
+each active convolution coefficient quadratic in the line parameter.
+Interval Newton locates sign-bracketed peak crossings. The proposal model
+compares these crossings with endpoints and stationary points.
+The direct and signed radix methods independently certify archive scores.
+The pinned run reduces the CMA score by the exact amount
+`697375610657314159522227299498429814648653/3333340000002666665333332700000066666700000000000000000000`.
