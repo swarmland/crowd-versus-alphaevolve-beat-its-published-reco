@@ -1,0 +1,21 @@
+from pathlib import Path
+from random import Random
+import unittest
+
+from symmetry_search import search, symmetric
+from verify import check, read_circles
+
+
+class SquareSymmetryTests(unittest.TestCase):
+    def test_dihedral_seed_preserves_exact_score(self):
+        root = Path(__file__).resolve().parents[2]
+        parent = read_circles(root / "runs/novelty/square-26-best.txt")
+        self.assertEqual(check(symmetric(parent, Random(1))), check(parent))
+
+    def test_seeded_cma_active_search_is_reproducible_and_exact(self):
+        root = Path(__file__).resolve().parents[2]
+        parent = read_circles(root / "runs/novelty/square-26-best.txt")
+        candidate = search(parent, seed=1, budget=128)
+        self.assertGreater(check(candidate), check(parent))
+        self.assertEqual(search(parent, seed=1, budget=128), candidate)
+        self.assertEqual(search(parent, seed=1, budget=0), parent)

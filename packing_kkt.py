@@ -3,6 +3,7 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 from random import Random
 
+from active_branch import branch
 from kkt_polish import solve
 from packing_repair import shrink_cluster
 
@@ -13,7 +14,7 @@ def decimal(value):
     return Decimal(value.numerator) / Decimal(value.denominator)
 
 
-def propose(center, neighbors, walls, rng, limit):
+def propose(center, neighbors, walls, rng, limit, *, nodes=None):
     with localcontext() as ctx:
         ctx.prec = 70
         x, y = map(decimal, center)
@@ -40,7 +41,10 @@ def propose(center, neighbors, walls, rng, limit):
 
     dx, dy = direction
     model = [(Fraction(value), Fraction(a)*dx + Fraction(b)*dy) for value, a, b in lines]
-    step, _ = solve(model, limit, curvature=Fraction(3, 4))
+    if nodes is None:
+        step, _ = solve(model, limit, curvature=Fraction(3, 4))
+    else:
+        step = branch(model, limit, curvature=Fraction(3, 4), nodes=nodes).step
     radius = min(value + slope*step for value, slope in model)
     return center[0] + dx*step, center[1] + dy*step, radius - Fraction(2, GRID)
 
