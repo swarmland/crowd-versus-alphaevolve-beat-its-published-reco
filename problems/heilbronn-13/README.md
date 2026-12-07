@@ -38,3 +38,10 @@ The refiner validates an explicit parent, makes the requested number of seeded p
     python3 problems/heilbronn-13/refine.py --parent problems/heilbronn-13/improved-points.txt --seed 1 --budget 32 > candidate.txt
     python3 problems/heilbronn-13/check_candidate.py candidate.txt
     python3 elite_search.py heilbronn-13 --checkpoint local/heilbronn.json --generations 2
+
+## Hybrid triangle and hull search
+
+The hybrid solver computes gradients for the signed determinants and the current hull. It uses the quotient rule to form affine estimates for the normalized area of every triangle. A bounded LP chooses a trial length along a weighted near-active gradient. An exact full area calculation decides whether to keep the quantized motion, including when the hull or limiting triangle has changed.
+
+    python3 problems/heilbronn-13/hybrid.py --parent runs/evolution/heilbronn-13-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/heilbronn-13/check_candidate.py candidate.txt
