@@ -66,3 +66,19 @@ Seed an equivalent packing with exact square rotations and reflections. Mirrored
 
     python3 problems/square-26/symmetry_search.py --parent runs/novelty/square-26-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/square-26/check_candidate.py candidate.txt
+
+### MAP-Elites search with certified disk clearances
+
+Run from the repository root.
+
+```sh
+python3 problems/square-26/map_search.py --parent runs/cma/square-26-best.txt --seed 1 --budget 128 > square-map.txt
+python3 problems/square-26/verify.py square-map.txt
+```
+
+The proposal model moves one center at a time. Close disk and wall counts
+define the behavior cells. An exact lower enclosure of each potentially
+limiting pair's contact distance supplies the trial radius. The search rounds
+the radius downward and checks every wall and pair before archive admission.
+The pinned run increases the radius sum by
+`9800347758019943641/500000000000000000000000000000` over the CMA parent.
