@@ -123,3 +123,19 @@ Each benchmark starts from the pinned two-generation evolutionary result, uses s
 <!-- hybrid-benchmarks:end -->
 
 Run `python3 verify_hybrid_benchmarks.py` to recheck the published raw certificates and rerun all five hybrid searches. CI rejects any regression and requires a strict exact rerun gain for every recorded improvement. Rerun certificates can differ across floating-point runtimes. Both the published and rerun witnesses must independently pass exact verification.
+
+## SQP repair benchmarks against the hybrid witnesses
+
+The recorded repair runs use seed 1 and a budget of 128 proposals. Each report pins the raw hybrid parent and the raw repaired candidate. Positive exact differences indicate an improvement for either objective direction. The kissing result is a tie at 593.
+
+<!-- repair-benchmarks:start -->
+| Problem | Exact hybrid score | Exact repair score | Exact improvement |
+| --- | ---: | ---: | ---: |
+| Kissing number in 11 dimensions | [593](runs/evolution/kissing-11-best.txt) | [593](runs/evolution/kissing-11-best.txt) | [0](runs/repair/kissing-11.json) |
+| 26 circles in a unit square | [2635863213684611/1000000000000000](runs/hybrid/square-26-best.txt) | [2635863214141551/1000000000000000](runs/repair/square-26-best.txt) | [22847/50000000000000](runs/repair/square-26.json) |
+| 21 circles in a perimeter-four rectangle | [2365832347419617121/1000000000000000000](runs/hybrid/rectangle-21-best.txt) | [2365832350369316899/1000000000000000000](runs/repair/rectangle-21-best.txt) | [1474849889/500000000000000000](runs/repair/rectangle-21.json) |
+| 13-point convex-region Heilbronn problem | [38484348861488560950272426205874758330778586726616080803229084194/1243963115165043676850447763959975404309958818310182962187030956729](runs/hybrid/heilbronn-13-best.txt) | [96210872153899248026303310358179185701936476149516795466867040093732487109892915650103186189231045/3109907787912538471060711653472391578352002614287517344072013893992789995923480551465389264759234126](runs/repair/heilbronn-13-best.txt) | [24883898191067770335318101480159623759359879118306657393750777317585425820477709112564120121672140002317014152484711505552286724299967152631894596271929/429845619969745702222327562519725337022744072273397912684874614288169571598393845744083841343162259996347604984888524058826058535619403146937867019165183824787348206](runs/repair/heilbronn-13.json) |
+| Signed autoconvolution | [40616777924778746947096163321/27777777777772222222222222500](runs/hybrid/autoconvolution-best.txt) | [81233555849539300847585012806773299/55555555555544444444444445000000000](runs/repair/autoconvolution-best.txt) | [18193046607313835226701/55555555555544444444444445000000000](runs/repair/autoconvolution.json) |
+<!-- repair-benchmarks:end -->
+
+Run `python3 verify_repair_benchmarks.py` to check the exact published witnesses, rerun all five repairs, and verify their comparisons. CI requires a strict exact rerun gain for each recorded improvement and rejects any regression. Raw rerun certificates can vary across floating-point runtimes and must pass the same exact checks.
