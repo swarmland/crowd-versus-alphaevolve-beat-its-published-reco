@@ -47,11 +47,12 @@ def compare(parent, result):
     return reference, certify(result)
 
 
-def search(parent, factor, seed, restarts, iterations):
+def search(parent, factor, seed, restarts, iterations, *, fft=False):
     """Propose smoother peak profiles, retaining only exact improvements."""
     import numpy as np
     from scipy.optimize import minimize
     from scipy.special import logsumexp
+    from scipy.signal import correlate, fftconvolve
 
     start = lift(parent, factor)
     size = len(start)
@@ -64,12 +65,14 @@ def search(parent, factor, seed, restarts, iterations):
         mass = x.sum()
         if mass <= 0:
             return np.inf, np.zeros_like(x)
-        convolution = np.convolve(x, x)
+        convolution = fftconvolve(x, x) if fft else np.convolve(x, x)
         magnitude = np.maximum(np.abs(convolution), 1e-250)
         logs = power * np.log(magnitude)
         normalizer = logsumexp(logs)
         weights = np.exp(logs - normalizer) * np.sign(convolution) / magnitude
-        gradient = 2 * np.correlate(weights, x, mode="valid") - 2 / mass
+        variation = (correlate(weights, x, mode="valid", method="fft") if fft
+                     else np.correlate(weights, x, mode="valid"))
+        gradient = 2 * variation - 2 / mass
         return normalizer / power - 2 * np.log(mass), gradient
 
     for restart in range(restarts):
@@ -105,6 +108,7 @@ def main():
     parser.add_argument("--seed", type=int, default=3)
     parser.add_argument("--restarts", type=int, default=3)
     parser.add_argument("--iterations", type=int, default=500)
+    parser.add_argument("--fft", action="store_true", help="Use FFT proposal arithmetic during search.")
     args = parser.parse_args()
     if args.factor < 2 or args.restarts < 1 or args.iterations < 1:
         parser.error("factor must be at least two and search budgets must be positive")
@@ -112,7 +116,7 @@ def main():
     try:
         parent = load(args.parent)
         if args.search:
-            result = search(parent, args.factor, args.seed, args.restarts, args.iterations)
+            result = search(parent, args.factor, args.seed, args.restarts, args.iterations, fft=args.fft)
         else:
             result = load(args.candidate)
         old, new = compare(parent, result)

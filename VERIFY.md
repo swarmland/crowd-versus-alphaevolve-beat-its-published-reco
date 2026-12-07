@@ -84,3 +84,39 @@ direct and signed-radix checker is also available through
 
 The upper bound is approximately **1.45788333980**. The exact margin below
 AlphaEvolve's published result is approximately **0.01091666020**.
+
+## 4,800-bin and 9,600-bin continuation
+
+These are exact historical comparisons for the same signed maximum-absolute
+objective in Problem 6.4(a). A valid function supplies an upper bound,
+so a smaller value is stronger. AlphaEvolve published 1.4688 after the
+prior human bound of 1.4993. [AlphaEvolve, Problem 6.4](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem4)
+
+~~~sh
+git clone --single-branch --branch swarmland/fft-signed-grid-9600 https://github.com/swarmland/crowd-versus-alphaevolve-beat-its-published-reco.git verify-signed-c3-9600
+cd verify-signed-c3-9600
+git rev-parse HEAD
+python3 -I problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-4800.txt --bins 4800 --companion problems/autoconvolution/heights.txt
+python3 -I problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-9600.txt --bins 9600 --companion problems/autoconvolution/heights.txt
+~~~
+
+The floating-point FFT is used during the optional proposal search.
+The standalone checker reads every height as an exact rational number
+and evaluates every coefficient after clearing denominators.
+For the larger witness that is 19,199 signed knot coefficients.
+The direct and signed-radix checks in the repository independently
+recover the same exact objective.
+
+| Item | Exact value |
+| --- | --- |
+| [4,800-bin certificate](problems/autoconvolution/fine-heights-4800.txt) SHA-256 | befa2f0cb12c28f7b0c06562ec4ef68d47f9bce4f18944dbf520e81f54e03ddb |
+| 4,800-bin upper bound | 8396681801413492587968882601336268800/5759999999999998939200000000000048841 |
+| 4,800-bin margin below AlphaEvolve's published 1.4688 | 39753874116566158705048374164876836038/3599999999999999337000000000000030525625 |
+| 4,800-bin margin below AlphaEvolve's exact companion | 160343093039155647734002898219557958787545695473682664800/14570270260712088614911973652189976114873079763758871321003 |
+| [9,600-bin certificate](problems/autoconvolution/fine-heights-9600.txt) SHA-256 | 30c8fb856589abaa1b7f3f20a313d85d7e103a5ae9642a5646e9077b7780ef93 |
+| 9,600-bin upper bound | 134346029884442956555889671243641676800/92160000000000160492800000000069872881 |
+| 9,600-bin margin below AlphaEvolve's published 1.4688 | 636611322223299484959355472788095304758/57600000000000100308000000000043670550625 |
+| 9,600-bin margin below AlphaEvolve's exact companion | 2567712816183047550709950049476712726809697054245036488800/233124324171393866748618310974747288500062499814330757084323 |
+
+The 9,600-bin bound is approximately **1.45774772010**. The exact margin
+below AlphaEvolve's printed bound is approximately **0.01105227990**.
