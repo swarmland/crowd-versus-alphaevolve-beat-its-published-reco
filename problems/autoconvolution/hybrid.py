@@ -23,7 +23,7 @@ def variation(heights, direction):
     return coefficients
 
 
-def propose(heights, rng, limit):
+def propose(heights, rng, limit, *, curvature=0.0):
     coefficients = convolve(heights)
     active = sorted(range(len(coefficients)), key=lambda k: abs(coefficients[k]), reverse=True)[:12]
     peak = abs(coefficients[active[0]])
@@ -45,7 +45,7 @@ def propose(heights, rng, limit):
     slopes = variation(heights, direction)
     lines = [line for value, slope in zip(coefficients, slopes)
              for line in ((-value, -slope), (value, slope))]
-    step, _ = maximize_lower_envelope(lines, limit)
+    step, _ = maximize_lower_envelope(lines, limit, curvature=curvature)
     return [step * value for value in direction]
 
 
@@ -57,15 +57,16 @@ def quantize(heights, normalized_change):
     return [height + change for height, change in zip(heights, changes)]
 
 
-def search(heights, seed, budget):
+def search(heights, seed, budget, *, curvature=0.0, grid_scale=GRID_REFINEMENT):
     rng = Random(seed)
     original = heights
     initial = reference = score(heights)
     # Scaling preserves the exact score and allows finer integer transfers.
-    heights = [height * GRID_REFINEMENT for height in heights]
+    heights = [height * grid_scale for height in heights]
     mass = sum(heights)
     for _ in range(budget):
-        change = propose([height / mass for height in heights], rng, 10 ** rng.uniform(-13, -4))
+        change = propose([height / mass for height in heights], rng, 10 ** rng.uniform(-13, -4),
+                         curvature=curvature)
         candidate = quantize(heights, change)
         if candidate != heights:
             achieved = score(candidate)

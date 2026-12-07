@@ -66,3 +66,10 @@ This solver estimates the gradients of the largest signed convolution coefficien
 
     python3 problems/autoconvolution/hybrid.py --parent runs/evolution/autoconvolution-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/autoconvolution/compare.py --candidate candidate.txt
+
+### Destroy and repair a signed block
+
+Transfer a small integer amount between two bins in a seeded eight-bin block on a scratch copy. Repair the signed peaks with positive-curvature QP steps. The reported parent changes only after a strict improvement passes both direct and signed-radix certificate checks.
+
+    python3 problems/autoconvolution/repair.py --parent runs/hybrid/autoconvolution-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/autoconvolution/compare.py --candidate candidate.txt
