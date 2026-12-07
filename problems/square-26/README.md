@@ -1,0 +1,14 @@
+# Packing 26 circles in the unit square
+
+| Objective | Published lower bound (2025) | Certified radius sum |
+| --- | ---: | ---: |
+| Maximize the sum of 26 radii | 2.635 | 65896568910342453 / 25000000000000000 |
+
+From the repository root, run the following with Python 3 (standard library only).
+
+    python3 problems/square-26/verify.py
+    python3 -m unittest discover -s problems/square-26 -v
+
+Each row gives x, y, radius. The verifier treats the decimal literals as exact rationals. A disk lies in the unit square when its positive radius is at most the distance from its center to each wall. For every unordered pair the squared center distance must be at least the squared sum of the radii. Exact tangencies are admissible. A feasible packing establishes a lower bound on the maximum. Supply an alternate file as the verifier's first argument to test another candidate.
+
+The certificate comes from Novikov et al. (2025), [AlphaEvolve companion notebook, B.12 construction 1](https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb). Copyright 2025 Google DeepMind Technologies Limited. Coordinates and radii are reproduced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reformatted into whitespace-separated triples. The new code uses the project MIT license.
