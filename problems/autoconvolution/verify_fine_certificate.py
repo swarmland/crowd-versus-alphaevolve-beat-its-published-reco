@@ -1,4 +1,4 @@
-"""Standalone exact checker for the 1,200-bin signed C3 upper bound."""
+"""Standalone exact checker for the refined signed C3 upper bounds."""
 
 import argparse
 from fractions import Fraction
@@ -43,10 +43,11 @@ def check(path, bin_count):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("certificate", type=Path)
+    parser.add_argument("--bins", type=int, choices=(1200, 2400), default=1200)
     parser.add_argument("--companion", type=Path, help="Also recertify the 150-bin AlphaEvolve witness.")
     args = parser.parse_args()
     try:
-        candidate, knot, digest = check(args.certificate, 1200)
+        candidate, knot, digest = check(args.certificate, args.bins)
         margin = PAPER_UPPER_BOUND - candidate
         if margin <= 0:
             raise ValueError("the candidate does not improve the published 1.4688 bound")
@@ -58,7 +59,8 @@ def main():
         parser.exit(1, f"verification failed: {error}\n")
 
     print(f"Certificate SHA-256 = {digest}")
-    print(f"Checked 1200 signed heights and 2399 knot coefficients. Peak coefficient index = {knot}.")
+    print(f"Checked {args.bins} signed heights and {2 * args.bins - 1} knot coefficients. "
+          f"Peak coefficient index = {knot}.")
     print(f"Exact upper bound for C3 = {candidate}")
     print("AlphaEvolve's published upper bound for C3 = 1.4688")
     print(f"Exact margin below 1.4688 = {margin}")

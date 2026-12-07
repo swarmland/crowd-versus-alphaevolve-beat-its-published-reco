@@ -51,3 +51,36 @@ companion, or a candidate that fails to beat 1.4688.
 The certified bound is approximately **1.45819723501**. The exact
 published-margin fraction above is approximately **0.010602765**.
 These results establish the historical comparison to AlphaEvolve.
+
+## 2,400-bin continuation
+
+A fourth grid doubling creates new sub-bin degrees of freedom for the
+same signed objective. The new witness certifies the following historical
+comparison for Problem 6.4(a). Lower is better. The printed 1.4688 is
+AlphaEvolve's own upper bound and 1.4993 is the cited prior human result.
+[AlphaEvolve, Problem 6.4](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem4)
+
+Fresh clone and standalone check:
+
+~~~sh
+git clone --single-branch --branch swarmland/continue-signed-grid-2400 https://github.com/swarmland/crowd-versus-alphaevolve-beat-its-published-reco.git verify-signed-c3-2400
+cd verify-signed-c3-2400
+git rev-parse HEAD
+python3 -I problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-2400.txt --bins 2400 --companion problems/autoconvolution/heights.txt
+~~~
+
+The checker evaluates the 4,799 signed knot coefficients with exact
+integers after clearing rational denominators. The independent
+direct and signed-radix checker is also available through
+[the finer-grid command](problems/autoconvolution/finer_grid.py).
+
+| Item | Exact value |
+| --- | --- |
+| [2,400-bin certificate](problems/autoconvolution/fine-heights-2400.txt) SHA-256 | 2aca948265785c1f6ea3f63737b7f65c44a9c2f92bf628a7dc9fe8dfa24b9563 |
+| Certified upper bound | 233261334368330338404937103953124000/160000000000000045600000000000003249 |
+| Margin below AlphaEvolve's published 1.4688 | 1091666019793580357714310029300482582/100000000000000028500000000000002030625 |
+| Margin below the exact AlphaEvolve companion | 4402945425108677061049200427605539582976373762672220800/404729729464224873633252897304064329847868932913997930467 |
+| Margin below the 1,200-bin result | 4520090987676168828021888979942800142165490167759231748003248104700/14400000000000023016000000000011891770000000002153722200000000126090441 |
+
+The upper bound is approximately **1.45788333980**. The exact margin below
+AlphaEvolve's published result is approximately **0.01091666020**.

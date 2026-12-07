@@ -165,3 +165,15 @@ witness as `--parent` to replay the subsequent grid doublings.
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --search --seed 3 --restarts 3 --iterations 500 > fine-heights-300.txt
 ```
+
+### Continue the search at 2,400 bins
+
+Starting with the 1,200-bin witness, two seeded restarts on another doubled
+grid yielded the [2,400-bin certificate](fine-heights-2400.txt).
+The exact standalone check and historical margins are in
+[VERIFY.md](../../VERIFY.md#2400-bin-continuation).
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-1200.txt --search --seed 3 --restarts 2 --iterations 500 > fine-heights-2400.txt
+python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-1200.txt --candidate problems/autoconvolution/fine-heights-2400.txt
+~~~

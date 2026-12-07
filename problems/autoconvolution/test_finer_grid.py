@@ -39,5 +39,18 @@ class FinerGridTests(unittest.TestCase):
             "596405530713279553222534756876689162/56250000000000073875000000000024255625"))
 
 
+    def test_2400_bin_continuation_certifies_the_historical_margin(self):
+        folder = Path(__file__).resolve().parent
+        parent = load(folder / "fine-heights-1200.txt")
+        candidate = load(folder / "fine-heights-2400.txt")
+        self.assertEqual(len(candidate), 2400)
+        old, new = compare(parent, candidate)
+        self.assertGreater(old, new)
+        self.assertEqual(new, Fraction(
+            "233261334368330338404937103953124000/160000000000000045600000000000003249"))
+        self.assertEqual(PAPER_BOUND - new, Fraction(
+            "1091666019793580357714310029300482582/100000000000000028500000000000002030625"))
+
+
 if __name__ == "__main__":
     unittest.main()
