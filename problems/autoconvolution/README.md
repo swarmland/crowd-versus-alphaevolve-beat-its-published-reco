@@ -59,3 +59,10 @@ The refiner clears denominators in an explicit parent, keeping the ratio unchang
     python3 problems/autoconvolution/refine.py --parent runs/autoconvolution-winner.txt --seed 1 --budget 32 > candidate.txt
     python3 problems/autoconvolution/compare.py --candidate candidate.txt
     python3 elite_search.py autoconvolution --checkpoint local/autoconvolution.json --generations 2
+
+### Hybrid signed-peak refinement
+
+This solver estimates the gradients of the largest signed convolution coefficients. It projects their weighted gradient into mass-preserving directions. A bounded LP minimizes the predicted maximum absolute coefficient along a direction. The solver first scales the parent heights by 1000 to allow finer integer moves without changing the objective. Rounded transfers preserve the rescaled mass, and exact direct and radix computations certify the result.
+
+    python3 problems/autoconvolution/hybrid.py --parent runs/evolution/autoconvolution-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/autoconvolution/compare.py --candidate candidate.txt
