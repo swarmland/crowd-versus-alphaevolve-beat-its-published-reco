@@ -92,3 +92,12 @@ These two-generation runs used seed 1, two trials per generation, a budget of 32
 <!-- evolution-gaps:end -->
 
 Run `python3 verify_evolution_gaps.py` to recreate each uninterrupted and resumed search, compare their full checkpoints, and verify the raw winners and exact differences. CI runs the same check.
+
+### Merge evolutionary checkpoints
+
+Merge compatible checkpoints from different seeds to retain the best exact-certified witnesses. The inputs must share the problem, initial witness, proposal budget and number of trials per generation.
+
+    python3 merge_archives.py --output local/merged.json local/search-a.json local/search-b.json
+    python3 elite_search.py kissing-11 --checkpoint local/merged.json --generations 3
+
+Resume at the largest input generation. The output uses the smallest input seed and largest input capacity unless `--seed` or `--capacity` is supplied. To resume an explicitly overridden run, pass the chosen settings to `elite_search.py`. The merge revalidates each certificate and digest, and saves to a new checkpoint path.
