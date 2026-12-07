@@ -48,7 +48,7 @@ def render():
     ]
     for problem in PROBLEMS:
         slug = problem.folder
-        path = STRUCTURAL.get(slug, Path("runs/sdp") / f"{slug}-best.txt")
+        path = STRUCTURAL.get(slug, Path("runs/multires") / f"{slug}-best.txt")
         baseline = Path("problems") / slug / problem.baseline
         source, paper = baseline_score(problem), printed_value(problem)
         achieved = candidate_score(problem, ROOT / path, structural=slug in STRUCTURAL)
