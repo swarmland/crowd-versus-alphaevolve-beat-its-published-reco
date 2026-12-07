@@ -30,3 +30,11 @@ The seeded solver starts from `grown-circles.txt`. Each trial selects a disk and
     python3 problems/square-26/seeded_search.py --seed 1 --budget 128 > candidate.txt
     python3 problems/square-26/check_candidate.py candidate.txt
     python3 parallel_search.py square-26 --seeds 1 2 3 --budget 128 --workers 3
+
+## Refine an archived packing
+
+The local refiner starts from an explicit parent certificate. It makes the requested number of seeded center proposals, then tries exact rational radius increases at up to 18 precision levels. All accepted changes preserve unit-square containment and disjoint interiors. A budget of zero revalidates and returns the parent.
+
+    python3 problems/square-26/refine.py --parent runs/square-26-winner.txt --seed 1 --budget 32 > candidate.txt
+    python3 problems/square-26/check_candidate.py candidate.txt
+    python3 elite_search.py square-26 --checkpoint local/square-26.json --generations 2
