@@ -1,8 +1,9 @@
 """Map disk-contact neighborhoods and refine pair clearances exactly."""
 
 from fractions import Fraction
-from math import floor, isqrt
+from math import floor
 
+from algebraic_bounds import sqrt_lower
 from interval_newton import enclose_root
 from map_elites import search as map_elites
 from packing_kkt import propose as propose_center
@@ -13,8 +14,7 @@ CONTACT_TOLERANCE = Fraction(1, 100_000)
 
 
 def distance_lower(squared):
-    scaled = squared * BRACKET_GRID**2
-    return Fraction(isqrt(scaled.numerator // scaled.denominator), BRACKET_GRID)
+    return sqrt_lower(squared, BRACKET_GRID)
 
 
 def disk_clearance(x, y, neighbors, walls):

@@ -377,3 +377,12 @@ its allocation and acceptance counts.
 
 Run `python3 -m unittest -v test_resolution_search` for fixed-budget
 checks, strict ties, minimization, and a finer-level improvement fixture.
+
+### Exact quadratic comparisons
+
+`algebraic_bounds.surd_sign` compares rational expressions of the form
+`a + b*sqrt(d)` by sign and exact squaring. `sqrt_enclosure` brackets a
+nonnegative square root on a rational grid, and the disk-clearance routines
+use its lower-endpoint helper for outward rounding. Run
+`python3 -m unittest -v test_algebraic_bounds` to exercise strict signs,
+cancellation, and the adjacent grid endpoints.
