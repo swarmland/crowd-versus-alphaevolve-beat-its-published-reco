@@ -12,7 +12,7 @@ CENTER_GRID = 10**30
 CONTACT_TOLERANCE = Fraction(1, 100_000)
 
 
-def _distance_lower(squared):
+def distance_lower(squared):
     scaled = squared * BRACKET_GRID**2
     return Fraction(isqrt(scaled.numerator // scaled.denominator), BRACKET_GRID)
 
@@ -24,7 +24,7 @@ def disk_clearance(x, y, neighbors, walls):
     pairs = []
     for u, v, radius in neighbors:
         squared = (x-u)**2 + (y-v)**2
-        pairs.append((squared, radius, _distance_lower(squared)))
+        pairs.append((squared, radius, distance_lower(squared)))
 
     width = Fraction(1, BRACKET_GRID)
     coarse_radius = min(*wall_clearances, *(lo-r for _, r, lo in pairs))
