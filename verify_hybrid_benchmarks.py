@@ -23,6 +23,9 @@ class Benchmark:
     parent_key: str
     parent_label: str
     directory: Path
+    budget: int = BUDGET
+    hops: int = 0
+    capacity: int = 4
 
 
 HYBRID = Benchmark("hybrid", "hybrid.py", Path("runs/evolution"), "best",
@@ -30,12 +33,14 @@ HYBRID = Benchmark("hybrid", "hybrid.py", Path("runs/evolution"), "best",
 
 
 def run_candidate(suite, problem, parent, output):
-    script = ROOT / "problems" / problem.folder / suite.script
-    run = subprocess.run(
-        [sys.executable, "-B", str(script), "--parent", str(parent),
-         "--seed", str(SEED), "--budget", str(BUDGET)],
-        cwd=ROOT, capture_output=True, timeout=90, check=False,
-    )
+    if suite.hops:
+        entry = [str(ROOT / suite.script), problem.folder,
+                 "--hops", str(suite.hops), "--capacity", str(suite.capacity)]
+    else:
+        entry = [str(ROOT / "problems" / problem.folder / suite.script)]
+    command = [sys.executable, "-B", *entry, "--parent", str(parent),
+               "--seed", str(SEED), "--budget", str(suite.budget)]
+    run = subprocess.run(command, cwd=ROOT, capture_output=True, timeout=90, check=False)
     if run.returncode:
         raise ValueError(f"{problem.folder}: {suite.kind} run failed: {run.stderr.decode().strip()}")
     output.write_bytes(run.stdout)
@@ -85,7 +90,7 @@ def compare(suite, problem, folder, directory, record):
         "problem": problem.folder,
         "direction": "minimize" if minimize else "maximize",
         "seed": SEED,
-        "budget": BUDGET,
+        "budget": suite.budget,
         suite.parent_label: {
             "score": str(reference_score), "path": reference.as_posix(),
             "sha256": sha256(reference_bytes).hexdigest(),
@@ -96,6 +101,8 @@ def compare(suite, problem, folder, directory, record):
         },
         "improvement": str(gain),
     }
+    if suite.hops:
+        result.update(hops=suite.hops, archive_capacity=suite.capacity)
     summary_path = folder / f"{problem.folder}.json"
     text = json.dumps(result, indent=2) + "\n"
     if record:

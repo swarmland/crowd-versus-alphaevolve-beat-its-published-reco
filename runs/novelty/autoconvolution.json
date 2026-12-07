@@ -1,0 +1,19 @@
+{
+  "problem": "autoconvolution",
+  "direction": "minimize",
+  "seed": 1,
+  "budget": 16,
+  "repair": {
+    "score": "81233555849539300847585012806773299/55555555555544444444444445000000000",
+    "path": "runs/repair/autoconvolution-best.txt",
+    "sha256": "77589791b02514db61546e9d316b0a1cc5ee71d18cd670d7d70cf83c2eb6b799"
+  },
+  "novelty": {
+    "score": "243701154950196008245220054549652051718113159533/166667000000133333266666635000003333335000000000",
+    "path": "runs/novelty/autoconvolution-best.txt",
+    "sha256": "0deab7cbfdb1ab9d9a8363f58aad047c9eaefbc9212da352be883b5775d38db7"
+  },
+  "improvement": "173050222171820821860240025290091/41666750000033333316666658750000833333750000000",
+  "hops": 3,
+  "archive_capacity": 4
+}
