@@ -56,3 +56,10 @@ The hybrid solver follows the tangent-space gradients of the closest angular con
     python3 problems/kissing-11/check_candidate.py candidate.txt
 
 The solver reports the exact count compared with the supplied archive. Only a count above 593 passes the final strict gate.
+
+## Destroy and repair angular neighborhoods
+
+The repair solver removes up to three directions closest to a seeded probe and searches the vacant neighborhood using positive-curvature angular QP steps. It tries to restore removed directions after the extension search. Every new or restored direction passes the exact angle predicate, and an incomplete repair cannot replace the parent.
+
+    python3 problems/kissing-11/repair.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
