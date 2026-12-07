@@ -44,3 +44,41 @@ class BoundedLPTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 maximize_lower_envelope(lines, limit)
+
+
+def exact_quadratic_optimum(lines, limit, curvature):
+    candidates = [Fraction(0), Fraction(limit)]
+    for (_, slope) in lines:
+        step = Fraction(slope, curvature)
+        if 0 < step < limit:
+            candidates.append(step)
+    for (a, b), (c, d) in combinations(lines, 2):
+        if b != d:
+            step = Fraction(c-a, b-d)
+            if 0 < step < limit:
+                candidates.append(step)
+    return max(min(a + b*step for a, b in lines) - curvature*step**2/2 for step in candidates)
+
+
+class BoundedQPTests(unittest.TestCase):
+    def test_stationary_point_and_nonsmooth_optimum(self):
+        self.assertEqual(maximize_lower_envelope([(2, 3)], 5, curvature=2), (1.5, 4.25))
+        step, value = maximize_lower_envelope([(0, 3), (4, -1)], 5, curvature=1)
+        self.assertAlmostEqual(step, 1.0)
+        self.assertAlmostEqual(value, 2.5)
+
+    def test_matches_exact_stationary_points_and_breakpoints(self):
+        rng = Random(11)
+        for _ in range(64):
+            limit = rng.randint(1, 7)
+            curvature = rng.randint(1, 10)
+            lines = [(rng.randint(-15, 15), rng.randint(-8, 12)) for _ in range(7)]
+            step, value = maximize_lower_envelope(lines, limit, curvature=curvature)
+            self.assertTrue(0 <= step <= limit)
+            self.assertAlmostEqual(value, float(exact_quadratic_optimum(lines, limit, curvature)),
+                                   places=11)
+
+    def test_rejects_invalid_curvature(self):
+        for curvature in (-1, float("inf"), float("nan")):
+            with self.assertRaisesRegex(ValueError, "curvature"):
+                maximize_lower_envelope([(2, 3)], 5, curvature=curvature)

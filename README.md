@@ -121,3 +121,5 @@ Each benchmark starts from the pinned two-generation evolutionary result, uses s
 <!-- hybrid-benchmarks:end -->
 
 Run `python3 verify_hybrid_benchmarks.py` to recheck the published raw certificates and rerun all five hybrid searches. CI rejects any regression and requires a strict exact rerun gain for every recorded improvement. Rerun certificates can differ across floating-point runtimes. Both the published and rerun witnesses must independently pass exact verification.
+
+A positive `curvature` adds a quadratic penalty to the bounded proposal model. Sequential quadratic programming refiners can use this subproblem for a step along a gradient direction. Zero curvature retains the LP model. Both modes return numerical proposals for the exact domain checker.
