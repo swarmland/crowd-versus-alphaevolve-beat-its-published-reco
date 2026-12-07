@@ -171,3 +171,5 @@ Run `python3 verify_novelty_benchmarks.py` to reproduce the five benchmark runs 
 The standard-library diagonal CMA-ES proposer mirrors Gaussian samples about the current mean, ranks proposals, and updates the mean, evolution paths, per-axis variances and step size. This is a separable search model for bounded proposal generation. Each problem still certifies the geometry or exact objective independently.
 
 The adaptation follows the CMA-ES tutorial and the diagonal covariance variant. [Hansen’s tutorial](https://arxiv.org/abs/1604.00772), [Ros and Hansen’s separable CMA-ES paper](https://hal.inria.fr/inria-00287367).
+
+`active_branch.py` splits bounded rational proposal intervals at active-line crossings or stationary points. Each interval upper bound is the minimum of the separate line-quadratic maxima. The solver returns a feasible proposal and an enclosing model bound even when the node budget ends early. The bound concerns the local proposal model. The problem's exact verifier still decides whether a raw candidate is valid.
