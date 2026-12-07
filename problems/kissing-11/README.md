@@ -28,3 +28,13 @@ The search tries signed coordinate directions, seeded sums and differences of wi
     python3 problems/kissing-11/check_candidate.py candidate.txt
 
 Search writes the candidate to stdout and reports additions or budget exhaustion on stderr. The default run finds no new directions and emits the 593-vector witness. The candidate checker reports a new lower bound only after it validates every pair and confirms the count is strictly above the exact 2025 reference of 593. Both commands use only the standard library.
+
+## Seeded angle search
+
+The seeded search starts from random floating-point directions and repels each near miss from its closest existing direction. It rounds each proposal to an integer vector. Exact integer angle checks against all retained directions determine whether it can extend the certificate.
+
+    python3 problems/kissing-11/seeded_search.py --seed 1 --budget 128 > candidate.txt
+    python3 problems/kissing-11/check_candidate.py candidate.txt
+    python3 parallel_search.py kissing-11 --seeds 1 2 3 --budget 128 --workers 3
+
+Use the checker's `--score-only` mode to certify a feasible direction count independently of strict improvement. The parallel report uses that mode and still requires a count above 593 to select a winner. Fixed seeds and a fixed proposal budget make the candidate generation repeatable on the same runtime.
