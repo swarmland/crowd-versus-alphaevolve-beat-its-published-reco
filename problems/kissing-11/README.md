@@ -137,3 +137,20 @@ cmp structural-candidate.txt problems/kissing-11/algebraic-604.txt
 
 The extension pass checks 5,382 further candidates in the integral
 norm-four and mixed frame orbits. Its scope is those two finite families.
+
+### Fixed-parent SDP angular insertion benchmark
+
+Run from the repository root.
+
+```sh
+python3 problems/kissing-11/sdp_search.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > kissing-sdp.txt
+python3 problems/kissing-11/check_candidate.py --score-only kissing-sdp.txt
+```
+
+The moment objective favors tangent directions with higher mean angular
+slack across nearby contacts. Seeded hyperplane rounding supplies the
+direction signs. Rational polishing evaluates a shortlist of angular
+constraints exactly and the integer admission gate checks each rounded
+direction against every existing direction. The fixed-parent run ties
+the MILP witness at 593 and returns it byte for byte. The structural
+604-direction reproduction has its own algebraic checker above.
