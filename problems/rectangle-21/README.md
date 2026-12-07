@@ -183,3 +183,36 @@ The exact margin to that notebook is
 `840744583222957710677950036793860443396139/500000000000000000000000000000000000000000000000`.
 [AlphaEvolve 2025, Appendix B.13](https://arxiv.org/html/2506.13131v1#A2.SS13)
 [DeepMind's pinned notebook](https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/maths/circle_packing/verification.ipynb)
+
+## CP-SAT contacts across exact perimeter-four frames
+
+For each disk cluster, the search tries the parent frame and bounded
+narrower and wider frames of exact semiperimeter two. Each frame starts
+from rationally isolated contact roots and contributes a separate
+integer model with one choice per moving disk. All fixed and moving
+disks are checked against the complete packing.
+
+Seed 1 and budget 128 produce 14 shortlisted proposals and 12 accepted
+moves. The enclosed footprint has exact perimeter
+`499999999999999999999999999999999999999999999553/125000000000000000000000000000000000000000000000`.
+Its width matches the SIMD-LNS footprint and its bounding height is
+smaller by exactly `1647/1000000000000000000000000000000000000000000000000`.
+The exact radius sum is
+`1182916178701594422168528867248864839229830996177/500000000000000000000000000000000000000000000000`.
+The gain over the fixed SIMD-LNS witness is
+`797567105409094649414022684693800019/250000000000000000000000000000000000000000000000`,
+about 3.19e-12 and negligible.
+
+The historical [2025 printed threshold is 2.3658](https://arxiv.org/html/2506.13131v1#A2.SS13).
+The exact margins over that printed threshold and the exact B.13
+companion, respectively, are
+`16178701594422168528867248864839229830996177/500000000000000000000000000000000000000000000000` and
+`111993212857168528867248864839229830996177/500000000000000000000000000000000000000000000000`.
+
+```sh
+python3 -m pip install ortools==9.15.6755
+python3 problems/rectangle-21/topology_search.py --parent runs/lns/rectangle-21-best.txt --seed 1 --budget 128 > rectangle-topology.txt
+cmp rectangle-topology.txt runs/topology/rectangle-21-best.txt
+python3 -I problems/rectangle-21/verify.py rectangle-topology.txt
+python3 verify_published_margins.py --candidate rectangle-21 rectangle-topology.txt
+```
