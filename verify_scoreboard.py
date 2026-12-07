@@ -29,14 +29,14 @@ PROBLEMS = (
     Problem("square-26", "26 circles in a unit square", "≥ 2.635",
             "circles.txt", rf"sum of radii = {EXACT} >=", "grown-circles.txt",
             rf"^certified radius sum = {EXACT}$"),
-    Problem("rectangle-21", "21 circles in a perimeter-four rectangle", "≥ 2.365",
+    Problem("rectangle-21", "21 circles in a perimeter-four rectangle", "≥ 2.3658",
             "circles.txt", rf"sum of radii = {EXACT} >=", "grown-circles.txt",
             rf"^certified radius sum = {EXACT}$"),
     Problem("heilbronn-13", "13-point convex-region Heilbronn problem", "≥ 0.0309",
             "points.txt", rf"normalized minimum area = {EXACT} >=", "improved-points.txt",
             rf"^certified normalized area = {EXACT}$"),
     Problem("autoconvolution", "Signed autoconvolution", "≤ 1.4688",
-            "heights.txt", rf"C3' <= {EXACT} <=", "improved-heights.txt",
+            "heights.txt", rf"C3 <= {EXACT} <=", "improved-heights.txt",
             rf"^candidate witness = {EXACT}$"),
 )
 

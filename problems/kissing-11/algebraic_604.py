@@ -150,7 +150,8 @@ def main():
         count = verify(vectors)
     except (OSError, ValueError) as error:
         parser.exit(1, f"invalid algebraic certificate: {error}\n")
-    print(f"K(11) >= {count}; {count*(count-1)//2} exact algebraic pair checks", file=sys.stderr)
+    print(f"K(11) >= {count}; {count*(count-1)//2} exact algebraic pair checks",
+          file=sys.stdout if args.verify else sys.stderr)
     if not args.verify:
         for vector in vectors:
             print(*(value for coordinate in vector for value in coordinate))

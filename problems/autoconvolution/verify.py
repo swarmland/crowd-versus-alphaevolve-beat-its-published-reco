@@ -37,4 +37,4 @@ if __name__ == "__main__":
             raise ValueError("witness exceeds published upper bound")
     except (OSError, ValueError, ZeroDivisionError) as error:
         parser.exit(1, f"invalid certificate: {error}\n")
-    print(f"150 heights; 299 convolution coefficients; C3' <= {bound} <= 1.4688")
+    print(f"150 heights; 299 convolution coefficients; C3 <= {bound} <= 1.4688")
