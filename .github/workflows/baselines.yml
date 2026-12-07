@@ -1,0 +1,35 @@
+name: Verify historical baselines
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Reproduce all five published bounds
+        run: python3 verify_milestone.py
+      - name: Confirm an overlapping disk fails verification
+        shell: bash
+        run: |
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          cp -R problems verify_milestone.py "$scratch/"
+          cd "$scratch"
+          python3 - <<'PY'
+          from pathlib import Path
+          certificate = Path("problems/square-26/circles.txt")
+          rows = certificate.read_text().splitlines()
+          rows[1] = rows[0]
+          certificate.write_text("\n".join(rows) + "\n")
+          PY
+          if python3 verify_milestone.py > rejection.log 2>&1; then
+            cat rejection.log
+            exit 1
+          fi
+          grep -F 'invalid certificate: overlapping circles' rejection.log
+          grep -F 'Failed check for square-26 (exit 1)' rejection.log
