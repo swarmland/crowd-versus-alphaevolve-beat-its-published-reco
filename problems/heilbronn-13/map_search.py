@@ -38,7 +38,14 @@ def crossing(left, right):
         return enclose_root(difference, 0, 1, steps=6, bits=48)
 
 
-def polish_step(points, direction, active, hull):
+def midpoint_crossing(left, right):
+    root = crossing(left, right)
+    if root is not None:
+        return (root.lower + root.upper) / 2
+
+
+def polish_step(points, direction, active, hull, *, crossing_point=midpoint_crossing,
+                provisional=Fraction(0)):
     plus, minus = shifted(points, direction, 1), shifted(points, direction, -1)
 
     def signed_area(rows, indices):
@@ -56,11 +63,11 @@ def polish_step(points, direction, active, hull):
         triangles.append(polynomial(sign * signed_area(minus, indices),
                                     abs(reference), sign * signed_area(plus, indices)))
     hull_area = polynomial(area(minus), area(points), area(plus))
-    trials = [Fraction(0), Fraction(1)]
+    trials = [Fraction(0), Fraction(1), provisional]
     for left, right in combinations(triangles, 2):
-        root = crossing(left, right)
-        if root is not None:
-            trials.append((root.lower + root.upper) / 2)
+        contact = crossing_point(left, right)
+        if contact is not None:
+            trials.append(contact)
 
     def objective(t):
         divisor = evaluate(hull_area, t)
