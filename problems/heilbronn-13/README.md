@@ -101,3 +101,20 @@ difference. The final trial uses a fixed dyadic step grid, and the
 verifier reconstructs the hull and checks all 286 triangles. The pinned
 run increases the MAP-Elites area ratio by approximately `1.38e-15`.
 The search prints the exact rational gain.
+
+### Fixed-parent SDP triangle benchmark
+
+```sh
+python3 problems/heilbronn-13/sdp_search.py --parent runs/milp/heilbronn-13-best.txt --seed 1 --budget 128 > heilbronn-sdp.txt
+python3 problems/heilbronn-13/verify.py heilbronn-sdp.txt
+python3 verify_published_margins.py --candidate heilbronn-13 heilbronn-sdp.txt
+```
+
+A contact moment model uses near-minimal triangle gradients to round
+perturbations of a rational repair direction. The step search uses
+exact candidate scores with the reconstructed convex hull and all
+286 triangles. The pinned run prints its exact rational difference
+from the MILP witness. Its approximate value, `6.11e-18`, is
+negligible at the scale of the normalized area. The separate margin
+command reports the comparisons to the AlphaEvolve paper and the
+exact source witness.
