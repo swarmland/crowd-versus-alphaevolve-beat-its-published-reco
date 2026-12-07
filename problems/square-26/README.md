@@ -99,3 +99,20 @@ equations. The search rounds contact distances downward and checks the
 squared inequalities and four walls before saving a move.
 The pinned run increases the MAP-Elites radius sum by
 `381985629952794666810229/25000000000000000000000000000000000`.
+
+### Fixed-parent SDP contact benchmark
+
+```sh
+python3 problems/square-26/sdp_search.py --parent runs/milp/square-26-best.txt --seed 1 --budget 128 > square-sdp.txt
+python3 problems/square-26/verify.py square-sdp.txt
+python3 verify_published_margins.py --candidate square-26 square-sdp.txt
+```
+
+Near-contact wall and disk gradients set the SDP moment objective.
+Rounded signs propose center moves. A rational grid evaluates each
+trial using downward-rounded exact pair clearances, and the
+certificate checker verifies every pair and all walls. The pinned
+internal radius-sum difference is exactly
+`25114249178048617244417543407/10000000000000000000000000000000000000000`
+over the MILP witness. This difference is negligible for the radius sum.
+The last command reports the separate exact AlphaEvolve margins.
