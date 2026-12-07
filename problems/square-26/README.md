@@ -38,3 +38,10 @@ The local refiner starts from an explicit parent certificate. It makes the reque
     python3 problems/square-26/refine.py --parent runs/square-26-winner.txt --seed 1 --budget 32 > candidate.txt
     python3 problems/square-26/check_candidate.py candidate.txt
     python3 elite_search.py square-26 --checkpoint local/square-26.json --generations 2
+
+## Hybrid clearance search
+
+For one selected disk, the hybrid solver combines the gradients of nearby walls and neighbors. It chooses a center step and radius using a bounded LP over affine clearance estimates. It rounds the result to rational coordinates and requires exact containment, disjoint interiors, and a strictly larger radius.
+
+    python3 problems/square-26/hybrid.py --parent runs/evolution/square-26-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/square-26/check_candidate.py candidate.txt
