@@ -14,7 +14,7 @@ jobs:
       - name: Reproduce all five published bounds
         run: python3 verify_milestone.py
       - name: Test parallel seed reports
-        run: python3 -m unittest -v test_parallel_search test_elite_search test_merge_archives test_hybrid_lp test_kkt_polish test_basin_hop test_cma_proposals test_active_branch test_map_elites test_interval_newton test_active_milp test_contact_homotopy test_sdp_moments test_rational_polish test_resolution_search
+        run: python3 -m unittest -v test_parallel_search test_elite_search test_merge_archives test_hybrid_lp test_kkt_polish test_basin_hop test_cma_proposals test_active_branch test_map_elites test_interval_newton test_active_milp test_contact_homotopy test_sdp_moments test_rational_polish test_resolution_search test_algebraic_bounds
       - name: Reproduce parallel seed reports and winners
         run: python3 verify_seed_runs.py
       - name: Reproduce evolutionary archives and exact gaps
