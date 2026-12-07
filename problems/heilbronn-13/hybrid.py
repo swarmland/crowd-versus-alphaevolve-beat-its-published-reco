@@ -23,7 +23,7 @@ def linearized_areas(points):
         return []
 
     indices = {point: index for index, point in enumerate(points)}
-    hull_gradient = [0.0] * (2 * len(points))
+    hull_gradient = [0] * (2 * len(points))
     for j, point in enumerate(hull):
         before, after = hull[j-1], hull[(j+1) % len(hull)]
         index = 2 * indices[point]

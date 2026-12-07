@@ -52,3 +52,10 @@ Perturb two vertices of a smallest-area triangle on a scratch parent, then repai
 
     python3 problems/heilbronn-13/repair.py --parent runs/hybrid/heilbronn-13-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/heilbronn-13/check_candidate.py candidate.txt
+
+## Rational KKT basin polishing
+
+The polisher evaluates determinant and hull quotient derivatives in rational arithmetic. It solves the bounded proposal with exact active-set KKT checks, and rounds displacements to a fixed 10⁻²⁴ grid so repeated hops do not multiply denominators. Every final candidate is evaluated with a full exact hull and triangle check.
+
+    python3 basin_hop.py heilbronn-13 --parent runs/repair/heilbronn-13-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
+    python3 problems/heilbronn-13/check_candidate.py candidate.txt
