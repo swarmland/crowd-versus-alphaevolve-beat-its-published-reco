@@ -100,3 +100,14 @@ def track_contact(
 
     residual = abs(_model(polynomial, Fraction(1), position)[0])
     return Continuation(position, parameter, residual, attempts, total_corrections)
+
+
+def continue_intersection(left, right) -> Fraction | None:
+    """Continue an interior affine intersection between two polynomial rays."""
+    difference = tuple(Fraction(a) - b for a, b in zip(left, right, strict=True))
+    constant, slope = difference[:2]
+    if slope and 0 < -constant / slope < 1:
+        contact = track_contact(difference, 0, 1, stages=8)
+        if contact.parameter == 1:
+            return contact.step
+    return None

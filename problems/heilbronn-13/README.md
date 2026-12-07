@@ -84,3 +84,20 @@ current hull's moving area. Exact admission reconstructs the hull and measures
 all 286 triangles in the actual trial. The pinned seed strictly improves the
 CMA parent, with a normalized-area gain of approximately `8.10e-15`.
 The search prints the exact rational gain.
+
+### Mixed-integer triangle models and contact homotopy
+
+Run from the repository root.
+
+```sh
+python3 problems/heilbronn-13/milp_search.py --parent runs/map/heilbronn-13-best.txt --seed 1 --budget 128 > heilbronn-milp.txt
+python3 problems/heilbronn-13/verify.py heilbronn-milp.txt
+```
+
+An exact mixed-integer program compares affine lower envelopes of the
+nearly limiting triangles along four rational repair rays. Homotopy
+corrects an affine crosspoint using the full quadratic determinant
+difference. The final trial uses a fixed dyadic step grid, and the
+verifier reconstructs the hull and checks all 286 triangles. The pinned
+run increases the MAP-Elites area ratio by approximately `1.38e-15`.
+The search prints the exact rational gain.
