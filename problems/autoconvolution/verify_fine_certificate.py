@@ -43,7 +43,7 @@ def check(path, bin_count):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("certificate", type=Path)
-    parser.add_argument("--bins", type=int, choices=(1200, 2400), default=1200)
+    parser.add_argument("--bins", type=int, choices=(1200, 2400, 4800, 9600), default=1200)
     parser.add_argument("--companion", type=Path, help="Also recertify the 150-bin AlphaEvolve witness.")
     args = parser.parse_args()
     try:

@@ -195,3 +195,17 @@ The 150-bin internal difference from the MILP parent is
 and is negligible at the scale of the objective. The larger-grid
 historical comparison is checked independently in
 [VERIFY.md](../../VERIFY.md#2400-bin-continuation).
+
+### Continue to 4,800 and 9,600 bins
+
+The next two doublings produce the
+[4,800-bin witness](fine-heights-4800.txt) and the
+[9,600-bin witness](fine-heights-9600.txt). The larger search uses FFTs
+to form floating-point proposal coefficients and gradients.
+[VERIFY.md](../../VERIFY.md#4800-bin-and-9600-bin-continuation) records the
+standalone checker, exact source margins, and fresh-clone commands.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-2400.txt --search --seed 3 --restarts 1 --iterations 500 > fine-heights-4800.txt
+OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --parent fine-heights-4800.txt --search --fft --seed 3 --restarts 1 --iterations 350 > fine-heights-9600.txt
+~~~
