@@ -98,7 +98,8 @@ python3 problems/autoconvolution/compare.py --candidate convolution-map.txt
 ```
 
 The search partitions proposals by estimated peak location and the sign
-pattern of each height profile. A mass-preserving integer direction makes
+pattern of each height profile. A global sign flip orients the initial mass
+positively. A mass-preserving integer direction makes
 each active convolution coefficient quadratic in the line parameter.
 Interval Newton locates sign-bracketed peak crossings. The proposal model
 compares these crossings with endpoints and stationary points.

@@ -18,7 +18,7 @@ class ConvolutionMapSearchTests(unittest.TestCase):
     def test_seeded_gain_crosses_peaks_and_preserves_signed_mass(self):
         path = Path(__file__).resolve().parents[2] / "runs/cma/autoconvolution-best.txt"
         parent = integer_heights([Fraction(row) for row in path.read_text().splitlines()])
-        mass = sum(parent)
+        mass = abs(sum(parent))
         scale = max(1, (GRID_MASS + mass - 1) // mass)
         with patch.object(map_search, "enclose_root", wraps=map_search.enclose_root) as roots:
             candidate, exact = search(parent, seed=1, budget=8)
@@ -28,6 +28,7 @@ class ConvolutionMapSearchTests(unittest.TestCase):
         self.assertEqual(exact, radix_score(candidate))
         self.assertLess(exact, score(parent))
         self.assertEqual(search(parent, seed=1, budget=8), (candidate, exact))
+        self.assertEqual(search([-x for x in parent], seed=1, budget=8), (candidate, exact))
         self.assertEqual(search(parent, seed=1, budget=0), (parent, score(parent)))
         with self.assertRaisesRegex(ValueError, "zero integral"):
             search([1, -1] * 75, seed=1, budget=8)

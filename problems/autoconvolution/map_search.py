@@ -58,8 +58,11 @@ def search(parent, seed, budget):
     initial = score(parent)
     if not budget:
         return parent, initial
-    mass = abs(sum(parent))
+    signed_mass = sum(parent)
+    mass = abs(signed_mass)
     scale = max(1, (GRID_MASS + mass - 1) // mass)
+    if signed_mass < 0:
+        scale = -scale
     start = tuple(height * scale for height in parent)
 
     @cache
