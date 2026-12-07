@@ -19,3 +19,12 @@ The independent decimal audit checks this angle directly for all 175,528 pairs. 
 ## Certificate attribution
 
 The integer coordinates come from Novikov et al., *AlphaEvolve: A coding agent for scientific and algorithmic discovery* (2025), section B.11 of the [companion notebook](https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb). Copyright 2025 Google DeepMind Technologies Limited. The data are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The NumPy array has been reformatted as whitespace-separated text, preserving every integer and the row order. The new verifier, audit and tests use the project MIT license.
+
+## Search for additional directions
+
+The search tries signed coordinate directions, seeded sums and differences of witness rows, and random integer directions. It checks the normalized angle against every previously accepted direction before adding a trial. The seed controls proposal order and the trial budget counts all proposals, including zero or duplicate directions.
+
+    python3 problems/kissing-11/search.py --trials 512 --seed 0 > candidate.txt
+    python3 problems/kissing-11/check_candidate.py candidate.txt
+
+Search writes the candidate to stdout and reports additions or budget exhaustion on stderr. The default run finds no new directions and emits the 593-vector witness. The candidate checker reports a new lower bound only after it validates every pair and confirms the count is strictly above the exact 2025 reference of 593. Both commands use only the standard library.
