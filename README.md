@@ -105,3 +105,19 @@ Resume at the largest input generation. The output uses the smallest input seed 
 ### Bounded gradient and LP proposals
 
 `hybrid_lp.py` optimizes affine approximations along a bounded direction. Each affine line caps the objective level, and their lower envelope is concave. The solver returns a floating-point step and predicted level. Problem-specific refiners must still quantize the candidate and run their exact certificate checks before accepting it.
+
+## Hybrid benchmarks against the evolutionary archives
+
+Each benchmark starts from the pinned two-generation evolutionary result, uses seed 1, and tries 128 proposals. The linked certificates produce the exact scores below. Improvements are directional, with positive values better in either objective direction. The kissing run ties at 593.
+
+<!-- hybrid-benchmarks:start -->
+| Problem | Exact evolutionary score | Exact hybrid score | Exact improvement |
+| --- | ---: | ---: | ---: |
+| Kissing number in 11 dimensions | [593](runs/evolution/kissing-11-best.txt) | [593](runs/evolution/kissing-11-best.txt) | [0](runs/hybrid/kissing-11.json) |
+| 26 circles in a unit square | [329482883437553199/125000000000000000](runs/evolution/square-26-best.txt) | [2635863213684611/1000000000000000](runs/hybrid/square-26-best.txt) | [2284127897/15625000000000000](runs/hybrid/square-26.json) |
+| 21 circles in a perimeter-four rectangle | [1182916159914023387/500000000000000000](runs/evolution/rectangle-21-best.txt) | [2365832347419617121/1000000000000000000](runs/hybrid/rectangle-21-best.txt) | [27591570347/1000000000000000000](runs/hybrid/rectangle-21.json) |
+| 13-point convex-region Heilbronn problem | [1261055143483013861309773910963859/40762183357716236190204254923539131](runs/evolution/heilbronn-13-best.txt) | [38484348861488560950272426205874758330778586726616080803229084194/1243963115165043676850447763959975404309958818310182962187030956729](runs/hybrid/heilbronn-13-best.txt) | [12283750729428905999672177707027965973961747720350481618371978640940778686319075140738203/50706652590593389075051835717351664952694231762242626992689271274930533897844444992762154413599262499](runs/hybrid/heilbronn-13.json) |
+| Signed autoconvolution | [16246711169941300217070200/11111111111108888888888889](runs/evolution/autoconvolution-best.txt) | [40616777924778746947096163321/27777777777772222222222222500](runs/hybrid/autoconvolution-best.txt) | [24834531859778893/9259259259257407407407407500](runs/hybrid/autoconvolution.json) |
+<!-- hybrid-benchmarks:end -->
+
+Run `python3 verify_hybrid_benchmarks.py` to recheck the published raw certificates and rerun all five hybrid searches. CI rejects any regression and requires a strict exact rerun gain for every recorded improvement. Rerun certificates can differ across floating-point runtimes. Both the published and rerun witnesses must independently pass exact verification.
