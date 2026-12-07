@@ -6,7 +6,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -37,6 +37,8 @@ jobs:
         run: python3 problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-2400.txt --bins 2400 --companion problems/autoconvolution/heights.txt
       - name: Verify exact margins against published AlphaEvolve bounds
         run: python3 verify_published_margins.py
+      - name: Certify the SDP and exact polishing benchmark comparisons
+        run: python3 verify_sdp_benchmarks.py
       - name: Verify scoreboard scores against raw certificates
         run: python3 verify_scoreboard.py
       - name: Confirm an overlapping disk fails verification
