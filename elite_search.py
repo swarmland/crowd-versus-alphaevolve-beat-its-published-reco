@@ -106,7 +106,7 @@ def child_seed(seed, generation, trial):
     return int.from_bytes(sha256(token).digest()[:8], "big")
 
 
-def refine(task, *, refiner, certify, budget):
+def refine(task, *, refiner, certify, budget, extra_args=()):
     seed, parent = task
     with TemporaryDirectory() as directory:
         parent_path = Path(directory) / "parent.txt"
@@ -115,7 +115,7 @@ def refine(task, *, refiner, certify, budget):
         try:
             result = subprocess.run(
                 [sys.executable, "-B", str(refiner), "--parent", str(parent_path),
-                 "--seed", str(seed), "--budget", str(budget)],
+                 "--seed", str(seed), "--budget", str(budget), *extra_args],
                 cwd=ROOT, capture_output=True, timeout=60, check=False,
             )
             if result.returncode:
