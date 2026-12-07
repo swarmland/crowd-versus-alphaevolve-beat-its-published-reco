@@ -173,3 +173,23 @@ The standard-library diagonal CMA-ES proposer mirrors Gaussian samples about the
 The adaptation follows the CMA-ES tutorial and the diagonal covariance variant. [Hansen’s tutorial](https://arxiv.org/abs/1604.00772), [Ros and Hansen’s separable CMA-ES paper](https://hal.inria.fr/inria-00287367).
 
 `active_branch.py` splits bounded rational proposal intervals at active-line crossings or stationary points. Each interval upper bound is the minimum of the separate line-quadratic maxima. The solver returns a feasible proposal and an enclosing model bound even when the node budget ends early. The bound concerns the local proposal model. The problem's exact verifier still decides whether a raw candidate is valid.
+
+### Symmetry-seeded CMA-ES and active refinement
+
+The five comparisons use seed 1 and 128 proposals per problem. They recertify
+the exact novelty-KKT parent and the archived CMA-ES witness. Positive
+differences indicate a gain in the problem's objective direction.
+
+<!-- cma-benchmarks:start -->
+| Problem | Exact novelty score | Exact cma score | Exact improvement |
+| --- | ---: | ---: | ---: |
+| Kissing number in 11 dimensions | [593](runs/evolution/kissing-11-best.txt) | [593](runs/evolution/kissing-11-best.txt) | [0](runs/cma/kissing-11.json) |
+| 26 circles in a unit square | [2635863214144242606998123/1000000000000000000000000](runs/novelty/square-26-best.txt) | [82370725465674921354041/31250000000000000000000](runs/cma/square-26-best.txt) | [757354876331189/1000000000000000000000000](runs/cma/square-26.json) |
+| 21 circles in a perimeter-four rectangle | [94633294016943076500037/40000000000000000000000](runs/novelty/rectangle-21-best.txt) | [1182916175222640655972509/500000000000000000000000](runs/cma/rectangle-21-best.txt) | [21704399444093/1000000000000000000000000](runs/cma/rectangle-21.json) |
+| 13-point convex-region Heilbronn problem | [96210872153899477473215398320719167845182026581125345822184644668142808984892915650103186189231045/3109907787912538490073908600568828799388586090526372123808309022149751826782855551465389264759234126](runs/novelty/heilbronn-13-best.txt) | [16035145358983523210820194406669323075298033920587367364836755588598418406263027541059173132885143/518317964652089677096250340899585292562385971373708410832202215990796265271100925244231544126539021](runs/cma/heilbronn-13-best.txt) | [868191461629011155580594867476328299879819153035060582841255922205270785776720896864420555184261221880142430196518926841840330647883547032535822371930057489252259139302683988226883073/1611921074886509525465743928364144377800149823517853643214250922681202127323897326284082528916583218659106091728965856340954741863305461515342636939908918999280797080065267610184561797013831013830646](runs/cma/heilbronn-13.json) |
+| Signed autoconvolution | [243701154950196008245220054549652051718113159533/166667000000133333266666635000003333335000000000](runs/novelty/autoconvolution-best.txt) | [1624674366334639634258309694898387918418499336115754617289/1111113333334222221777777566666688888900000000000000000000](runs/cma/autoconvolution-best.txt) | [1262129472006297877279106765182312736148133/3333340000002666665333332700000066666700000000000000000000](runs/cma/autoconvolution.json) |
+<!-- cma-benchmarks:end -->
+
+Run `python3 verify_cma_benchmarks.py` to recertify both sets of witnesses and
+rerun the search budget. CI requires a strict gain for the two circle packings,
+Heilbronn, and signed autoconvolution. The kissing comparison ties at 593.
