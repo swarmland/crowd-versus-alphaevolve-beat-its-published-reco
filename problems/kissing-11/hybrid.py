@@ -12,7 +12,7 @@ sys.path.append(str(Path(__file__).resolve().parents[2]))
 from hybrid_lp import maximize_lower_envelope
 
 
-def gradient_step(direction, incumbent, limit):
+def gradient_step(direction, incumbent, limit, *, curvature=0.0):
     pairs = [(dot(direction, point), point) for point in incumbent]
     closest = sorted(pairs, key=lambda pair: pair[0], reverse=True)[:8]
     # Weight the closest constraints so distant opposite directions cannot
@@ -27,11 +27,11 @@ def gradient_step(direction, incumbent, limit):
         return direction, 0.0
     gradient = unit(tangent)
     lines = [(0.5 - cosine, -dot(gradient, point)) for cosine, point in pairs]
-    step, _ = maximize_lower_envelope(lines, limit)
+    step, _ = maximize_lower_envelope(lines, limit, curvature=curvature)
     return unit(tuple(x + step * g for x, g in zip(direction, gradient))), step
 
 
-def extend(points, seed, budget):
+def extend(points, seed, budget, *, curvature=0.0, first_direction=None):
     rng = Random(seed)
     result = list(points)
     exact = [(point, squared_norm(point)) for point in points]
@@ -39,7 +39,9 @@ def extend(points, seed, budget):
     dimension = len(points[0])
     direction = ()
     for trial in range(budget):
-        if not direction or trial % 24 == 0:
+        if trial == 0 and first_direction:
+            direction = unit(first_direction)
+        elif not direction or trial % 24 == 0:
             direction = unit(tuple(rng.uniform(-1, 1) for _ in range(dimension)))
         candidate = certify_trial(direction, exact, scale=10**12)
         if candidate:
@@ -49,7 +51,7 @@ def extend(points, seed, budget):
             direction = ()
             continue
         limit = 0.3 / (1 + trial % 24 / 4)
-        direction, step = gradient_step(direction, normalized, limit)
+        direction, step = gradient_step(direction, normalized, limit, curvature=curvature)
         if step == 0:
             direction = ()
     return result
