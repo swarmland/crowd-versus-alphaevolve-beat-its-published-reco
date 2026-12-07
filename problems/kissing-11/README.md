@@ -225,3 +225,49 @@ The largest certified squared norm across feasible leaves is at most
 fixed 604-direction configuration admits no single addition, even
 outside the enumerated replacement pool. The certificate makes no
 claim about configurations obtained by moving incumbents.
+
+## Exact rotations of the relative frame
+
+The 604-sphere construction has an integral backbone and two families
+using a three-dimensional orthogonal frame. Rotate the radical parts of
+the mixed and pure frame directions together while holding the integral
+backbone fixed. An integer quaternion gives a rational rotation matrix,
+so each rotated ray still has packed coefficients in $\mathbb Q(\sqrt2)$.
+
+The first eight entries of any mixed ray lie in one of the four base
+pairs. It overlaps a backbone triple in at most one of those coordinates.
+At the packed numerator scale their cross dot product is at most
+$9+3\sqrt2\max\lvert F_{ij}\rvert$. The pure frame rays have rotated
+coordinates proportional to the signed sum of two frame rows, so their
+cross dot product with a backbone triple is at most
+$6\sqrt2\max\lvert F_{ij}\rvert$. Both are at most 18 when
+$\max\lvert F_{ij}\rvert^2\le 9/2$. Contacts with all-integral rays
+supported only in the first eight coordinates are unchanged. The
+rotation preserves all pairwise angles among the frame rays.
+
+From the repository root, with the Python standard library:
+
+```sh
+python3 problems/kissing-11/frame_search.py --orientation 128 1 -1 2 > rotated-604.txt
+python3 problems/kissing-11/multires_search.py --verify rotated-604.txt
+python3 problems/kissing-11/frame_search.py --audit
+```
+
+The bounded audit uses the identity and three nontrivial rational
+quaternions. Each has 604 verified directions, exactly 11 above
+AlphaEvolve's 593 and equal to the original published 604 construction.
+It removes incumbent duplicates after quotienting the enumerated ray
+pool by positive scaling in $\mathbb Q(\sqrt2)$. It then checks every
+compatible candidate set with at most four combined incumbent blockers.
+
+| Quaternion | Distinct non-incumbent rays tested | Rays with at most four blockers | Changed eligible ray/blocker entries against identity |
+| --- | ---: | ---: | ---: |
+| `(1, 0, 0, 0)` | 5524 | 104 | 0 |
+| `(128, 1, -1, 2)` | 5626 | 104 | 192 |
+| `(12, -1, -1, 0)` | 5624 | 166 | 194 |
+| `(48, -2, -1, 0)` | 5626 | 104 | 192 |
+
+None of these four finite replacement searches increases the count.
+The audit covers these orientations and the stated pool and removal
+limit. [AlphaEvolve, Appendix B.11](https://arxiv.org/html/2506.13131v1#A2.SS11)
+[EinsteinArena, Appendix B](https://arxiv.org/html/2606.10402v2#A2)

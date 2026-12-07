@@ -83,8 +83,8 @@ def audit_pool(vectors, pool):
     return sum(append_if_compatible(vectors, candidate) is not None for candidate in pool)
 
 
-def check_replacements(base, pool, assignment):
-    """Certify that the bounded replacement pool cannot increase the count."""
+def replacement_rays(pool):
+    """Build the shared finite integral, mixed, and support replacement pool."""
     shell = {integral((i,), (sign,)) for i in range(DIMENSION) for sign in (-2, 2)}
     shell.update(integral(support, signs) for support in combinations(range(DIMENSION), 4)
                  for signs in product((-1, 1), repeat=4))
@@ -93,8 +93,13 @@ def check_replacements(base, pool, assignment):
                  for signs in product((-1, 1), repeat=2)
                  for frame in FRAME for side in (-1, 1))
 
+    return shell | set(pool)
+
+
+def check_replacements(base, pool, assignment):
+    """Certify that the bounded replacement pool cannot increase the count."""
     known_norms = tuple(product_in_ring(v, v) for v in base)
-    tested = sorted((shell | set(pool)) - set(base))
+    tested = sorted(replacement_rays(pool) - set(base))
     groups = {}
     eligible = 0
     for candidate in tested:
