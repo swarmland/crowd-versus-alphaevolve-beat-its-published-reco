@@ -1,0 +1,17 @@
+{
+  "problem": "kissing-11",
+  "direction": "maximize",
+  "seed": 1,
+  "budget": 128,
+  "multires": {
+    "score": "604",
+    "path": "runs/multires/kissing-11-best.txt",
+    "sha256": "794cc44ad7688f7593db489125b9db408ec594804a3bb5c5e8ce5371d4cf60ca"
+  },
+  "lns": {
+    "score": "604",
+    "path": "runs/multires/kissing-11-best.txt",
+    "sha256": "794cc44ad7688f7593db489125b9db408ec594804a3bb5c5e8ce5371d4cf60ca"
+  },
+  "improvement": "0"
+}
