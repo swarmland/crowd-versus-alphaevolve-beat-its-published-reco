@@ -315,3 +315,29 @@ enumeration is deterministic for every seed.
 python3 problems/kissing-11/lns_search.py --parent runs/multires/kissing-11-best.txt --seed 1 --budget 128 > kissing-lns.txt
 cmp kissing-lns.txt runs/multires/kissing-11-best.txt
 ```
+
+## Bounded CP-SAT topology search
+
+The model assigns each sign orbit a Boolean variable and its exact
+number of directions as an integer weight. Every incompatible pair is
+excluded by an exact dot-product test in `Q(sqrt(6))`. The fixed run
+uses all 98 incumbent orbits and 122 internally compatible alternatives,
+each blocked by at most four incumbent orbits. This screening limits
+the candidate pool. The solver can replace any number of incumbents
+within the resulting finite graph.
+
+With OR-Tools 9.15.6755, seed 1, and budget 128, CP-SAT reports
+`OPTIMAL` on 220 orbits and 776 conflicts. The selected orbits expand
+to 604 directions. An independent pairwise certificate check verifies
+all 182,106 pairs. The result ties the existing SIMD-LNS witness, so the
+command emits the incumbent byte for byte. The exact difference from
+AlphaEvolve's [593](https://arxiv.org/html/2506.13131v1#A2.SS11) remains
+11, attributable to the published [EinsteinArena construction](https://arxiv.org/html/2606.10402v2#A2).
+The optimality report applies to the finite graph.
+
+```sh
+python3 -m pip install ortools==9.15.6755
+python3 problems/kissing-11/topology_search.py --parent runs/multires/kissing-11-best.txt --seed 1 --budget 128 > kissing-topology.txt
+cmp kissing-topology.txt runs/multires/kissing-11-best.txt
+python3 -I problems/kissing-11/algebraic_604.py --verify kissing-topology.txt
+```
