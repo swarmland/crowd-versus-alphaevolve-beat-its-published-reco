@@ -13,6 +13,8 @@ jobs:
           persist-credentials: false
       - name: Reproduce all five published bounds
         run: python3 verify_milestone.py
+      - name: Test parallel seed reports
+        run: python3 -m unittest -v test_parallel_search
       - name: Verify scoreboard scores against raw certificates
         run: python3 verify_scoreboard.py
       - name: Confirm an overlapping disk fails verification

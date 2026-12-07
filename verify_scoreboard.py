@@ -56,6 +56,23 @@ def score(command, pattern):
     return Fraction(matches[0])
 
 
+def baseline_score(problem):
+    folder = f"problems/{problem.folder}"
+    return score([f"{folder}/verify.py", f"{folder}/{problem.baseline}"], problem.baseline_pattern)
+
+
+def candidate_score(problem, path, any_improvement=False):
+    folder = f"problems/{problem.folder}"
+    if problem.folder == "autoconvolution":
+        command = [f"{folder}/compare.py", "--baseline", f"{folder}/{problem.baseline}",
+                   "--candidate", str(path)]
+        if any_improvement:
+            command.append("--any-improvement")
+    else:
+        command = [f"{folder}/check_candidate.py", str(path)]
+    return score(command, problem.candidate_pattern or problem.baseline_pattern)
+
+
 def render():
     lines = [
         "| Problem | Published 2025 threshold | Exact source witness | Verified improvement |",
@@ -64,15 +81,11 @@ def render():
     for problem in PROBLEMS:
         folder = f"problems/{problem.folder}"
         baseline = f"{folder}/{problem.baseline}"
-        reference = score([f"{folder}/verify.py", baseline], problem.baseline_pattern)
+        reference = baseline_score(problem)
         candidate_cell = "—"
         if problem.candidate:
             candidate = f"{folder}/{problem.candidate}"
-            if problem.folder == "autoconvolution":
-                command = [f"{folder}/compare.py", "--baseline", baseline, "--candidate", candidate]
-            else:
-                command = [f"{folder}/check_candidate.py", candidate]
-            achieved = score(command, problem.candidate_pattern)
+            achieved = candidate_score(problem, candidate)
             candidate_cell = f"[{achieved}]({candidate})"
         lines.append(
             f"| [{problem.title}]({folder}/) | {problem.threshold} | "
