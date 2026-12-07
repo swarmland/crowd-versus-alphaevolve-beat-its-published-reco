@@ -1,15 +1,17 @@
 """Search for a stronger 150-bin signed witness and print its integer heights."""
+import argparse
 import sys
 from fractions import Fraction
+from math import lcm
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import linprog
-
-from verify import score
+from verify import convolve, score
 
 
 def linear_step(heights, radius):
+    import numpy as np
+    from scipy.optimize import linprog
+
     size = len(heights)
     convolution = np.convolve(heights, heights)
     # First variation at h is 2 * (h convolved with delta).
@@ -30,14 +32,16 @@ def linear_step(heights, radius):
     )
 
 
-def search(source):
+def lp_search(source, iterations):
+    import numpy as np
+
     initial = [Fraction(line) for line in source.read_text().splitlines()]
     best = score(initial)
     heights = np.loadtxt(source)
     heights = heights / heights.sum()
     radius = 1e-4
     witness = None
-    for _ in range(160):
+    for _ in range(iterations):
         result = linear_step(heights, radius)
         if not result.success:
             print(f"Stopping search after solver status {result.status}: {result.message}", file=sys.stderr)
@@ -54,9 +58,51 @@ def search(source):
             break
     if witness is None:
         raise SystemExit("no strict improvement found")
-    print(f"exact upper bound = {best}", file=sys.stderr)
     return witness
 
 
+def exact_search(source, iterations):
+    initial = [Fraction(line) for line in source.read_text().splitlines()]
+    scale = lcm(*(height.denominator for height in initial))
+    heights = [int(height * scale) for height in initial]
+    best = score(heights)
+    step = max(1, abs(sum(heights)) // 10000)
+    for _ in range(iterations):
+        coefficients = convolve(heights)
+        index = max(range(len(coefficients)), key=lambda k: abs(coefficients[k]))
+        sign = 1 if coefficients[index] > 0 else -1
+        # Transferring mass from the largest to the smallest signed derivative
+        # decreases the current peak to first order. Check all peaks exactly.
+        gradient = [sign * heights[index-i] if 0 <= index-i < len(heights) else 0
+                    for i in range(len(heights))]
+        decrease = max(range(len(heights)), key=gradient.__getitem__)
+        increase = min(range(len(heights)), key=gradient.__getitem__)
+        candidate = heights.copy()
+        candidate[decrease] -= step
+        candidate[increase] += step
+        achieved = score(candidate)
+        if achieved < best:
+            heights, best = candidate, achieved
+        elif step > 1:
+            step //= 2
+        else:
+            break
+    return heights
+
+
 if __name__ == "__main__":
-    print(*search(Path(__file__).with_name("heights.txt")), sep="\n")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--method", choices=("lp", "exact"), default="lp")
+    parser.add_argument("--iterations", type=int)
+    args = parser.parse_args()
+    if args.iterations is not None and args.iterations < 0:
+        parser.error("--iterations must be nonnegative")
+    source = Path(__file__).with_name("heights.txt")
+    if args.method == "exact":
+        iterations = args.iterations if args.iterations is not None else 24
+        candidate = exact_search(source, iterations)
+    else:
+        iterations = args.iterations if args.iterations is not None else 160
+        candidate = lp_search(source, iterations)
+    print(*candidate, sep="\n")
+    print(f"exact upper bound = {score(candidate)}", file=sys.stderr)
