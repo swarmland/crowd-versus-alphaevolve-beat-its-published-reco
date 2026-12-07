@@ -59,3 +59,10 @@ The polisher uses an exact perimeter-four frame and 70-digit clearance gradients
 
     python3 basin_hop.py rectangle-21 --parent runs/repair/rectangle-21-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
     python3 problems/rectangle-21/check_candidate.py candidate.txt
+
+## Symmetry-seeded covariance and active refinement
+
+Exact axis swaps and sign reflections supply equivalent starting configurations. Mirrored CMA-ES ranks local disk centers inside the parent-derived frame. Rational branch-and-bound over the active clearance model proposes a step, which is checked against the exact perimeter and every pair after quantization.
+
+    python3 problems/rectangle-21/symmetry_search.py --parent runs/novelty/rectangle-21-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/rectangle-21/check_candidate.py candidate.txt
