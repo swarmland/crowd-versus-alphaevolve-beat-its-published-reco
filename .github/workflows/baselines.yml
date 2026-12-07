@@ -83,3 +83,17 @@ jobs:
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest discover -s problems/autoconvolution -p test_signed_lns.py
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest test_lns_benchmarks
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 verify_lns_benchmarks.py
+
+  contact-topology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Verify bounded integer topology selection
+        shell: bash
+        run: |
+          deps="$RUNNER_TEMP/contact-topology-deps"
+          python3 -m pip install --target "$deps" ortools==9.15.6755
+          PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest -v test_contact_topology
