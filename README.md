@@ -165,3 +165,9 @@ Each benchmark uses seed 1, three novelty hops, 16 local polishing proposals per
 <!-- novelty-benchmarks:end -->
 
 Run `python3 verify_novelty_benchmarks.py` to reproduce the five benchmark runs and recertify both raw witnesses and exact comparisons. CI requires a strict improvement for each reported gain and rejects regressions. The kissing comparison is a tie at 593.
+
+## Symmetry-mirrored covariance proposals
+
+The standard-library diagonal CMA-ES proposer mirrors Gaussian samples about the current mean, ranks proposals, and updates the mean, evolution paths, per-axis variances and step size. This is a separable search model for bounded proposal generation. Each problem still certifies the geometry or exact objective independently.
+
+The adaptation follows the CMA-ES tutorial and the diagonal covariance variant. [Hansen’s tutorial](https://arxiv.org/abs/1604.00772), [Ros and Hansen’s separable CMA-ES paper](https://hal.inria.fr/inria-00287367).
