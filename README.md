@@ -141,3 +141,11 @@ The recorded repair runs use seed 1 and a budget of 128 proposals. Each report p
 Run `python3 verify_repair_benchmarks.py` to check the exact published witnesses, rerun all five repairs, and verify their comparisons. CI requires a strict exact rerun gain for each recorded improvement and rejects any regression. Raw rerun certificates can vary across floating-point runtimes and must pass the same exact checks.
 
 The rational polisher in `kkt_polish.py` solves this same bounded model without numerical rounding. It checks the active derivative interval at an interior solution and the feasible one-sided derivative at each boundary. A certified proposal step still needs the problem's exact witness check.
+
+## Search distinct basins
+
+The basin runner preserves the exact champion and also keeps certified alternatives that differ in normalized coordinates or coefficients. Its bounded archive selects the alternatives farthest from those already kept. The raw champion is written to stdout and the ordered archive, scores and digests go to stderr.
+
+    python3 basin_hop.py square-26 --seed 1 --hops 3 --budget 16 --capacity 4 > candidate.txt
+
+With `--parent` omitted, the run starts from the available repair or evolutionary witness. Each hop uses a bounded domain refiner, followed by the exact certificate gate.
