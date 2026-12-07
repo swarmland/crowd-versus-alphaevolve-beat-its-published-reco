@@ -1,0 +1,17 @@
+{
+  "problem": "square-26",
+  "direction": "maximize",
+  "seed": 1,
+  "budget": 128,
+  "cma": {
+    "score": "82370725465674921354041/31250000000000000000000",
+    "path": "runs/cma/square-26-best.txt",
+    "sha256": "931985868ac49537c8894a46779548eea108d42ce947bf4759ab048c3bec13b2"
+  },
+  "map": {
+    "score": "1317931607460599089422675943641/500000000000000000000000000000",
+    "path": "runs/map/square-26-best.txt",
+    "sha256": "c2a6d3932daeb1765e682fc4049dd6d584f3172adeaa48320dda1f5419a8ce4c"
+  },
+  "improvement": "9800347758019943641/500000000000000000000000000000"
+}
