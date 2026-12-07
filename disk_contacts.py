@@ -3,6 +3,7 @@
 from fractions import Fraction
 
 from algebraic_bounds import sqrt_enclosure
+from root_isolation import isolate_roots
 
 ROOT_GRID = 10**52
 
@@ -44,7 +45,7 @@ def _radii(polynomial):
                  for direction in (-1, 1))
 
 
-def tangencies(anchor, first, second):
+def tangencies(anchor, first, second, *, isolate=False):
     """Give exact radius enclosures and nearby rational centers.
 
     The two linear equations eliminate x and y. The monic triangular
@@ -60,8 +61,17 @@ def tangencies(anchor, first, second):
     polynomial = (dx*dx+dy*dy-radius*radius,
                   2*(dx*xr+dy*yr-radius),
                   xr*xr+yr*yr-1)
+    brackets = _radii(polynomial)
+    if isolate:
+        # Quadratic formula bounds seed Sturm subdivision with at most
+        # one distinct root on each side of the vertex.
+        brackets = tuple(dict.fromkeys(
+            (root.lower, root.upper)
+            for lower, upper in brackets
+            for root in isolate_roots(polynomial, lower, upper, bits=140)
+        ))
     result = []
-    for lower, upper in _radii(polynomial):
+    for lower, upper in brackets:
         if upper <= 0:
             continue
         midpoint = (lower+upper)/2
@@ -69,7 +79,7 @@ def tangencies(anchor, first, second):
     return tuple(result)
 
 
-def three_disks(anchors):
+def three_disks(anchors, *, isolate=False):
     anchor, first, second = anchors
     return tangencies(anchor, support_difference(anchor, first),
-                      support_difference(anchor, second))
+                      support_difference(anchor, second), isolate=isolate)

@@ -198,3 +198,34 @@ curl -fsSL https://zenodo.org/api/records/22060172/files/juan-fernandez-gotherla
 unzip -p "$scratch/gother.zip" '*/data/certificates/exact.csv' > "$scratch/gother.csv"
 python3 problems/square-26/verify_square_references.py "$scratch/deepmind.ipynb" "$scratch/gother.csv"
 ```
+
+## CP-SAT disk choices with exact radius roots
+
+For clusters of two to five disks, the search isolates positive radius
+roots for three-disk, two-disk-and-wall, and disk-and-two-wall contacts.
+Rational centers and conservative clearances generate a finite set of
+choices. CP-SAT chooses one option for each moving disk and excludes
+overlaps using exact squared distances. The existing checker rechecks
+every wall and all 325 pairs in the full packing.
+
+Seed 1 and budget 128 produce 10 shortlisted proposals and 8 accepted
+moves. The exact radius sum is
+`2635863629332018586162930510493892997669779249187/1000000000000000000000000000000000000000000000000`.
+The fixed SIMD-LNS gain is
+`5770966856308249204632442431970529057/1000000000000000000000000000000000000000000000000`,
+about 5.77e-12 and negligible.
+
+The exact margins over AlphaEvolve's [printed 2.635](https://arxiv.org/html/2506.13131v1#A2.SS12)
+and its original companion, respectively, are
+`863629332018586162930510493892997669779249187/1000000000000000000000000000000000000000000000000` and
+`872918320466162930510493892997669779249187/1000000000000000000000000000000000000000000000000`.
+The pinned newer DeepMind result and Göther Labs result above both give
+larger exact radius sums.
+
+```sh
+python3 -m pip install ortools==9.15.6755
+python3 problems/square-26/topology_search.py --parent runs/lns/square-26-best.txt --seed 1 --budget 128 > square-topology.txt
+cmp square-topology.txt runs/topology/square-26-best.txt
+python3 -I problems/square-26/verify.py square-topology.txt
+python3 verify_published_margins.py --candidate square-26 square-topology.txt
+```

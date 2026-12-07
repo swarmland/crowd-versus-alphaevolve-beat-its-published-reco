@@ -96,8 +96,12 @@ jobs:
         run: |
           deps="$RUNNER_TEMP/contact-topology-deps"
           python3 -m pip install --target "$deps" ortools==9.15.6755
-          PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest -v test_contact_topology
+          PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 -m unittest -v test_contact_topology test_cp_disk_search
           out="$RUNNER_TEMP/kissing-topology.txt"
           PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 problems/kissing-11/topology_search.py --parent runs/multires/kissing-11-best.txt --seed 1 --budget 128 > "$out"
           cmp "$out" runs/multires/kissing-11-best.txt
           python3 -I problems/kissing-11/algebraic_604.py --verify "$out"
+          square="$RUNNER_TEMP/square-topology.txt"
+          PYTHONPATH="$deps" PYTHONNOUSERSITE=1 python3 problems/square-26/topology_search.py --parent runs/lns/square-26-best.txt --seed 1 --budget 128 > "$square"
+          cmp "$square" runs/topology/square-26-best.txt
+          python3 -I problems/square-26/verify.py "$square"
