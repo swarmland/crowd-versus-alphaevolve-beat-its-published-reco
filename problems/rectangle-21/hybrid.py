@@ -22,19 +22,20 @@ def perimeter_four_frame(disks):
     return left - padding, right + padding, bottom - padding, top + padding
 
 
-def search(parent, seed, budget):
+def search(parent, seed, budget, *, curvature=0.0, focus=None):
     rng = Random(seed)
     offset_x, offset_y, _ = parent[0]
     result = [(x - offset_x, y - offset_y, r) for x, y, r in parent]
     walls = tuple(map(float, perimeter_four_frame(result)))
     for _ in range(budget):
-        index = rng.randrange(len(result))
+        index = rng.randrange(len(result)) if focus is None else rng.choice(focus)
         current = result[index]
         others = result[:index] + result[index + 1:]
         center = tuple(map(float, current[:2]))
         neighbors = [tuple(map(float, disk)) for disk in others]
         limit = 10 ** rng.uniform(-10, -4)
-        proposal = propose_disk(center, neighbors, walls, rng, limit, 2 / SCALE)
+        proposal = propose_disk(center, neighbors, walls, rng, limit,
+                                2 / SCALE, curvature=curvature)
         result[index] = certify_move(proposal, current, others, scale=SCALE)
     return [(x + offset_x, y + offset_y, r) for x, y, r in result]
 
