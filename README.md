@@ -365,3 +365,15 @@ for the sourced historical comparisons and structural constructions.
 Run `python3 verify_sdp_benchmarks.py` to recertify both sets of exact
 witnesses and repeat the bounded search. CI requires the four reported
 internal gains and rejects regressions.
+
+### Coarse-to-fine continuation
+
+`resolution_search.run_levels` carries a certified incumbent through a
+strictly decreasing sequence of rational scales. Every proposal starts
+from the current incumbent and consumes budget, including rejected or
+infeasible proposals. The finer levels receive any remaining proposals
+after equal allocation. Each level reports its exact ending score and
+its allocation and acceptance counts.
+
+Run `python3 -m unittest -v test_resolution_search` for fixed-budget
+checks, strict ties, minimization, and a finer-level improvement fixture.
