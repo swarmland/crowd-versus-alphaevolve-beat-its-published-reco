@@ -12,7 +12,7 @@ SCALES = (8, 10, 12, 15, 20, 25, 35)
 CENTER_GRID = 10**44
 
 
-def propose_centers(circle, neighbors, frame):
+def propose_centers(circle, neighbors, frame, *, isolate=False):
     x, y, radius = circle
     yield x, y
 
@@ -22,7 +22,7 @@ def propose_centers(circle, neighbors, frame):
 
     active = sorted(neighbors, key=slack)[:4]
     for anchors in combinations(active, 3):
-        for center, _ in three_disks(anchors):
+        for center, _ in three_disks(anchors, isolate=isolate):
             yield center
     if not active:
         return
@@ -37,10 +37,11 @@ def propose_centers(circle, neighbors, frame):
     ordered = sorted(walls, key=distance)[:2]
     for wall in ordered:
         for first, second in combinations(active, 2):
-            for center, _ in tangencies(first, support_difference(first, second), wall):
+            for center, _ in tangencies(first, support_difference(first, second), wall,
+                                         isolate=isolate):
                 yield center
     if ordered[0][:2] != ordered[1][:2]:
-        for center, _ in tangencies(active[0], *ordered):
+        for center, _ in tangencies(active[0], *ordered, isolate=isolate):
             yield center
 
 

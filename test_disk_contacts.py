@@ -21,3 +21,14 @@ class DiskContactTests(TestCase):
         self.assertLessEqual(lower**2, 2)
         self.assertGreaterEqual(upper**2, 2)
         self.assertEqual(tangencies((0, 0, 0), (1, 0, 0, 1), (2, 0, 0, 2)), ())
+
+    def test_sturm_isolates_disk_and_wall_contact_roots(self):
+        anchors = ((0, 0, 0), (2, 0, 0), (1, 2, 0))
+        self.assertEqual(three_disks(anchors, isolate=True), three_disks(anchors))
+        ((x, y), (lower, upper)), = tangencies(
+            (0, 0, 0), (1, 0, 0, 1), (0, 1, 0, 1), isolate=True
+        )
+        self.assertEqual((x, y), (1, 1))
+        self.assertLess(lower * lower, 2)
+        self.assertGreater(upper * upper, 2)
+        self.assertLessEqual(upper - lower, F(1, 2**140))
