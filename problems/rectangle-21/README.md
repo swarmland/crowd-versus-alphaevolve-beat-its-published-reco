@@ -12,3 +12,13 @@ From the repository root, run the following with Python 3 (standard library only
 Each line gives the exact decimal x, y and radius of a disk. The verifier calculates four extrema of the closed disks to obtain an axis-aligned bounding rectangle. Its width plus height is 24999999600440313 / 12500000000000000, so one can enlarge it to perimeter four. Each radius is positive, and the squared distance between every pair of centers is at least the squared sum of their radii. Thus the exact radius sum is achievable. The verifier accepts an optional certificate path. Tests check a duplicate disk, a radius of zero, a perimeter violation, and a feasible packing with insufficient radius sum.
 
 Data from Novikov et al. (2025), [AlphaEvolve companion notebook, B.13](https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb). Copyright 2025 Google DeepMind Technologies Limited. The certificate is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), preserving the decimal literals and row order in whitespace-separated text. The new code uses the project MIT license.
+
+## Search for larger radii
+
+The search keeps the centers fixed. It visits disks in certificate order at each power from 1 through the requested limit, trying a radius increase of 10⁻ᵖ. Each accepted move keeps the full bounding rectangle within perimeter four and preserves disjoint interiors.
+
+    python3 problems/rectangle-21/search.py --finest-power 18 > candidate.txt
+    python3 problems/rectangle-21/check_candidate.py candidate.txt
+    python3 problems/rectangle-21/check_candidate.py problems/rectangle-21/grown-circles.txt
+
+The default run reproduces [grown-circles.txt](grown-circles.txt). Its exact radius sum is 2365832271650096461 / 1000000000000000000 (2.365832271650096461), improving the exact B.13 witness by 138233333331 / 1000000000000000000. The strict checker takes rational or decimal triples and independently checks the full bounding rectangle, all pairs and the exact gain. The derived witness retains the source attribution above.
