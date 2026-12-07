@@ -31,6 +31,8 @@ jobs:
         run: python3 verify_map_benchmarks.py
       - name: Certify the mixed-integer and homotopy benchmark comparisons
         run: python3 verify_milp_benchmarks.py
+      - name: Check the standalone signed-convolution certificate
+        run: python3 problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-1200.txt --companion problems/autoconvolution/heights.txt
       - name: Verify scoreboard scores against raw certificates
         run: python3 verify_scoreboard.py
       - name: Confirm an overlapping disk fails verification
