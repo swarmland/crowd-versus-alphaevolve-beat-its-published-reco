@@ -1,0 +1,17 @@
+{
+  "problem": "rectangle-21",
+  "direction": "maximize",
+  "seed": 1,
+  "budget": 128,
+  "evolutionary": {
+    "score": "1182916159914023387/500000000000000000",
+    "path": "runs/evolution/rectangle-21-best.txt",
+    "sha256": "81ad6b181332542bde6d12ff904147fff2312583a1aabc232b16446bc5ed087c"
+  },
+  "hybrid": {
+    "score": "2365832347419617121/1000000000000000000",
+    "path": "runs/hybrid/rectangle-21-best.txt",
+    "sha256": "d043c4787d577fd2e915f027e153b1fecdeb29c2147d30fc5ef9d612f51b09fd"
+  },
+  "improvement": "27591570347/1000000000000000000"
+}

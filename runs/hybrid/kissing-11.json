@@ -1,0 +1,17 @@
+{
+  "problem": "kissing-11",
+  "direction": "maximize",
+  "seed": 1,
+  "budget": 128,
+  "evolutionary": {
+    "score": "593",
+    "path": "runs/evolution/kissing-11-best.txt",
+    "sha256": "26c113efa345eb88d7af4245b3e23a3030f7e4eb10eafb32a3879dec6a46fc65"
+  },
+  "hybrid": {
+    "score": "593",
+    "path": "runs/evolution/kissing-11-best.txt",
+    "sha256": "26c113efa345eb88d7af4245b3e23a3030f7e4eb10eafb32a3879dec6a46fc65"
+  },
+  "improvement": "0"
+}

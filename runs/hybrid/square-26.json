@@ -1,0 +1,17 @@
+{
+  "problem": "square-26",
+  "direction": "maximize",
+  "seed": 1,
+  "budget": 128,
+  "evolutionary": {
+    "score": "329482883437553199/125000000000000000",
+    "path": "runs/evolution/square-26-best.txt",
+    "sha256": "3b3155108de58f63576ad565a5b2939fb088c0e0989168b4905c618b15ebd041"
+  },
+  "hybrid": {
+    "score": "2635863213684611/1000000000000000",
+    "path": "runs/hybrid/square-26-best.txt",
+    "sha256": "66e5696cd4bcbae16ae8d0c274547b59fc8b7cb8448c66ac0900f1d386b80ff8"
+  },
+  "improvement": "2284127897/15625000000000000"
+}
