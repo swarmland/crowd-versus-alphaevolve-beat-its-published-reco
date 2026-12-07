@@ -22,3 +22,11 @@ The search keeps the centers fixed. It visits disks in certificate order at each
     python3 problems/rectangle-21/check_candidate.py problems/rectangle-21/grown-circles.txt
 
 The default run reproduces [grown-circles.txt](grown-circles.txt). Its exact radius sum is 2365832271650096461 / 1000000000000000000 (2.365832271650096461), improving the exact B.13 witness by 138233333331 / 1000000000000000000. The strict checker takes rational or decimal triples and independently checks the full bounding rectangle, all pairs and the exact gain. The derived witness retains the source attribution above.
+
+## Seeded center and radius search
+
+The seeded solver starts from the exact grown certificate. Each trial displaces a center and proposes a radius using a floating-point clearance and envelope calculation. The rounded rational disk is retained only if it increases its radius, leaves the exact perimeter at most four, and has a disjoint interior from every other disk.
+
+    python3 problems/rectangle-21/seeded_search.py --seed 1 --budget 128 > candidate.txt
+    python3 problems/rectangle-21/check_candidate.py candidate.txt
+    python3 parallel_search.py rectangle-21 --seeds 1 2 3 --budget 128 --workers 3
