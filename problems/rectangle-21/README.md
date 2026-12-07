@@ -38,3 +38,10 @@ The local refiner starts from an explicit parent certificate. It makes the reque
     python3 problems/rectangle-21/refine.py --parent runs/rectangle-21-winner.txt --seed 1 --budget 32 > candidate.txt
     python3 problems/rectangle-21/check_candidate.py candidate.txt
     python3 elite_search.py rectangle-21 --checkpoint local/rectangle-21.json --generations 2
+
+## Hybrid gradient and LP search
+
+The refiner builds a perimeter-four frame around the parent using exact disk extents. It uses the wall and neighbor gradients inside that frame to solve a bounded one-direction LP for each proposed improvement. The rounded disk must still pass exact perimeter and disjointness checks before its radius can increase.
+
+    python3 problems/rectangle-21/hybrid.py --parent runs/evolution/rectangle-21-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/rectangle-21/check_candidate.py candidate.txt
