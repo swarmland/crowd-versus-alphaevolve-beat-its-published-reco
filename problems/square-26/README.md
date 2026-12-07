@@ -82,3 +82,20 @@ limiting pair's contact distance supplies the trial radius. The search rounds
 the radius downward and checks every wall and pair before archive admission.
 The pinned run increases the radius sum by
 `9800347758019943641/500000000000000000000000000000` over the CMA parent.
+
+### Mixed-integer center rays and rational contact homotopy
+
+Run from the repository root.
+
+```sh
+python3 problems/square-26/milp_search.py --parent runs/map/square-26-best.txt --seed 1 --budget 128 > square-milp.txt
+python3 problems/square-26/verify.py square-milp.txt
+```
+
+An exact mixed-integer model compares eight bounded center rays using
+the local affine wall and disk clearances. Homotopy tracks the affine
+contact roots of possibly limiting pairs to their squared-distance
+equations. The search rounds contact distances downward and checks the
+squared inequalities and four walls before saving a move.
+The pinned run increases the MAP-Elites radius sum by
+`381985629952794666810229/25000000000000000000000000000000000`.
