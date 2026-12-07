@@ -288,3 +288,18 @@ Positive differences indicate gains in the problem's objective direction.
 Run `python3 verify_milp_benchmarks.py` to check both certificates and run the
 same search budget again. CI requires strict gains for both circle packings,
 Heilbronn, and signed autoconvolution.
+
+### Bounded SDP moment rounding
+
+`sdp_moments.fit` models binary repair directions with a diagonal-one
+semidefinite relaxation. Unit vectors form a low-rank Gram factor. Each
+coordinate update aligns a row with its weighted field, increasing the
+normalized off-diagonal objective up to floating-point tolerance.
+`rounded_signs` samples seeded hyperplanes in that factor space to propose
+binary directions. Independent exact problem checkers certify witnesses
+made from these proposals.
+
+Run `python3 -m unittest -v test_sdp_moments` for factor and objective
+checks and deterministic rounding. The solver uses
+[low-rank factorization](https://sburer.github.io/papers/007-lowrank.pdf)
+and [hyperplane rounding](https://www-math.mit.edu/~goemans/PAPERS/maxcut-jacm.pdf).
