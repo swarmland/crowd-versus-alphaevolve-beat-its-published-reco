@@ -70,4 +70,4 @@ if __name__ == "__main__":
     if args.any_improvement:
         print("Both methods agree. Candidate strictly improves the published witness.")
     else:
-        print("Both methods agree. Candidate certifies C3' < 1.462205.")
+        print("Both methods agree. Candidate certifies C3 < 1.462205.")

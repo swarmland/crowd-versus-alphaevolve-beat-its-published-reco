@@ -2,7 +2,7 @@
 
 | Objective | Published lower bound (2025) | Certified radius sum |
 | --- | ---: | ---: |
-| Maximize the sum of 21 radii | 2.365 | 236583213341676313 / 100000000000000000 |
+| Maximize the sum of 21 radii | 2.3658 | 236583213341676313 / 100000000000000000 |
 
 From the repository root, run the following with Python 3 (standard library only).
 

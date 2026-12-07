@@ -33,6 +33,8 @@ jobs:
         run: python3 verify_milp_benchmarks.py
       - name: Check the standalone signed-convolution certificate
         run: python3 problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-1200.txt --companion problems/autoconvolution/heights.txt
+      - name: Verify exact margins against published AlphaEvolve bounds
+        run: python3 verify_published_margins.py
       - name: Verify scoreboard scores against raw certificates
         run: python3 verify_scoreboard.py
       - name: Confirm an overlapping disk fails verification
