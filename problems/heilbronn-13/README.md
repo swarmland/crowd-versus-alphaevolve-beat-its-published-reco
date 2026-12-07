@@ -45,3 +45,10 @@ The hybrid solver computes gradients for the signed determinants and the current
 
     python3 problems/heilbronn-13/hybrid.py --parent runs/evolution/heilbronn-13-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/heilbronn-13/check_candidate.py candidate.txt
+
+## Destroy and repair limiting triangles
+
+Perturb two vertices of a smallest-area triangle on a scratch parent, then repair the configuration with positive-curvature steps on the normalized-area gradient model. The solver keeps a full candidate only after exact recomputation of the hull and all triangle areas confirms a strict gain over the original.
+
+    python3 problems/heilbronn-13/repair.py --parent runs/hybrid/heilbronn-13-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/heilbronn-13/check_candidate.py candidate.txt
