@@ -29,19 +29,28 @@ def validate_angles(points):
             raise ValueError(f"angle below 60 degrees at rows {i + 1} and {j + 1}")
 
 
-def check_candidate(path, baseline=593):
+def certified_count(path):
     points = read_vectors(path)
     validate_angles(points)
-    if len(points) <= baseline:
-        raise ValueError(f"{len(points)} directions do not improve on {baseline}")
     return len(points)
+
+
+def check_candidate(path, baseline=593):
+    count = certified_count(path)
+    if count <= baseline:
+        raise ValueError(f"{count} directions do not improve on {baseline}")
+    return count
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
+    parser.add_argument("--score-only", action="store_true",
+                        help="Check all angles and report the count even without a gain.")
+    args = parser.parse_args()
     try:
-        count = check_candidate(parser.parse_args().candidate)
+        evaluator = certified_count if args.score_only else check_candidate
+        count = evaluator(args.candidate)
     except (OSError, ValueError) as error:
         parser.exit(1, f"invalid or non-improving candidate: {error}\n")
     print(f"K(11) >= {count}")

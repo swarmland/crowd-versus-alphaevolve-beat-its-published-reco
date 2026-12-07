@@ -12,7 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 from typing import Optional
 
-from verify_scoreboard import PROBLEMS, ROOT, baseline_score, candidate_score
+from verify_scoreboard import PROBLEMS, ROOT, baseline_score, candidate_score, score
 
 
 @dataclass(frozen=True)
@@ -86,6 +86,13 @@ def available_solvers():
     return solvers
 
 
+def certify_result(problem, path):
+    if problem.folder == "kissing-11":
+        return score(["problems/kissing-11/check_candidate.py", "--score-only", str(path)],
+                     problem.baseline_pattern)
+    return candidate_score(problem, path, any_improvement=True)
+
+
 def main():
     solvers = available_solvers()
     parser = argparse.ArgumentParser(description=__doc__)
@@ -101,7 +108,7 @@ def main():
         parser.error("--winner needs a path to a new file")
 
     problem, solver = solvers[args.problem]
-    certify = partial(candidate_score, problem, any_improvement=True)
+    certify = partial(certify_result, problem)
     try:
         reference = (certify(ROOT / "problems" / problem.folder / problem.candidate)
                      if problem.candidate else baseline_score(problem))
