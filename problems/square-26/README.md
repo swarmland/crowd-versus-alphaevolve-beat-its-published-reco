@@ -22,3 +22,11 @@ The search visits the disks in certificate order and tries increasing each radiu
     python3 problems/square-26/check_candidate.py problems/square-26/grown-circles.txt
 
 The default run reproduces [grown-circles.txt](grown-circles.txt), derived from the B.12 witness above. Its exact radius sum is 1317931470551293503 / 500000000000000000 (2.635862941102587006), an increase of 92344444443 / 500000000000000000 over that exact historical witness. The checker evaluates all pair and wall inequalities before requiring strict improvement. Each output triple may use either exact decimal or rational coordinates. The derived witness retains the source attribution above.
+
+## Seeded center and radius search
+
+The seeded solver starts from `grown-circles.txt`. Each trial selects a disk and perturbs its center, using floating-point distances to propose a new radius. After rounding to a rational grid of step 10⁻¹², the moved disk must satisfy exact wall and pair checks and strictly increase its radius.
+
+    python3 problems/square-26/seeded_search.py --seed 1 --budget 128 > candidate.txt
+    python3 problems/square-26/check_candidate.py candidate.txt
+    python3 parallel_search.py square-26 --seeds 1 2 3 --budget 128 --workers 3
