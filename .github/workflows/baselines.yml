@@ -35,6 +35,8 @@ jobs:
         run: python3 problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-1200.txt --companion problems/autoconvolution/heights.txt
       - name: Check the 2,400-bin signed-convolution certificate
         run: python3 problems/autoconvolution/verify_fine_certificate.py problems/autoconvolution/fine-heights-2400.txt --bins 2400 --companion problems/autoconvolution/heights.txt
+      - name: Check saturation of the 604 kissing configuration
+        run: python3 -I problems/kissing-11/verify_polar.py
       - name: Verify exact margins against published AlphaEvolve bounds
         run: python3 verify_published_margins.py
       - name: Certify the SDP and exact polishing benchmark comparisons

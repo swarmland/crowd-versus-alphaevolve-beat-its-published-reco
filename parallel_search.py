@@ -88,6 +88,11 @@ def available_solvers():
 
 def certify_result(problem, path):
     if problem.folder == "kissing-11":
+        with Path(path).open() as stream:
+            width = len(stream.readline().split())
+        if width == 22:
+            return score(["problems/kissing-11/multires_search.py", "--verify", str(path)],
+                         r"^K\(11\) >= (\d+);")
         return score(["problems/kissing-11/check_candidate.py", "--score-only", str(path)],
                      problem.baseline_pattern)
     return candidate_score(problem, path, any_improvement=True)

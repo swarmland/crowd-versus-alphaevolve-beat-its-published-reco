@@ -154,3 +154,74 @@ constraints exactly and the integer admission gate checks each rounded
 direction against every existing direction. The fixed-parent run ties
 the MILP witness at 593 and returns it byte for byte. The structural
 604-direction reproduction has its own algebraic checker above.
+
+## Multi-resolution search and structural obstructions
+
+AlphaEvolve's original dimension-11 kissing bound is **593**, where a
+larger count is better. The fixed SDP benchmark also has **593**. The
+multi-resolution run reproduces **604**, an exact margin of **11** over
+each. The 604-direction template comes from
+[EinsteinArena, Appendix B](https://arxiv.org/html/2606.10402v2#A2).
+AlphaEvolve's result appears in
+[AlphaEvolve, Appendix B.11](https://arxiv.org/html/2506.13131v1#A2.SS11).
+
+From the repository root, with the Python standard library:
+
+```sh
+python3 problems/kissing-11/multires_search.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 --audit-pool > kissing-multires.txt
+python3 problems/kissing-11/multires_search.py --verify kissing-multires.txt
+cmp kissing-multires.txt problems/kissing-11/algebraic-604.txt
+python3 problems/kissing-11/multires_search.py --check-replacements
+python3 -I problems/kissing-11/verify_polar.py
+```
+
+The general checker accepts packed integer pairs `a b` encoding
+coordinates proportional to $a+b\sqrt{2}$. It checks each squared norm
+and every pair. When the dot product is positive it compares four times
+its square against the product of the squared norms in $\mathbb Q(\sqrt{2})$.
+The bounded search samples support-pool directions and sparse rational
+perturbations at three scales. The separate audit of all 394 unmodified
+pool directions finds zero additions. The fixed run retains the exact
+604 template.
+
+The replacement test considers 5,776 encodings from the signed integral
+norm-four shell, mixed frame shell and support pool. Of these, 212 have
+at most four conflicting incumbent directions. The assignment certifies
+one actual conflicting incumbent per eligible encoding. Any two with the
+same assigned incumbent conflict with each other. A compatible collection
+of replacement directions therefore needs at least as many incumbent
+removals as it adds. This proves that replacing at most four incumbents
+with directions from the enumerated pool cannot increase the count.
+
+### Exact obstruction to adding one arbitrary direction
+
+The rational polar certificate covers every real direction while all
+604 incumbents are fixed. Work at the packed numerator scale, where
+each incumbent has norm 6. A new direction $x$ can also be normalized
+to norm 6. Its dot product with every incumbent must be at most 18.
+Independent sign symmetry in the first eight coordinates lets us take
+those coordinates nonnegative. Put
+$y_j=(\sqrt{2}/3)F_j\cdot(x_8,x_9,x_{10})$ for the three mutually
+orthogonal frame rows of squared length 9. Then
+$\|x\|^2=\sum_{i<8}x_i^2+\tfrac12\sum_j y_j^2$.
+
+The axis directions imply $x_i\le3$. An integral backbone direction
+formed from two of the four pairs gives a coordinate sum at most 6.
+For a backbone triple of sum $A$ in layer $l$, the exact constraint is
+$A+|x_{8+l}|\le6$. Since
+$x_{8+l}=(F^{\mathsf T}y)_l/(3\sqrt{2})$, the rational relaxation uses
+$70|(F^{\mathsf T}y)_l|+297A\le1782$, which follows from
+$\sqrt{2}<99/70$ and $A\le6$. The mixed directions give
+$x_i+x_j+|y_k|\le6$ for each designated pair and frame row and imply
+$|y_k|\le6$. The pure frame directions give $|y_i\pm y_j|\le6$.
+
+The certificate divides this enclosing box along rational midpoints.
+The checker confirms that the 642 leaves cover the entire box. Within
+each leaf it verifies a nonnegative rational combination of the linear
+constraints and bounds the remaining linear term directly on the box.
+The quadratic bound uses $t^2\le(l+h)t-lh$ on each interval $[l,h]$.
+The largest certified squared norm across feasible leaves is at most
+**179406873/5000000**, strictly below the required **36**. Thus the
+fixed 604-direction configuration admits no single addition, even
+outside the enumerated replacement pool. The certificate makes no
+claim about configurations obtained by moving incumbents.
