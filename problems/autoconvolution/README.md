@@ -14,3 +14,21 @@ The certificate gives 150 exact decimal heights of a real step function on equal
 The checker accepts an optional certificate path. Tests cover a one-bin function, a dominating negative convolution coefficient, reversal, rescaling and zero mass.
 
 Data from Novikov et al. (2025), [AlphaEvolve companion notebook, signed construction in B.3](https://github.com/google-deepmind/alphaevolve_results/blob/4226acbf237ff9ad10ba7673a2af127a2d8a5971/mathematical_results.ipynb). Copyright 2025 Google DeepMind Technologies Limited. The decimals are reformatted as one height per line under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The new code uses the project MIT license.
+
+## A stronger 150-bin witness
+
+The new integer heights in improved-heights.txt certify an upper bound of 48740133509840790428977600 / 33333333333326666666666667, below 1.462205. The comparison is against the exact published B.3 witness above. This search started from the attributed 2025 construction, normalized its heights to sum to one, and used bounded linear programming steps on the linearized convolution coefficients. Each accepted update improved the exact objective after rounding the heights to multiples of 10⁻¹³. Scale invariance allows those final heights to be stored as integers.
+
+    python3 problems/autoconvolution/compare.py
+    python3 -m unittest discover -s problems/autoconvolution -v
+
+The comparison requires Python 3.9 or later and uses only the standard library. In addition to the direct convolution, it clears denominators and encodes the signed integer heights as a polynomial evaluated at an odd radix larger than twice the squared sum of their absolute values. Squaring this integer and decoding its centered digits recovers all convolution coefficients. This audit checks both witnesses and rejects a tie, a wrong reference score, or a candidate above the stated target. The target refers specifically to the Novikov et al. 2025 benchmark.
+
+### Rerun the optional search
+
+The search uses NumPy and SciPy. The verifier and comparison command above need only the standard library. From the repository root, with NumPy 2.5.5 and SciPy 1.18.1 installed in a separate environment, run:
+
+    OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/search.py > candidate-heights.txt
+    python3 problems/autoconvolution/compare.py --candidate candidate-heights.txt
+
+The search writes integer heights to standard output and the exact score to standard error. It accepts a proposed step only after integer arithmetic confirms a strict improvement over the previous best. Floating-point optimizer choices can vary by platform. The comparison command checks the resulting certificate directly.
