@@ -239,3 +239,17 @@ Positive differences indicate gains in the problem's objective direction.
 Run `python3 verify_map_benchmarks.py` to recertify archived witnesses,
 replay the fixed budget, and check each displayed score. CI requires strict
 gains for both circle packings, Heilbronn, and signed autoconvolution.
+
+### Bounded mixed-integer active contact models
+
+`active_milp.select` chooses exactly one candidate repair ray. The binary
+choice gates its continuous step and its affine contact inequalities.
+Fixing a binary choice leaves a one-dimensional linear program. The solver
+builds each exact lower envelope, compares its breakpoints with the step
+endpoints, and picks the largest minimum margin. It returns the binding rows
+for downstream polishing. Case and row limits bound the work. Each problem's
+own checker certifies any proposed witness.
+
+Run `python3 -m unittest -v test_active_milp` to compare the solver with
+exhaustive rational endpoint and intersection enumeration. For historical
+context on mixed-integer methods, see [Land and Doig](https://www.jstor.org/stable/1910129).
