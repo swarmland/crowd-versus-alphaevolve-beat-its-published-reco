@@ -140,3 +140,61 @@ published **2.635** is
 `172644022410359649412836067591980450682074727/200000000000000000000000000000000000000000000000`. The margin to the exact companion witness is
 `92739670735649412836067591980450682074727/200000000000000000000000000000000000000000000000`.
 [AlphaEvolve, Appendix B.12](https://arxiv.org/html/2506.13131v1#A2.SS12)
+
+## Cluster repairs with exact tangencies
+
+```sh
+python3 problems/square-26/lns_search.py --parent runs/multires/square-26-best.txt --seed 1 --budget 128 > square-lns.txt
+python3 problems/square-26/verify.py square-lns.txt
+python3 verify_published_margins.py --candidate square-26 square-lns.txt
+```
+
+The bounded search loosens groups of two to five disks. Rational
+elimination gives the possible centers of selected pair and wall
+contacts. Each proposed center is rounded to a fixed rational grid.
+Its radius is rounded down from the exact wall and pair clearance,
+and the full packing is tested. With `--vectorized`, NumPy ranks each
+batch's shortlist. Acceptance uses the same exact geometry checker.
+
+The fixed scalar replay gives a negligible gain over the project
+multiresolution parent of
+`81842839164211911616190260130596879669299/200000000000000000000000000000000000000000000000`
+(about `4.09214e-7`). The exact margins to AlphaEvolve's printed 2.635
+and the 2025 companion witness are
+`86362932624761930662226128926055523780872013/100000000000000000000000000000000000000000000000`
+and
+`87291254949930662226128926055523780872013/100000000000000000000000000000000000000000000000`,
+respectively. The replay's total radius, approximately
+**2.63586362933**, is below the newer exact references that follow.
+
+### Recheck the stronger public square reference
+
+Göther Labs' strict 26-circle witness has exact radius sum
+`26359830849176077831865694854434817303966767982744748577457711298607038493344723396767997365079/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000`.
+It credits Juan José Fernández Morales and is reproduced under the
+zero-tolerance contract. The repository's fixed-benchmark replays
+use the earlier multi-resolution project fixture. These tiny local
+gains and the stronger external reproduction are reported separately.
+[Göther Labs' result and exact contract](https://www.gotherlabs.com/results/circle-packing-26-unit-square/)
+[Immutable certificate archive](https://zenodo.org/records/22060172)
+
+The 2025 paper prints **2.635**, and its companion coordinates give
+**2.63586275641369812** as exact decimals. DeepMind's newer public
+verification notebook, pinned at `c426949`, gives
+**2.63598113491760831** as an exact decimal sum and its geometry passes
+the same strict checker. The external Göther witness exceeds that
+newer strict witness by approximately **0.00000195**. The exact margin is
+`19499999994731865694854434817303966767982744748577457711298607038493344723396767997365079/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000`.
+[AlphaEvolve 2025, Appendix B.12](https://arxiv.org/html/2506.13131v1#A2.SS12)
+[DeepMind's pinned verification notebook](https://github.com/google-deepmind/alphaevolve/blob/c42694909d50f92cb01c2d50916f022b1c7e74d1/maths/circle_packing/verification.ipynb)
+
+To check the external references without running their code, fetch
+their pinned sources and run our strict checker on the coordinates:
+
+```sh
+scratch=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/google-deepmind/alphaevolve/c42694909d50f92cb01c2d50916f022b1c7e74d1/maths/circle_packing/verification.ipynb -o "$scratch/deepmind.ipynb"
+curl -fsSL https://zenodo.org/api/records/22060172/files/juan-fernandez-gotherlabs/circle-packing-tolerance-audit-v1.2.1.zip/content -o "$scratch/gother.zip"
+unzip -p "$scratch/gother.zip" '*/data/certificates/exact.csv' > "$scratch/gother.csv"
+python3 problems/square-26/verify_square_references.py "$scratch/deepmind.ipynb" "$scratch/gother.csv"
+```
