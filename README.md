@@ -208,3 +208,13 @@ evaluation budget, order, and archive behavior.
 
 The method draws on [MAP-Elites](https://arxiv.org/abs/1504.04909) and
 [surrogate-assisted illumination](https://arxiv.org/abs/1806.05865).
+
+`interval_newton.enclose_root` takes ascending rational polynomial
+coefficients and endpoints with opposite signs or an exact endpoint root.
+It encloses a contact parameter using an interval Horner bound on the
+derivative and a rational interval Newton contraction. The contraction uses
+outward-rounded dyadic endpoints. Exact bisection handles intervals where
+the derivative bound includes zero or the Newton step gives little progress.
+The returned interval encloses a root even when the step budget is exhausted.
+Run `python3 -m unittest -v test_interval_newton` for enclosure and fallback
+checks. See [Interval Newton Methods](https://epubs.siam.org/doi/10.1137/1.9780898717716.ch8).
