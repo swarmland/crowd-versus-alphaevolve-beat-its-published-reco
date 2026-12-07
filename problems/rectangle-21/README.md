@@ -98,3 +98,30 @@ disks while the targeted center can move. A contact homotopy corrects near
 pair clearances and the verifier checks the exact footprint and all 210
 pairs. The pinned run increases the MAP-Elites radius sum by
 `542121825439632615568077/12500000000000000000000000000000000`.
+
+### Fixed-parent SDP aspect benchmark
+
+The seeded contact model rounds center directions and selects an exact
+narrower or wider frame of perimeter four. The step search raises a radius
+only after exact rational clearance and footprint checks. The seed-1
+budget-128 internal difference over the MILP witness is exactly
+\`593628933121070487428751/400000000000000000000000000000000000000\`.
+This difference is negligible at the scale of the radius sum.
+
+The short seed-1 budget-16 fixture gives the following exact comparisons.
+
+| Reference | Candidate's exact margin above it |
+| --- | ---: |
+| Internal MILP witness | 2296949757749911340641/5000000000000000000000000000000000000000 |
+| AlphaEvolve's published 2.3658 | 161752447926695696994873832142140641/5000000000000000000000000000000000000000 |
+| AlphaEvolve's exact companion witness | 1085364111045696994873832142140641/5000000000000000000000000000000000000000 |
+
+The internal difference is approximately \(4.59\times 10^{-19}\) and is
+negligible. The printed gap includes the rounding in the paper's
+decimal. The exact companion gap measures the difference from the
+published construction itself. [AlphaEvolve, Appendix B.13](https://arxiv.org/html/2506.13131v1#A2.SS13)
+
+~~~sh
+python3 problems/rectangle-21/sdp_search.py --parent runs/milp/rectangle-21-best.txt --seed 1 --budget 16 > rectangle-sdp.txt
+python3 verify_published_margins.py --candidate rectangle-21 rectangle-sdp.txt
+~~~
