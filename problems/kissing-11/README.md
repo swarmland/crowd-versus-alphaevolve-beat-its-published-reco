@@ -112,3 +112,28 @@ squared contact polynomial. The integer checker tests each rounded ray
 against all existing directions, and the final witness is verified over
 every pair. The pinned run ties the MAP-Elites parent at 593 and returns
 the same raw witness.
+
+## Structural reproduction of the published 604 construction
+
+AlphaEvolve published 593 directions. EinsteinArena later published a
+604-direction construction. This reproduction certifies an exact margin of
+**604 − 593 = 11** over AlphaEvolve using the later published family.
+The structural extension trials below retain 604.
+See [AlphaEvolve, Appendix B.11](https://arxiv.org/html/2506.13131v1#A2.SS11)
+and [EinsteinArena, Appendix B](https://arxiv.org/html/2606.10402v2#A2).
+
+The generator finds three disjoint pair covers for the integral
+496-vector backbone. It adds 108 vectors using the orthonormal frame
+from EinsteinArena. Each coordinate is represented as two integers
+`a b` with value `(a + b sqrt(2)) / 3`. All squared norms equal four,
+so the checker compares every algebraic inner product with two using
+integer arithmetic. It checks every one of the 182,106 pairs.
+
+```sh
+python3 problems/kissing-11/algebraic_604.py --verify problems/kissing-11/algebraic-604.txt
+python3 problems/kissing-11/algebraic_604.py --extend > structural-candidate.txt
+cmp structural-candidate.txt problems/kissing-11/algebraic-604.txt
+```
+
+The extension pass checks 5,382 further candidates in the integral
+norm-four and mixed frame orbits. Its scope is those two finite families.
