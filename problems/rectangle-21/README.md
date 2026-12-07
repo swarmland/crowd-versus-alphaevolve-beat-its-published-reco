@@ -82,3 +82,19 @@ limiting squared-distance contacts using interval Newton. The verifier checks
 all pairs and the exact perimeter of the resulting footprint.
 The pinned run increases the radius sum over CMA by
 `934280699820413971/1000000000000000000000000000000`.
+
+### Mixed-integer aspect and center choices with contact homotopy
+
+Run from the repository root.
+
+```sh
+python3 problems/rectangle-21/milp_search.py --parent runs/map/rectangle-21-best.txt --seed 1 --budget 128 > rectangle-milp.txt
+python3 problems/rectangle-21/verify.py rectangle-milp.txt
+```
+
+The mixed-integer model compares center rays within up to three exact
+perimeter-four frames. The alternative widths and heights fit the other
+disks while the targeted center can move. A contact homotopy corrects near
+pair clearances and the verifier checks the exact footprint and all 210
+pairs. The pinned run increases the MAP-Elites radius sum by
+`542121825439632615568077/12500000000000000000000000000000000`.
