@@ -1,5 +1,6 @@
 """Rerun bounded hybrid searches and certify the published results exactly."""
 import argparse
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,38 +11,61 @@ from tempfile import TemporaryDirectory
 from parallel_search import certify_result
 from verify_scoreboard import PROBLEMS, ROOT, verify
 
-EVOLUTION = Path("runs/evolution")
-HYBRID = Path("runs/hybrid")
 SEED = 1
 BUDGET = 128
 
 
-def run_candidate(problem, parent, output):
-    script = ROOT / "problems" / problem.folder / "hybrid.py"
+@dataclass(frozen=True)
+class Benchmark:
+    kind: str
+    script: str
+    parent_directory: Path
+    parent_key: str
+    parent_label: str
+    directory: Path
+
+
+HYBRID = Benchmark("hybrid", "hybrid.py", Path("runs/evolution"), "best",
+                   "evolutionary", Path("runs/hybrid"))
+
+
+def run_candidate(suite, problem, parent, output):
+    script = ROOT / "problems" / problem.folder / suite.script
     run = subprocess.run(
         [sys.executable, "-B", str(script), "--parent", str(parent),
          "--seed", str(SEED), "--budget", str(BUDGET)],
         cwd=ROOT, capture_output=True, timeout=90, check=False,
     )
     if run.returncode:
-        raise ValueError(f"{problem.folder}: hybrid run failed: {run.stderr.decode().strip()}")
+        raise ValueError(f"{problem.folder}: {suite.kind} run failed: {run.stderr.decode().strip()}")
     output.write_bytes(run.stdout)
     return run.stdout
 
 
-def compare(problem, folder, directory, record):
-    reference = EVOLUTION / f"{problem.folder}-best.txt"
-    reference_bytes = (ROOT / reference).read_bytes()
-    reference_score = certify_result(problem, ROOT / reference)
-    published = HYBRID / f"{problem.folder}-best.txt"
+def reference_witness(suite, problem):
+    record = json.loads((ROOT / suite.parent_directory / f"{problem.folder}.json").read_text())[suite.parent_key]
+    path = Path(record["path"])
+    resolved = (ROOT / path).resolve()
+    if path.is_absolute() or not resolved.is_relative_to(ROOT):
+        raise ValueError(f"{problem.folder}: reference is outside the repository")
+    raw = resolved.read_bytes()
+    score = certify_result(problem, resolved)
+    if record["score"] != str(score) or record["sha256"] != sha256(raw).hexdigest():
+        raise ValueError(f"{problem.folder}: parent report disagrees with its exact raw certificate")
+    return path, raw, score
+
+
+def compare(suite, problem, folder, directory, record):
+    reference, reference_bytes, reference_score = reference_witness(suite, problem)
+    published = suite.directory / f"{problem.folder}-best.txt"
     archived_path = folder / published.name
     candidate = directory / "candidate.txt"
-    fresh_raw = run_candidate(problem, ROOT / reference, candidate)
+    fresh_raw = run_candidate(suite, problem, ROOT / reference, candidate)
     fresh_score = certify_result(problem, candidate)
     minimize = problem.threshold.startswith("≤")
     fresh_gain = reference_score - fresh_score if minimize else fresh_score - reference_score
     if fresh_gain < 0:
-        raise ValueError(f"{problem.folder}: hybrid run regressed against the archive")
+        raise ValueError(f"{problem.folder}: {suite.kind} run regressed against its parent")
 
     if record and fresh_raw != reference_bytes:
         archived_path.write_bytes(fresh_raw)
@@ -53,7 +77,7 @@ def compare(problem, folder, directory, record):
     chosen_score = certify_result(problem, archived_path)
     gain = reference_score - chosen_score if minimize else chosen_score - reference_score
     if gain < 0:
-        raise ValueError(f"{problem.folder}: archived hybrid witness regressed")
+        raise ValueError(f"{problem.folder}: archived {suite.kind} witness regressed")
     if gain > 0 and fresh_gain <= 0:
         raise ValueError(f"{problem.folder}: rerun did not reproduce a strict gain")
 
@@ -62,11 +86,11 @@ def compare(problem, folder, directory, record):
         "direction": "minimize" if minimize else "maximize",
         "seed": SEED,
         "budget": BUDGET,
-        "evolutionary": {
+        suite.parent_label: {
             "score": str(reference_score), "path": reference.as_posix(),
             "sha256": sha256(reference_bytes).hexdigest(),
         },
-        "hybrid": {
+        suite.kind: {
             "score": str(chosen_score), "path": published.as_posix(),
             "sha256": sha256(raw).hexdigest(),
         },
@@ -77,45 +101,49 @@ def compare(problem, folder, directory, record):
     if record:
         summary_path.write_text(text, encoding="utf-8")
     elif summary_path.read_text(encoding="utf-8") != text:
-        raise ValueError(f"{problem.folder}: stored hybrid score, digest or improvement disagrees with exact checks")
+        raise ValueError(f"{problem.folder}: stored {suite.kind} score, digest or improvement disagrees with exact checks")
     return result, fresh_gain
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(suite):
+    parser = argparse.ArgumentParser(description=f"Reproduce exact {suite.kind} benchmarks.")
     parser.add_argument("--record", type=Path, help="Write exact benchmark fixtures to a new directory.")
     args = parser.parse_args()
-    folder = args.record or ROOT / HYBRID
+    folder = args.record or ROOT / suite.directory
     if args.record:
         folder.mkdir(exist_ok=False)
     rows = [
-        "| Problem | Exact evolutionary score | Exact hybrid score | Exact improvement |",
+        f"| Problem | Exact {suite.parent_label} score | Exact {suite.kind} score | Exact improvement |",
         "| --- | ---: | ---: | ---: |",
     ]
     gains = 0
     for problem in PROBLEMS:
         with TemporaryDirectory() as directory:
-            data, fresh_gain = compare(problem, folder, Path(directory), args.record is not None)
-        reference, best = data["evolutionary"], data["hybrid"]
+            data, fresh_gain = compare(suite, problem, folder, Path(directory), args.record is not None)
+        reference, best = data[suite.parent_label], data[suite.kind]
         rows.append(
             f"| {problem.title} | [{reference['score']}]({reference['path']}) | "
-            f"[{best['score']}]({best['path']}) | [{data['improvement']}]({HYBRID}/{problem.folder}.json) |"
+            f"[{best['score']}]({best['path']}) | [{data['improvement']}]({suite.directory}/{problem.folder}.json) |"
         )
         gains += fresh_gain > 0
         if not args.record:
             print(f"{problem.folder}: exact rerun improvement {fresh_gain}", flush=True)
     if not gains:
-        raise ValueError("the hybrid benchmark did not produce any strict exact gains")
+        raise ValueError(f"the {suite.kind} benchmark did not produce any strict exact gains")
     table = "\n".join(rows)
     if args.record:
         print(table)
     else:
-        verify(table, label="hybrid-benchmarks")
-        print(f"Five hybrid benchmarks certified, with {gains} strict exact gains.")
+        verify(table, label=f"{suite.kind}-benchmarks")
+        print(f"Five {suite.kind} benchmarks certified, with {gains} strict exact gains.")
+
+
+def run_cli(suite):
+    try:
+        main(suite)
+    except (KeyError, OSError, TypeError, ValueError, subprocess.TimeoutExpired) as error:
+        sys.exit(str(error))
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
-        sys.exit(str(error))
+    run_cli(HYBRID)
