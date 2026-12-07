@@ -1,0 +1,24 @@
+{
+  "problem": "kissing-11",
+  "direction": "maximize",
+  "run": {
+    "seed": 1,
+    "capacity": 4,
+    "trials": 2,
+    "budget": 32,
+    "generations": 2
+  },
+  "checkpoint_sha256": "090c549cf9c8efce54f629d473031b07ad98ced8990ea6c75c8f3567375140db",
+  "elite_count": 4,
+  "reference": {
+    "score": "593",
+    "path": "problems/kissing-11/centers.txt",
+    "sha256": "48b774f49bb7ca06d4a3e00ca73379caee892c03283ef42e23fef8321c634b8c"
+  },
+  "best": {
+    "score": "593",
+    "path": "runs/evolution/kissing-11-best.txt",
+    "sha256": "26c113efa345eb88d7af4245b3e23a3030f7e4eb10eafb32a3879dec6a46fc65"
+  },
+  "gap": "0"
+}

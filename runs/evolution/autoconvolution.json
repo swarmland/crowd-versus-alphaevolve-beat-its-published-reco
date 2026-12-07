@@ -1,0 +1,24 @@
+{
+  "problem": "autoconvolution",
+  "direction": "minimize",
+  "run": {
+    "seed": 1,
+    "capacity": 4,
+    "trials": 2,
+    "budget": 32,
+    "generations": 2
+  },
+  "checkpoint_sha256": "dd04d3e58bd1d4a8e37229e2bf3fe6f567e8eb7c098b6e4f9d1a237f3c2684dc",
+  "elite_count": 2,
+  "reference": {
+    "score": "3715322969584991087200/2529560809151404739283",
+    "path": "problems/autoconvolution/heights.txt",
+    "sha256": "4afc47982ebe5382173d205955cd2ff4e2e05da95be16f097ce337dd48bb8fc0"
+  },
+  "best": {
+    "score": "16246711169941300217070200/11111111111108888888888889",
+    "path": "runs/evolution/autoconvolution-best.txt",
+    "sha256": "7a35ecd236cafc69d3ba638ca2e1608c31465d877dec0a10b79e00b3435907bf"
+  },
+  "gap": "61440825209328663116743303905069079667151400/9368743737595921581930258312399079598200175529"
+}

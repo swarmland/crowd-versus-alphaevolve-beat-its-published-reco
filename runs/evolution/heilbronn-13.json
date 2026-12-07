@@ -1,0 +1,24 @@
+{
+  "problem": "heilbronn-13",
+  "direction": "maximize",
+  "run": {
+    "seed": 1,
+    "capacity": 4,
+    "trials": 2,
+    "budget": 32,
+    "generations": 2
+  },
+  "checkpoint_sha256": "a27256c0842f78b43c71ed512328690a039cec46ea4f7e0d8e9ee2f2a77bbb52",
+  "elite_count": 3,
+  "reference": {
+    "score": "504422057374594636888420448453/16304873344104718091327257943260",
+    "path": "problems/heilbronn-13/points.txt",
+    "sha256": "f0078323a001821ba270806ef593d1db045bbb16d149c06650e56005b1c652de"
+  },
+  "best": {
+    "score": "1261055143483013861309773910963859/40762183357716236190204254923539131",
+    "path": "runs/evolution/heilbronn-13-best.txt",
+    "sha256": "0cfae0990629143b788ab3dacd2b8a0847de3220ed74714bb0ce4c7342823c97"
+  },
+  "gap": "2042657356712606158388599857303194810770123871618725997/664622236876736414213221232680170453964809055387697065571187707060"
+}
