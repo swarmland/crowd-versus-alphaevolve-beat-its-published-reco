@@ -11,6 +11,7 @@ from refine import replace_direction
 from seeded_search import certify_trial, dot
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))
+from active_branch import branch
 from kkt_polish import solve
 
 
@@ -19,7 +20,7 @@ def unit(vector):
     return tuple(x/norm for x in vector) if norm else vector
 
 
-def polish_direction(direction, incumbent, limit):
+def polish_direction(direction, incumbent, limit, *, nodes=None):
     pairs = [(dot(direction, point), point) for point in incumbent]
     closest = sorted(pairs, reverse=True)[:8]
     peak = closest[0][0]
@@ -32,7 +33,10 @@ def polish_direction(direction, incumbent, limit):
         return direction, Fraction(0)
     tangent = unit(gradient)
     lines = [(Decimal("0.5") - value, -dot(point, tangent)) for value, point in pairs]
-    step, _ = solve(lines, limit, curvature=Fraction(3, 4))
+    if nodes is None:
+        step, _ = solve(lines, limit, curvature=Fraction(3, 4))
+    else:
+        step = branch(lines, limit, curvature=Fraction(3, 4), nodes=nodes).step
     length = Decimal(step.numerator)/Decimal(step.denominator)
     return unit(tuple(x + length*g for x, g in zip(direction, tangent))), step
 
