@@ -249,3 +249,13 @@ EinsteinArena Appendix A.5 uses the absolute value of the maximum of the
 convolution, which is Problem 6.4(b). The maximum of the absolute
 convolution in Problem 6.4(a) supplies the historical comparison here.
 [EinsteinArena, Appendix A.5](https://arxiv.org/html/2606.10402v2#A1.SS5)
+
+### Compact witnesses initialized from Weill's certificate
+
+The 6,400-bin witness certifies an upper bound of approximately
+**1.45162770481** for Problem 6.4(a), where lower is better. The 400-bin
+witness gives approximately **1.45376022104**. Both start from exact
+averages of Charles Weill's stronger 102,400-bin construction, followed
+by full-grid reoptimization. The pinned source, the standalone exact
+checks, and the exact historical margins are in
+[VERIFY.md](../../VERIFY.md#compact-signed-witnesses-initialized-from-weills-construction).

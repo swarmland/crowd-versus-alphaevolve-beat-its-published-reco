@@ -71,10 +71,12 @@ def check(path, bin_count, *, packed=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("certificate", type=Path)
-    parser.add_argument("--bins", type=int, choices=(1200, 2400, 4800, 9600, 19200), default=1200)
+    parser.add_argument("--bins", type=int, default=1200)
     parser.add_argument("--packed", action="store_true", help="Use byte-packed exact integer convolution.")
     parser.add_argument("--companion", type=Path, help="Also recertify the 150-bin AlphaEvolve witness.")
     args = parser.parse_args()
+    if args.bins <= 0:
+        parser.error("--bins must be positive")
     try:
         candidate, knot, digest = check(args.certificate, args.bins, packed=args.packed)
         margin = PAPER_UPPER_BOUND - candidate
