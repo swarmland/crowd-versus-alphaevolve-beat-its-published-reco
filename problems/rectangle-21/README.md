@@ -66,3 +66,19 @@ Exact axis swaps and sign reflections supply equivalent starting configurations.
 
     python3 problems/rectangle-21/symmetry_search.py --parent runs/novelty/rectangle-21-best.txt --seed 1 --budget 128 > candidate.txt
     python3 problems/rectangle-21/check_candidate.py candidate.txt
+
+### MAP-Elites search with exact rectangular contact clearances
+
+Run from the repository root.
+
+```sh
+python3 problems/rectangle-21/map_search.py --parent runs/cma/rectangle-21-best.txt --seed 1 --budget 128 > rectangle-map.txt
+python3 problems/rectangle-21/verify.py rectangle-map.txt
+```
+
+Behavior cells use the exact frame aspect and counts of near disk and wall
+contacts. Each trial fits a rational frame with perimeter four and refines
+limiting squared-distance contacts using interval Newton. The verifier checks
+all pairs and the exact perimeter of the resulting footprint.
+The pinned run increases the radius sum over CMA by
+`934280699820413971/1000000000000000000000000000000`.
