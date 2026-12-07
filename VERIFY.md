@@ -171,3 +171,66 @@ acceptance:
 OPENBLAS_NUM_THREADS=1 python3 problems/autoconvolution/finer_grid.py --parent problems/autoconvolution/fine-heights-9600.txt --search --fft --seed 3 --factor 2 --restarts 1 --iterations 500 --powers 1024 4096 16384 65536 262144 1048576 > signed-19200-rerun.txt
 cmp signed-19200-rerun.txt problems/autoconvolution/fine-heights-19200.txt
 ```
+
+## Compact signed witnesses initialized from Weill's construction
+
+These witnesses address the same Problem 6.4(a),
+$\max_t\lvert(f*f)(t)\rvert/(\int f)^2$, on $[-1/4,1/4]$.
+Lower is better. The comparison uses **1.4688**, AlphaEvolve's own upper
+bound for this objective after the human bound of **1.4993**.
+[AlphaEvolve, Problem 6.4](https://arxiv.org/html/2511.02864v3#S6.Thmtheorem4)
+
+The starting point is Charles Weill's 102,400-bin construction.
+The source's decimal literals specify binary64 values. The linked
+verifier rounds the literals to those values using rational
+round-to-nearest, ties-to-even. It then checks all 204,799 integer knots.
+The source is pinned by commit and SHA-256
+`391cc726acbab3a7f4216dedab2ec5dd74cb797dc12189966dac11a0dee31e2d`.
+[Weill's pinned certificate](https://github.com/cweill/c1d-upper-bound/tree/7889e938c7ceff997bddf643f018c06719b867b2)
+
+For the compact witnesses, successive groups of equal size are
+replaced by their exact cell averages. The optional vectorized FFT
+search reoptimizes all remaining heights. The exact byte-packed scorer
+decides acceptance. The full-resolution source achieves
+`513655524515252183593642627316297728000/353926313748615382700541734286037793169`
+and gives the stronger bound at approximately **1.45130640069**.
+Our compact 6,400-bin witness yields **1.45162770481**. It uses one
+third as many cells as the earlier project witness and lowers its
+bound by exactly
+`406531814996815969541586418286487361989794532894083429784707127600994304/67108864000000105822289920000059630823014400014123826662400001195447023225`.
+
+### Fresh-clone verification
+
+```sh
+git clone --single-branch --branch swarmland/compact-weill-seeded-signed-certificates https://github.com/swarmland/crowd-versus-alphaevolve-beat-its-published-reco.git verify-compact-c3
+cd verify-compact-c3
+git rev-parse HEAD
+folder=problems/autoconvolution
+for bins in 400 800 1600 3200 6400; do
+    python3 -I "$folder/verify_fine_certificate.py" "$folder/weill-seeded-$bins.txt" --bins "$bins" --companion "$folder/heights.txt"
+    python3 -I "$folder/verify_fine_certificate.py" "$folder/weill-seeded-$bins.txt" --bins "$bins" --companion "$folder/heights.txt" --packed
+done
+```
+
+| Bins | Exact upper bound | Exact margin below AlphaEvolve's 1.4688 |
+| ---: | --- | --- |
+| [400](problems/autoconvolution/weill-seeded-400.txt) | `2326016353663508023317244467939344/1600000000000002000000000000000625` | `24063646336494914282755532061574/1600000000000002000000000000000625` |
+| [800](problems/autoconvolution/weill-seeded-800.txt) | `2323531669488609985616860975907968/1600000000000000400000000000000025` | `663708262784765047578475602301718/40000000000000010000000000000000625` |
+| [1,600](problems/autoconvolution/weill-seeded-1600.txt) | `3716865332206886191144854387106220800/2560000000000000137600000000000001849` | `27039167370696256851266008058613697382/1600000000000000086000000000000001155625` |
+| [3,200](problems/autoconvolution/weill-seeded-3200.txt) | `929122127198000803974334151601943200/639999999999999902400000000000003721` | `6818670501249407919241155248788915878/399999999999999939000000000000002325625` |
+| [6,400](problems/autoconvolution/weill-seeded-6400.txt) | `59458670788927336522879613049940249600/40960000000000044428800000000012047841` | `439610756920455458838641843798403918038/25600000000000027768000000000007529900625` |
+
+### Source reproduction and optional proposal replay
+
+The source check uses the standard library. Repeating the optional
+search uses NumPy 2.5.5 and SciPy 1.18.1 on the tested system.
+
+```sh
+scratch=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/cweill/c1d-upper-bound/7889e938c7ceff997bddf643f018c06719b867b2/c1d_n102400_1.4513064007.json -o "$scratch/weill.json"
+python3 "$folder/verify_external_signed.py" "$scratch/weill.json"
+for bins in 400 800 1600 3200 6400; do
+    OPENBLAS_NUM_THREADS=1 python3 "$folder/compact_external_seed.py" "$scratch/weill.json" --bins "$bins" --optimize > "$scratch/replay-$bins.txt"
+    cmp "$scratch/replay-$bins.txt" "$folder/weill-seeded-$bins.txt"
+done
+```
