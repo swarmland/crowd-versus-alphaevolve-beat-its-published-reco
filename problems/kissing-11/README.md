@@ -70,3 +70,10 @@ The polisher forms angular models at 70-digit Decimal precision and solves each 
 
     python3 basin_hop.py kissing-11 --parent runs/evolution/kissing-11-best.txt --seed 1 --hops 3 --budget 16 > candidate.txt
     python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
+
+## Symmetry-seeded covariance and active-branch search
+
+A signed coordinate permutation produces an exactly equivalent configuration. Mirrored diagonal CMA-ES ranks candidate directions by their largest normalized inner product. Rational branch-and-bound then refines the active angular model. An exact integer angle check decides whether the candidate adds a new direction.
+
+    python3 problems/kissing-11/symmetry_search.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
