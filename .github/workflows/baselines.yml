@@ -19,6 +19,11 @@ jobs:
         run: python3 verify_seed_runs.py
       - name: Reproduce evolutionary archives and exact gaps
         run: python3 verify_evolution_gaps.py
+      - name: Compare the hybrid kissing search with its archive
+        run: |
+          candidate=$(mktemp)
+          python3 problems/kissing-11/hybrid.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > "$candidate"
+          python3 problems/kissing-11/check_candidate.py --score-only "$candidate"
       - name: Verify scoreboard scores against raw certificates
         run: python3 verify_scoreboard.py
       - name: Confirm an overlapping disk fails verification
@@ -26,7 +31,7 @@ jobs:
         run: |
           scratch=$(mktemp -d)
           trap 'rm -rf "$scratch"' EXIT
-          cp -R problems verify_milestone.py "$scratch/"
+          git archive HEAD | tar -x -C "$scratch"
           cd "$scratch"
           python3 - <<'PY'
           from pathlib import Path

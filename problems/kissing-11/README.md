@@ -46,3 +46,13 @@ The refiner spends half its proposal budget perturbing a single coordinate of an
     python3 problems/kissing-11/refine.py --parent problems/kissing-11/centers.txt --seed 1 --budget 32 > candidate.txt
     python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
     python3 elite_search.py kissing-11 --checkpoint local/kissing.json --generations 2
+
+## Hybrid angular search
+
+The hybrid solver follows the tangent-space gradients of the closest angular constraints. A bounded LP chooses a proposal step by maximizing predicted minimum slack. Rounded integer vectors enter the configuration only after all relevant exact angles pass.
+
+    python3 problems/kissing-11/hybrid.py --parent runs/evolution/kissing-11-best.txt --seed 1 --budget 128 > candidate.txt
+    python3 problems/kissing-11/check_candidate.py --score-only candidate.txt
+    python3 problems/kissing-11/check_candidate.py candidate.txt
+
+The solver reports the exact count compared with the supplied archive. Only a count above 593 passes the final strict gate.
