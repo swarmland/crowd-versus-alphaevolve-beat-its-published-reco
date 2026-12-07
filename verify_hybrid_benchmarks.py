@@ -26,6 +26,7 @@ class Benchmark:
     budget: int = BUDGET
     hops: int = 0
     capacity: int = 4
+    strict_problems: frozenset[str] = frozenset()
 
 
 HYBRID = Benchmark("hybrid", "hybrid.py", Path("runs/evolution"), "best",
@@ -83,6 +84,8 @@ def compare(suite, problem, folder, directory, record):
     gain = reference_score - chosen_score if minimize else chosen_score - reference_score
     if gain < 0:
         raise ValueError(f"{problem.folder}: archived {suite.kind} witness regressed")
+    if problem.folder in suite.strict_problems and gain <= 0:
+        raise ValueError(f"{problem.folder}: archived {suite.kind} witness must strictly improve")
     if gain > 0 and fresh_gain <= 0:
         raise ValueError(f"{problem.folder}: rerun did not reproduce a strict gain")
 
