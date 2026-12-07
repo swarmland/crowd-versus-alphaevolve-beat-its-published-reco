@@ -139,3 +139,5 @@ The recorded repair runs use seed 1 and a budget of 128 proposals. Each report p
 <!-- repair-benchmarks:end -->
 
 Run `python3 verify_repair_benchmarks.py` to check the exact published witnesses, rerun all five repairs, and verify their comparisons. CI requires a strict exact rerun gain for each recorded improvement and rejects any regression. Raw rerun certificates can vary across floating-point runtimes and must pass the same exact checks.
+
+The rational polisher in `kkt_polish.py` solves this same bounded model without numerical rounding. It checks the active derivative interval at an interior solution and the feasible one-sided derivative at each boundary. A certified proposal step still needs the problem's exact witness check.
