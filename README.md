@@ -43,3 +43,11 @@ python3 problems/autoconvolution/compare.py --any-improvement --candidate convol
 The default kissing search returns the 593-vector witness, which the strict gate rejects as a tie. The short convolution search exercises the strict gate. See the [signed-autoconvolution notes](problems/autoconvolution/) for the optional solver that generated the stronger linked certificate.
 
 Run `python3 verify_scoreboard.py` to recompute the linked scores and check the published table. GitHub Actions runs this check and the candidate acceptance regressions.
+
+### Run fixed seeds in parallel
+
+The runner starts one bounded search subprocess per seed. Sort order and ranking use the seed and exact certified scores, so the report is independent of the number of workers.
+
+    python3 parallel_search.py kissing-11 --seeds 1 2 3 --budget 128 --workers 2
+
+The JSON report lists the budget per seed, the exact reference, and eligible scores and certificate digests. A worker failure or a certificate rejected by the exact gate cannot win. A feasible candidate that passes the historical gate only wins if it also beats the current bundled reference. Supply `--winner path/to/new.txt` to save the winning raw certificate when one exists. An empty `best` means none of those seeds yielded a certified gain.
